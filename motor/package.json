@@ -1,0 +1,1 @@
+{"dependencies":{"ws":"^8.18.0"},"description":"Motor de render cartoon (CDP + Chrome headless) para GitHub Actions","name":"motor-render-cartoon","private":true,"version":"1.0.0"}

@@ -1,0 +1,10 @@
+motor/node_modules/
+motor/__pycache__/
+motor/audio/*/
+motor/frames/*/
+motor/salida/*.mp4
+motor/html/head_*.html
+motor/subtitulos_*.ass
+!motor/audio/.gitkeep
+!motor/frames/.gitkeep
+!motor/salida/.gitkeep
