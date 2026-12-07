@@ -62,6 +62,50 @@ const tema = new THREE.Group(); tema.position.set(2, 0, -13); scene.add(tema);
   for (const bx of [-3, -1, 1.6, 3.2]) cil(tema, 0.55, 0.55, 1.1, 0xa5763a, bx, 3.6, -0.9, 10);
 }
 FND.sombra(scene, { x: 2, z: -13, r: 4.6, op: 0.35 });
+// ---------- EXTRA plano 6 (índice 5): la flota imperial viene a detenerla ----------
+// Grupo visible SOLO en ese beat: juncos de guerra lejanos, cañón, barriles,
+// espuma y gaviotas llenan el tiro sin tocar los demás planos.
+const extra5 = new THREE.Group(); scene.add(extra5);
+const flota = new THREE.Group(); extra5.add(flota);
+function junco(padre, x, z, s) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); padre.add(g);
+  caja(g, 7.5, 1.7, 2.4, 0x54423a, 0, 0.9, 0);
+  caja(g, 6.2, 1.1, 2.1, 0x63503f, 0, 2.2, 0);
+  cil(g, 0.16, 0.2, 9.5, 0x4a3826, 0, 6.5, 0, 8);
+  caja(g, 4.6, 3.9, 0.14, 0xd9cfb4, 0.3, 7.0, 0.3);
+  for (let i = 0; i < 4; i++) caja(g, 4.7, 0.2, 0.2, 0x8a6a4a, 0.3, 5.5 + i * 1.0, 0.42);
+  caja(g, 1.5, 1.0, 0.08, 0xb03030, 0.95, 11.6, 0);
+  return g;
+}
+junco(flota, 10, -40, 1.15);
+junco(flota, 19.5, -52, 1.5);
+junco(flota, 3.5, -33, 0.8);
+{ // cañón, balas y barriles de pólvora en cubierta (capa media)
+  caja(extra5, 1.9, 0.7, 1.3, 0x6e4525, -1.5, 0.4, -8.5);
+  const tuboC = cil(extra5, 0.26, 0.36, 2.7, 0x2e343c, -1.2, 1.25, -8.5, 10); tuboC.rotation.z = 1.05;
+  const ru1 = cil(extra5, 0.48, 0.48, 0.18, 0x8a5a30, -2.2, 0.48, -7.8, 12); ru1.rotation.x = Math.PI / 2;
+  const ru2 = cil(extra5, 0.48, 0.48, 0.18, 0x8a5a30, -2.2, 0.48, -9.2, 12); ru2.rotation.x = Math.PI / 2;
+  bola(extra5, 0.36, 0x23282e, 0.7, 0.36, -7.4); bola(extra5, 0.36, 0x23282e, 1.45, 0.36, -7.7);
+  bola(extra5, 0.36, 0x23282e, 1.05, 0.36, -6.9); bola(extra5, 0.36, 0x23282e, 1.05, 0.95, -7.35);
+  cil(extra5, 0.55, 0.55, 1.1, 0xa5763a, -3.4, 0.55, -6.2, 10);
+  cil(extra5, 0.55, 0.55, 1.1, 0x9a6a34, -2.3, 0.55, -5.5, 10);
+  cil(extra5, 0.55, 0.55, 1.1, 0xa5763a, -2.9, 1.65, -5.9, 10);
+  const prCaja5 = FND.prop('caja', { semilla: 12 }); prCaja5.position.set(5.2, 0, -8.2); extra5.add(prCaja5);
+  const aro5 = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.17, 8, 20), TOON(0xc9a86a));
+  aro5.rotation.x = Math.PI / 2; aro5.position.set(-7.8, 0.2, -4.6); extra5.add(aro5);
+  const farol5 = FND.prop('farol', { h: 3.2 }); farol5.position.set(-8.8, 0, -4.2); extra5.add(farol5);
+}
+{ // espuma sobre el mar (capa media/baja) y gaviotas + nubes (capa alta)
+  const espumas = [[-4, -11], [1, -18], [6, -9], [10, -16], [-1, -24], [13, -24], [4, -27], [-7, -17], [8, -21], [0, -13], [15, -30], [-5, -28]];
+  for (const [ex, ez] of espumas) { const e = bola(extra5, 0.85, 0xeaf7ff, ex, 0.1, ez); e.scale.set(1.7, 0.26, 0.8); }
+  for (const [gx, gy, gz] of [[5, 13, -30], [7.5, 14.5, -35], [2.5, 15, -38]]) {
+    const ala1 = caja(extra5, 0.95, 0.09, 0.2, 0x2a3440, gx - 0.42, gy, gz); ala1.rotation.z = 0.45;
+    const ala2 = caja(extra5, 0.95, 0.09, 0.2, 0x2a3440, gx + 0.42, gy, gz); ala2.rotation.z = -0.45;
+  }
+  const nub1 = FND.prop('nube', { t: 3.4, x: 9 }); nub1.position.set(9, 17.5, -46); extra5.add(nub1);
+  const nub2 = FND.prop('nube', { t: 2.6, x: 21 }); nub2.position.set(21, 20, -60); extra5.add(nub2);
+  FND.particulas(extra5, { n: 42, color: 0xffffff, size: 0.45, centro: [1, 3.5, -13], dims: [30, 6, 20], vel: 0.7, opacidad: 0.6, semilla: 91 });
+}
 
 // ---------- personaje chibi ----------
 const CFG_P = { piel: '#f6c89f', iris: '#3a2a20', pelo: '#14100e', estiloPelo: 'trenzas', ropa: '#8a2432', acento: '#ffd83d', vestido: '#39404d', camisa: '#f7f1de' };
@@ -76,7 +120,7 @@ const PLANOS = [
   { p0: [14, 10, 8], p1: [11, 8.5, 3], l0: [3, 7, -28], l1: [3, 7, -28] },
   { p0: [-11, 7, 2], p1: [-8.5, 6, -2], l0: [1, 4, -13], l1: [1, 4, -13] },
   { p0: [5.5, 3.8, -3], p1: [4.6, 3.4, -5.5], l0: [1.5, 2.6, -12.5], l1: [1.5, 2.6, -12.5] },
-  { p0: [-14, 6, 6], p1: [-11, 5.2, 2], l0: [0, 4.5, -14], l1: [0, 4.5, -14] },
+  { p0: [-13, 5.6, 5], p1: [-10.6, 4.9, 1], l0: [0.5, 4.2, -14], l1: [0.5, 4.2, -14] },
   { p0: [18, 12, 13], p1: [14.5, 10, 8], l0: [0, 7.5, -15], l1: [0, 7.5, -15] },
   { p0: [16, 11, 12], p1: [20, 13, 18], l0: [0, 7, -20], l1: [0, 7, -20] },
 ];
@@ -96,6 +140,10 @@ function posar(t) {
   pers.material.map = TEX_P[b];
   pers.position.y = PIE + Math.sin(t * 1.5) * 0.04;
   pers.visible = (b !== 3);
+
+  extra5.visible = (b === 5);
+  flota.position.y = Math.sin(t * 1.1 + 1) * 0.18;
+  flota.rotation.z = Math.sin(t * 0.7) * 0.012;
 
   tema.position.y = Math.sin(t * 1.3) * 0.28;
   tema.rotation.z = Math.sin(t * 0.9) * 0.045;

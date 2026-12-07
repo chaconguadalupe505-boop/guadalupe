@@ -72,6 +72,95 @@ const lucesOvni = [];
 }
 const hazO = cil(ovni, 0.7, 2.6, 6.5, 0xb0ffd8, 0, -3.8, 0, 16);
 hazO.material = new THREE.MeshBasicMaterial({ color: 0xb0ffd8, transparent: true, opacity: 0.3 });
+// ---------- EXTRA plano 3 (índice 2): la prensa y los militares anuncian el disco ----------
+// Grupo visible SOLO en ese beat: jeeps militares, cámara de prensa con flash,
+// faroles, cartel PRENSA y más restos metálicos llenan el tiro nocturno.
+const prensa = new THREE.Group(); scene.add(prensa);
+{
+  caja(prensa, 4.6, 1.5, 2.0, 0x4a5a48, -3, 1.25, -24);
+  caja(prensa, 2.1, 1.2, 1.9, 0x55684f, -3.5, 2.55, -24);
+  caja(prensa, 4.8, 0.35, 2.2, 0x3c4a3c, -3, 0.45, -24);
+  for (const [wx, wz] of [[-4.6, -23], [-1.4, -23], [-4.6, -25], [-1.4, -25]]) {
+    const r = cil(prensa, 0.55, 0.55, 0.22, 0x1e2226, wx, 0.55, wz, 12); r.rotation.x = Math.PI / 2;
+  }
+  const jeep2 = new THREE.Group(); jeep2.position.set(6, 0, -28); jeep2.rotation.y = 0.45; prensa.add(jeep2);
+  caja(jeep2, 3.4, 1.1, 1.8, 0x5a6a52, 0, 1.0, 0);
+  caja(jeep2, 1.7, 0.9, 1.7, 0x66765c, -0.3, 1.95, 0);
+  for (const [wx, wz] of [[-1.2, 0.85], [1.2, 0.85], [-1.2, -0.85], [1.2, -0.85]]) {
+    const r = cil(jeep2, 0.48, 0.48, 0.2, 0x1e2226, wx, 0.48, wz, 12); r.rotation.x = Math.PI / 2;
+  }
+  cil(prensa, 0.06, 0.06, 1.7, 0x37424e, 1.5, 0.85, -17, 6);
+  caja(prensa, 1.0, 0.75, 0.95, 0x2c343c, 1.5, 1.95, -17);
+  bola(prensa, 0.24, 0xffffff, 1.5, 2.65, -17);
+  const luzP1 = FND.prop('farol', { h: 3 }); luzP1.position.set(-6.5, 0, -19); prensa.add(luzP1);
+  const luzP2 = FND.prop('farol', { h: 3 }); luzP2.position.set(5.5, 0, -16); prensa.add(luzP2);
+  const cartP = FND.prop('cartel', { texto: 'PRENSA', semilla: 21 }); cartP.position.set(3.5, 0, -19.5); cartP.rotation.y = -0.3; prensa.add(cartP);
+  const placas = [[-1, -15, 0.4], [4, -13.5, -0.3], [-4.5, -20, 0.9], [7, -22, 0.2], [0.5, -26, -0.6], [-7.5, -13, 0.5]];
+  for (const [px, pz, ry] of placas) { const pl = caja(prensa, 1.9, 0.13, 1.2, 0xb8bec8, px, 0.16, pz); pl.rotation.set(0.12, ry, 0.08); }
+  const rocaP = FND.prop('roca', { r: 1.3, color: 0x7a6a58, semilla: 31 }); rocaP.position.set(7, 0, -9); prensa.add(rocaP);
+  const arbP = FND.prop('arbusto', { r: 1.4, hojas: ['#3a5c33', '#446e3c'], semilla: 33 }); arbP.position.set(4, 0, -11.5); prensa.add(arbP);
+  const rocaP2 = FND.prop('roca', { r: 1.1, color: 0x7a6a58, semilla: 35 }); rocaP2.position.set(-8, 0, -16); prensa.add(rocaP2);
+  FND.particulas(prensa, { n: 55, color: 0xdfeaff, size: 0.55, centro: [-2, 13, -38], dims: [46, 18, 26], vel: 0.2, opacidad: 0.8, semilla: 97 });
+}
+// ---------- EXTRA plano 6 (índice 5): el globo del proyecto espía secreto ----------
+// Grupo visible SOLO en ese beat: globo de gran altitud con tren de reflectores
+// radar (Proyecto Mogul), antena receptora, camión, pasto y polvo en el tiro.
+const mogul = new THREE.Group(); scene.add(mogul);
+const globo = new THREE.Group(); mogul.add(globo);
+{
+  const balon = bola(globo, 2.6, 0xd8dde2, -4, 12.5, -17); balon.scale.y = 1.25;
+  bola(globo, 0.5, 0x9aa2ae, -4, 9.6, -17);
+  cil(globo, 0.035, 0.035, 6.2, 0x555c66, -3.5, 6.9, -16.3, 5);
+  caja(globo, 1.1, 0.8, 0.6, 0xb8bec8, -3.8, 9.3, -16.6);
+  const ref1 = caja(globo, 1.7, 1.1, 0.1, 0xf2c53d, -3.5, 7.6, -16.2); ref1.rotation.z = 0.6;
+  const ref2 = caja(globo, 1.7, 1.1, 0.1, 0xe8b64c, -3.5, 7.6, -16.2); ref2.rotation.z = -0.6;
+  caja(globo, 1.2, 0.7, 0.6, 0x9aa2ae, -3.2, 5.8, -15.9);
+  caja(globo, 0.85, 0.85, 0.55, 0xd2483d, -3.0, 4.3, -15.6);
+  cil(mogul, 0.09, 0.14, 7.6, 0x6a727c, -6.5, 3.8, -14, 8);
+  caja(mogul, 2.3, 0.13, 0.13, 0x6a727c, -6.5, 5.6, -14);
+  caja(mogul, 1.7, 0.13, 0.13, 0x6a727c, -6.5, 6.9, -14);
+  const plato = bola(mogul, 0.95, 0xb8bec8, -6.5, 8.1, -14); plato.scale.set(1, 1, 0.35);
+  caja(mogul, 3.9, 1.4, 1.9, 0x4a5a48, -1, 1.2, -11.5);
+  caja(mogul, 1.8, 1.1, 1.8, 0x55684f, -1.9, 2.4, -11.5);
+  for (const [wx, wz] of [[-2.4, -10.5], [0.4, -10.5], [-2.4, -12.5], [0.4, -12.5]]) {
+    const r = cil(mogul, 0.52, 0.52, 0.2, 0x1e2226, wx, 0.52, wz, 12); r.rotation.x = Math.PI / 2;
+  }
+  const cajaM = FND.prop('caja', { semilla: 41 }); cajaM.position.set(2.2, 0, -9.5); mogul.add(cajaM);
+  cil(mogul, 0.55, 0.55, 1.1, 0x7a828e, -4.6, 0.55, -9.2, 10);
+  const rocaM = FND.prop('roca', { r: 1.0, color: 0x7a6a58, semilla: 43 }); rocaM.position.set(-8.5, 0, -10); mogul.add(rocaM);
+  const rocaM2 = FND.prop('roca', { r: 1.3, color: 0x7a6a58, semilla: 45 }); rocaM2.position.set(3.5, 0, -14.5); mogul.add(rocaM2);
+  FND.pasto(mogul, { n: 70, cx: -3, cz: -13, rx: 16, rz: 8, semilla: 88, colores: [0x7a8a52, 0x8a9a5e, 0x6a7a44] });
+  FND.particulas(mogul, { n: 40, color: 0xffe9a8, size: 0.4, centro: [-3, 6, -14], dims: [26, 10, 16], vel: 0.4, opacidad: 0.55, semilla: 93 });
+}
+// ---------- EXTRA plano 7 (índice 6): Roswell, capital mundial de los ovnis ----------
+// Grupo visible SOLO en ese beat: museo con mini-ovni en el tejado, banderines,
+// carpas de festival, faroles encendidos y visitantes llenan el tiro.
+const fest = new THREE.Group(); scene.add(fest);
+{
+  caja(fest, 11, 5.5, 3.5, 0x8a7a9a, -9, 2.75, -30);
+  caja(fest, 12, 0.8, 4.6, 0x4a4258, -9, 5.9, -30);
+  for (const vx of [-12.6, -9, -5.4]) caja(fest, 1.5, 1.7, 0.16, 0xffdf9e, vx, 3.1, -28.15);
+  caja(fest, 1.8, 3.0, 0.16, 0x5a4a3a, -9, 1.5, -28.15);
+  const mini = bola(fest, 1.7, 0x9aa2ae, -9, 7.1, -30); mini.scale.y = 0.34;
+  bola(fest, 0.75, 0x7ec3ee, -9, 7.6, -30);
+  const cartM = FND.prop('cartel', { texto: 'MUSEO', semilla: 51 }); cartM.position.set(-3.5, 0, -26.5); cartM.rotation.y = 0.25; fest.add(cartM);
+  const band = FND.prop('banderines', { ancho: 13, alto: 5, semilla: 53 }); band.position.set(-3, 0, -21); fest.add(band);
+  cil(fest, 0.15, 2.5, 2.7, 0xd2483d, 2, 1.35, -24, 10);
+  caja(fest, 3.6, 1.0, 3.6, 0xe8dcc4, 2, 0.5, -24);
+  cil(fest, 0.15, 2.5, 2.7, 0x3d7bd9, -14.5, 1.35, -22, 10);
+  caja(fest, 3.6, 1.0, 3.6, 0xe8dcc4, -14.5, 0.5, -22);
+  const farF1 = FND.prop('farol', { h: 3.4 }); farF1.position.set(-1, 0, -18); fest.add(farF1);
+  const farF2 = FND.prop('farol', { h: 3.4 }); farF2.position.set(-11.5, 0, -19); fest.add(farF2);
+  const farF3 = FND.prop('farol', { h: 3.6 }); farF3.position.set(10.5, 0, -3); fest.add(farF3);
+  const gente = [[-4, -17.5, 0xd2483d], [-6.5, -19, 0x3d7bd9], [-1.5, -20.5, 0x3f9e4d], [-9, -17, 0xf2a03d], [-13, -20, 0xe77fb1], [0.5, -23, 0x7ec3ee]];
+  const pieles = [0xf6c89f, 0xc98a5a, 0x8a5a3a, 0xf6c89f, 0xc98a5a, 0xe8b088];
+  gente.forEach(([gx, gz, col], i) => {
+    cil(fest, 0.3, 0.38, 1.05, col, gx, 0.55, gz, 8);
+    bola(fest, 0.34, pieles[i], gx, 1.38, gz);
+  });
+  const rocaF = FND.prop('roca', { r: 1.2, color: 0x7a6a58, semilla: 55 }); rocaF.position.set(6, 0, -8); fest.add(rocaF);
+  FND.particulas(fest, { n: 48, color: 0xffd98a, size: 0.45, centro: [-5, 6, -21], dims: [30, 10, 18], vel: 0.5, opacidad: 0.65, semilla: 95 });
+}
  
 // personaje chibi cabeza grande
 const CFG_P = { piel: '#c98a5a', iris: '#1c2a3a', pelo: '#241a12', estiloPelo: 'sombreroAncho', ropa: '#8a5a2a', vestido: '#8a5a2a', acento: '#3d7bd9', camisa: '#e8ddc4' };
@@ -83,11 +172,11 @@ FND.sombra(scene, { x: 6.4, z: -6.5, r: 1.9, op: 0.4 });
 const PLANOS = [
   { p0: [20.0, 13.0, 18], p1: [16.0, 11.0, 12], l0: [0.0, 7.0, -20], l1: [0.0, 7.0, -20] },
   { p0: [8.0, 5.5, 1], p1: [6.5, 4.8, -2], l0: [-1.6, 2.4, -10.6], l1: [-1.6, 2.4, -10.6] },
-  { p0: [13.0, 9.0, 6], p1: [11.0, 8.0, 2], l0: [4.0, 6.0, -30], l1: [4.0, 6.0, -30] },
+  { p0: [12.5, 8.6, 5], p1: [10.6, 7.6, 1], l0: [1.5, 5.0, -24], l1: [1.5, 5.0, -24] },
   { p0: [9.0, 7.0, 3], p1: [7.5, 6.2, -1], l0: [0.0, 4.0, -13], l1: [0.0, 4.0, -13] },
   { p0: [6.0, 4.2, -2], p1: [5.0, 3.8, -4], l0: [0.0, 2.2, -12], l1: [0.0, 2.2, -12] },
-  { p0: [10.0, 6.5, 2], p1: [8.5, 5.8, -1], l0: [-1.0, 3.4, -11], l1: [-1.0, 3.4, -11] },
-  { p0: [17.0, 11.0, 12], p1: [14.0, 9.5, 7], l0: [0.0, 7.0, -14], l1: [0.0, 7.0, -14] },
+  { p0: [10.0, 6.5, 2], p1: [8.5, 5.8, -1], l0: [-2.0, 4.2, -13], l1: [-2.0, 4.2, -13] },
+  { p0: [17.0, 11.0, 12], p1: [14.0, 9.5, 7], l0: [0.0, 6.0, -16], l1: [0.0, 6.0, -16] },
   { p0: [16.0, 11.0, 12], p1: [20.0, 13.0, 18], l0: [0.0, 7.0, -20], l1: [0.0, 7.0, -20] },
 ];
 const V3 = a => new THREE.Vector3(...a);
@@ -114,6 +203,11 @@ function posar(t) {
   hazO.material.opacity = 0.22 + Math.abs(Math.sin(t * 1.8)) * 0.14;
   for (let i = 0; i < lucesOvni.length; i++) lucesOvni[i].scale.setScalar(0.8 + Math.abs(Math.sin(t * 3 + i * 1.1)) * 0.55);
   restos.visible = (b <= 2 || b === 7);
+  prensa.visible = (b === 2);
+  mogul.visible = (b === 5);
+  fest.visible = (b === 6);
+  globo.position.y = Math.sin(t * 0.6) * 0.35;
+  globo.rotation.z = Math.sin(t * 0.45) * 0.03;
   restos.rotation.y = Math.sin(t * 0.5) * 0.06;
  
   camaraEn(t);
