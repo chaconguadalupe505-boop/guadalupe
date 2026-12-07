@@ -16,6 +16,13 @@ function sombraColor(hex, f) {
   const b = Math.min(255, Math.round((n & 255) * f));
   return 'rgb(' + r + ',' + g + ',' + b + ')';
 }
+function aclarar(hex, f) { // mezcla un color hex con blanco (f = proporción de blanco 0..1)
+  const n = parseInt(hex.slice(1), 16);
+  const r = Math.round(((n >> 16) & 255) + (255 - ((n >> 16) & 255)) * f);
+  const g = Math.round(((n >> 8) & 255) + (255 - ((n >> 8) & 255)) * f);
+  const b = Math.round((n & 255) + (255 - (n & 255)) * f);
+  return 'rgb(' + r + ',' + g + ',' + b + ')';
+}
 
 function drawChar(ctx, o) {
   ctx.save();
@@ -25,9 +32,18 @@ function drawChar(ctx, o) {
   const p = o.fase || 0;
   const HC = 198, HR = 146; // centro y radio de la cabeza
 
-  // sombra de contacto
-  ctx.fillStyle = 'rgba(30,10,20,0.28)';
-  ctx.beginPath(); ctx.ellipse(CX, SUELO + 5, 80, 11, 0, 0, Math.PI * 2); ctx.fill();
+  // sombra de contacto suave: degradado radial en dos capas (se encoge al saltar)
+  {
+    const esc = 1 - Math.min(0.25, (o.bob || 0) * 0.012);
+    ctx.save(); ctx.translate(CX, SUELO + 5); ctx.scale(esc, esc * 0.17);
+    const gs = ctx.createRadialGradient(0, 0, 4, 0, 0, 108);
+    gs.addColorStop(0, 'rgba(25,8,18,0.42)'); gs.addColorStop(0.55, 'rgba(25,8,18,0.20)'); gs.addColorStop(1, 'rgba(25,8,18,0)');
+    ctx.fillStyle = gs;
+    ctx.beginPath(); ctx.arc(0, 0, 108, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = 'rgba(25,8,18,0.20)';
+    ctx.beginPath(); ctx.ellipse(CX, SUELO + 5, 52 * esc, 7, 0, 0, Math.PI * 2); ctx.fill();
+  }
 
   // ---- pelo trasero largo (detrás de todo)
   if (o.estiloPelo === 'largo') {
@@ -39,6 +55,13 @@ function drawChar(ctx, o) {
     ctx.lineTo(300, 520); ctx.quadraticCurveTo(262, 500, 258, 420);
     ctx.lineTo(126, 420); ctx.quadraticCurveTo(122, 500, 84, 520);
     ctx.closePath(); ctx.fill(); ctx.stroke();
+    // mechones largos sobre el pelo trasero
+    ctx.strokeStyle = 'rgba(0,0,0,0.16)'; ctx.lineWidth = 4.5;
+    for (const sx of [112, 152, 234, 274]) {
+      ctx.beginPath(); ctx.moveTo(sx, 205); ctx.quadraticCurveTo(sx - 6, 340, sx - 2, 468); ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(124, 212); ctx.quadraticCurveTo(114, 340, 120, 458); ctx.stroke();
   }
 
   // ---- piernas cortas + zapatos redondos
@@ -53,6 +76,11 @@ function drawChar(ctx, o) {
   for (const pie of [pieI, pieD]) {
     ctx.fillStyle = o.zapato || '#4a3220'; ctx.strokeStyle = INK; ctx.lineWidth = 4.5;
     ctx.beginPath(); ctx.ellipse(pie[0] + 5, pie[1] - 4, 21, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // suela sombreada + brillo superior del zapato
+    ctx.strokeStyle = 'rgba(20,10,8,0.55)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(pie[0] + 5, pie[1] - 1.5, 18, 7.5, 0, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.ellipse(pie[0] + 3, pie[1] - 7, 12, 6, -0.2, Math.PI * 1.15, Math.PI * 1.6); ctx.stroke();
     ctx.fillStyle = '#e8b64c';
     ctx.beginPath(); ctx.arc(pie[0] + 2, pie[1] - 5, 3.4, 0, Math.PI * 2); ctx.fill();
   }
@@ -75,6 +103,10 @@ function drawChar(ctx, o) {
     ctx.quadraticCurveTo(192, 524, 122 - vuelo, 506);
     ctx.quadraticCurveTo(138, 420, 150, 360);
     ctx.closePath(); ctx.fill(); ctx.stroke();
+    // pespunte del dobladillo del vestido
+    ctx.strokeStyle = 'rgba(36,23,38,0.30)'; ctx.lineWidth = 2.6; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(128 - vuelo, 490); ctx.quadraticCurveTo(192, 508, 256 + vuelo, 490); ctx.stroke();
+    ctx.setLineDash([]);
     ctx.strokeStyle = 'rgba(36,23,38,0.15)'; ctx.lineWidth = 4.5;
     for (const dx of [-46, 0, 46]) {
       ctx.beginPath(); ctx.moveTo(192 + dx * 0.4, 420);
@@ -99,6 +131,12 @@ function drawChar(ctx, o) {
     ctx.beginPath(); ctx.moveTo(175, 354); ctx.lineTo(209, 354); ctx.lineTo(192, 388); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = INK; ctx.lineWidth = 3.5;
     ctx.beginPath(); ctx.moveTo(175, 354); ctx.lineTo(192, 388); ctx.lineTo(209, 354); ctx.stroke();
+    // costuras laterales y dobladillo con pespunte
+    ctx.strokeStyle = 'rgba(36,23,38,0.32)'; ctx.lineWidth = 2.6; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(155, 374); ctx.lineTo(151, 486); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(229, 374); ctx.lineTo(233, 486); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(147, 490); ctx.quadraticCurveTo(192, 503, 237, 490); ctx.stroke();
+    ctx.setLineDash([]);
     if (o.chaleco) {
       ctx.fillStyle = o.chaleco;
       ctx.beginPath(); ctx.moveTo(148, 362); ctx.quadraticCurveTo(168, 352, 182, 358);
@@ -112,6 +150,8 @@ function drawChar(ctx, o) {
     } else {
       ctx.fillStyle = 'rgba(36,23,38,0.75)';
       for (const y of [404, 442, 480]) { ctx.beginPath(); ctx.arc(192, y, 4.2, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      for (const y of [404, 442, 480]) { ctx.beginPath(); ctx.arc(190.6, y - 1.4, 1.4, 0, Math.PI * 2); ctx.fill(); }
     }
     if (o.bata) {
       ctx.fillStyle = '#f6f3ec'; ctx.strokeStyle = INK; ctx.lineWidth = 3.5;
@@ -136,6 +176,12 @@ function drawChar(ctx, o) {
       ctx.fillStyle = '#5a3a22'; ctx.fillRect(142, 452, 100, 24);
       ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.strokeRect(142, 452, 100, 24);
       ctx.strokeStyle = '#e8b64c'; ctx.lineWidth = 4.5; ctx.strokeRect(180, 455, 24, 18);
+      // pespuntes del cinturón + ojales
+      ctx.strokeStyle = 'rgba(232,182,76,0.55)'; ctx.lineWidth = 1.8; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(146, 457.5); ctx.lineTo(238, 457.5); ctx.moveTo(146, 470.5); ctx.lineTo(238, 470.5); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(20,10,5,0.85)';
+      for (const hx of [216, 228]) { ctx.beginPath(); ctx.arc(hx, 464, 2.2, 0, Math.PI * 2); ctx.fill(); }
     }
   }
   if (esVestido && !o.delantal) {
@@ -195,10 +241,19 @@ function drawChar(ctx, o) {
     const cod = [(h[0] + m[0]) / 2 + lado * 10, (h[1] + m[1]) / 2 + 12];
     ctx.strokeStyle = manga; ctx.lineWidth = 21;
     ctx.beginPath(); ctx.moveTo(h[0], h[1]); ctx.lineTo(cod[0], cod[1]); ctx.lineTo(m[0], m[1]); ctx.stroke();
-    ctx.strokeStyle = INK; ctx.lineWidth = 4;
+    // puño de la manga: banda más oscura junto a la mano, con su borde
+    const p1 = [cod[0] + (m[0] - cod[0]) * 0.52, cod[1] + (m[1] - cod[1]) * 0.52];
+    const p2 = [cod[0] + (m[0] - cod[0]) * 0.85, cod[1] + (m[1] - cod[1]) * 0.85];
+    ctx.strokeStyle = (typeof manga === 'string' && manga[0] === '#') ? sombraColor(manga, 0.76) : manga; ctx.lineWidth = 21;
+    ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+    ctx.strokeStyle = INK; ctx.lineWidth = 3.4;
+    ctx.beginPath(); ctx.moveTo(p1[0], p1[1] - 10); ctx.lineTo(p2[0], p2[1] - 10); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(h[0], h[1] - 10); ctx.quadraticCurveTo(cod[0], cod[1] - 11, m[0], m[1] - 9); ctx.stroke();
     ctx.fillStyle = o.piel; ctx.strokeStyle = INK; ctx.lineWidth = 4.2;
     ctx.beginPath(); ctx.arc(m[0], m[1], 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // insinuación de dedos en la manita
+    ctx.strokeStyle = 'rgba(36,23,38,0.45)'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(m[0] - 4.5, m[1] + 4.5); ctx.quadraticCurveTo(m[0], m[1] + 7.5, m[0] + 4.5, m[1] + 4.5); ctx.stroke();
   }
 
   // ---- props delante del cuerpo (posiciones chibi)
@@ -316,13 +371,18 @@ function drawChar(ctx, o) {
     ctx.fillStyle = '#c8c2b2'; rr(ctx, 160, 227, 18, 9, 3); ctx.fill(); ctx.stroke();
   }
 
-  // ---- orejas redondas
+  // ---- orejas redondas con oído interno
   ctx.fillStyle = o.piel; ctx.strokeStyle = INK; ctx.lineWidth = 5;
   for (const ex of [CX - HR + 2, CX + HR - 2]) { ctx.beginPath(); ctx.arc(ex, HC + 14, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(36,23,38,0.35)'; ctx.lineWidth = 2.6;
+  for (const ex of [CX - HR + 2, CX + HR - 2]) { ctx.beginPath(); ctx.arc(ex, HC + 14, 6.5, Math.PI * 0.3, Math.PI * 1.4); ctx.stroke(); }
 
   // ---- CABEZA GRANDE (círculo suave)
   ctx.fillStyle = o.piel; ctx.strokeStyle = INK; ctx.lineWidth = 7;
   ctx.beginPath(); ctx.arc(CX, HC, HR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  // luz de borde cálida: da volumen a la cabeza
+  ctx.strokeStyle = 'rgba(255,238,196,0.38)'; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.arc(CX, HC, HR - 5, -0.85, 0.55); ctx.stroke();
 
   dibujarCara(ctx, o);
   dibujarPelo(ctx, o);
@@ -385,6 +445,12 @@ function dibujarCara(ctx, o) {
   ctx.strokeStyle = sombraColor(o.pelo, 0.8); ctx.lineWidth = 6.5; ctx.lineCap = 'round';
   const ceja = (cx, y, incl) => {
     ctx.beginPath(); ctx.moveTo(cx - 17, y + incl); ctx.quadraticCurveTo(cx, y - 7, cx + 17, y - incl); ctx.stroke();
+    // pelitos de la ceja: tres trazos cortos siguiendo la curva
+    ctx.lineWidth = 3.1; ctx.globalAlpha = 0.7;
+    for (const dx of [-9, 0, 9]) {
+      ctx.beginPath(); ctx.moveTo(cx + dx - 2.5, y + 2.5); ctx.lineTo(cx + dx + 2.5, y - 3); ctx.stroke();
+    }
+    ctx.globalAlpha = 1; ctx.lineWidth = 6.5;
   };
   if (cara === 'feliz') { ceja(139, 168, -3); ceja(245, 168, 3); }
   else if (cara === 'sorpresa') { ceja(139, 158, -4); ceja(245, 158, 4); }
@@ -407,15 +473,28 @@ function dibujarCara(ctx, o) {
       }
       ctx.stroke();
     } else {
-      ctx.fillStyle = o.iris || '#6e4525';
+      // iris con degradado radial (luz arriba, borde oscuro) y aro fino
+      const gi = ctx.createRadialGradient(ex - 4, 214, 2, ex, 222, 17);
+      gi.addColorStop(0, aclarar(o.iris || '#6e4525', 0.45));
+      gi.addColorStop(0.6, o.iris || '#6e4525');
+      gi.addColorStop(1, sombraColor(o.iris || '#6e4525', 0.7));
+      ctx.fillStyle = gi;
       ctx.beginPath(); ctx.arc(ex, 222, 16.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(20,10,16,0.35)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(ex, 222, 15.6, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = '#1c1218';
       ctx.beginPath(); ctx.arc(ex, 223, 9.5, 0, Math.PI * 2); ctx.fill();
+      // media luna inferior del iris: profundidad
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(ex, 222, 12.8, Math.PI * 0.25, Math.PI * 0.75); ctx.stroke();
       ctx.fillStyle = '#ffffff';
       ctx.beginPath(); ctx.arc(ex - 5, 216, 4.8, 0, Math.PI * 2); ctx.fill();
       ctx.globalAlpha = 0.85;
       ctx.beginPath(); ctx.arc(ex + 4.5, 228, 2.3, 0, Math.PI * 2); ctx.fill();
       ctx.globalAlpha = 1;
+      // línea del párpado inferior, muy suave
+      ctx.strokeStyle = 'rgba(36,23,38,0.28)'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(ex, 224, 16.8, Math.PI * 0.22, Math.PI * 0.78); ctx.stroke();
       if (cara === 'cansado') { // párpado caído
         ctx.fillStyle = o.piel; ctx.strokeStyle = INK; ctx.lineWidth = 4.5;
         ctx.beginPath(); ctx.ellipse(ex, 210, 17, 10, 0, Math.PI, Math.PI * 2); ctx.fill();
@@ -454,6 +533,10 @@ function dibujarCara(ctx, o) {
     ctx.beginPath(); ctx.arc(192, 276, 5.5, 0, Math.PI * 2); ctx.stroke();
   } else {
     ctx.beginPath(); ctx.moveTo(178, 268); ctx.quadraticCurveTo(192, 280, 206, 268); ctx.stroke();
+    // labio inferior apenas insinuado
+    ctx.strokeStyle = 'rgba(196,84,84,0.55)'; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(184, 283); ctx.quadraticCurveTo(192, 287, 200, 283); ctx.stroke();
+    ctx.strokeStyle = INK; ctx.lineWidth = 5.5;
   }
   // gafas redondas grandes
   if (o.gafas) {
@@ -484,6 +567,14 @@ function dibujarPelo(ctx, o) {
     ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.strokeStyle = 'rgba(255,255,255,0.20)'; ctx.lineWidth = 8;
     ctx.beginPath(); ctx.moveTo(120, 92); ctx.quadraticCurveTo(160, 66, 208, 66); ctx.stroke();
+    // mechones del flequillo: líneas que siguen las ondas del borde
+    ctx.strokeStyle = sombraColor(o.pelo, 0.7); ctx.lineWidth = 3.2; ctx.globalAlpha = 0.8;
+    for (const m of [[112, 158, 128, 126, 150, 150], [160, 148, 178, 116, 196, 144], [214, 146, 234, 118, 250, 152], [262, 158, 282, 132, 296, 168]]) {
+      ctx.beginPath(); ctx.moveTo(m[0], m[1]); ctx.quadraticCurveTo(m[2], m[3], m[4], m[5]); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = 'rgba(255,255,255,0.13)'; ctx.lineWidth = 4.5;
+    ctx.beginPath(); ctx.moveTo(96, 122); ctx.quadraticCurveTo(120, 84, 168, 70); ctx.stroke();
     ctx.strokeStyle = INK;
   };
   if (estilo === 'calvo') {
@@ -637,6 +728,11 @@ function dibujarPelo(ctx, o) {
   } else if (estilo === 'largo') {
     ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 7;
     ctx.beginPath(); ctx.moveTo(118, 96); ctx.quadraticCurveTo(150, 70, 196, 68); ctx.stroke();
+    // mechones laterales que caen junto a la cara
+    ctx.strokeStyle = sombraColor(o.pelo, 0.7); ctx.lineWidth = 3.2; ctx.globalAlpha = 0.8;
+    ctx.beginPath(); ctx.moveTo(90, 196); ctx.quadraticCurveTo(82, 300, 94, 414); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(294, 196); ctx.quadraticCurveTo(302, 300, 290, 414); ctx.stroke();
+    ctx.globalAlpha = 1;
   } else if (estilo === 'gorra') {
     ctx.fillStyle = o.gorra || '#b5502f';
     ctx.beginPath();

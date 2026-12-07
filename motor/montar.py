@@ -31,7 +31,7 @@ const BEAT = t => {{ for (let i = STARTS.length - 1; i >= 0; i--) if (t >= START
 """
     open(f"{BASE}/html/head_{vid}.html", "w", encoding="utf-8").write(head)
     partes = [head]
-    for f in ["core_chars.js", "core_utils.js", f"escena_{vid}.js"]:
+    for f in ["core_chars.js", "core_utils.js", "core_fondo.js", f"escena_{vid}.js"]:
         partes.append(open(f"{BASE}/html/{f}", encoding="utf-8").read())
     html = "".join(partes)
     open(f"{BASE}/html/{vid}.html", "w", encoding="utf-8").write(html)

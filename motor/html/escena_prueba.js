@@ -10,20 +10,15 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0xd8ecc8, 70, 260);
+FND.vineta(); // viñeta suave + luz cenital: unifica todos los planos
 const camera = new THREE.PerspectiveCamera(58, 9 / 16, 0.1, 600);
 const gradMap = (() => { const c = lienzo(4, 1), x = c.getContext('2d'); const g = x.createLinearGradient(0, 0, 4, 0); g.addColorStop(0, '#7d7d88'); g.addColorStop(0.55, '#c6c6cf'); g.addColorStop(1, '#ffffff'); x.fillStyle = g; x.fillRect(0, 0, 4, 1); const t = new THREE.CanvasTexture(c); t.minFilter = t.magFilter = THREE.NearestFilter; return t; })();
 const TOON = (color, extra = {}) => new THREE.MeshToonMaterial({ color, gradientMap: gradMap, ...extra });
 const hemi = new THREE.HemisphereLight(0xeaf6ff, 0x5a7a3a, 1.25); scene.add(hemi);
 const luz = new THREE.DirectionalLight(0xfff0b8, 1.4); luz.position.set(12, 30, 14); scene.add(luz);
-const cieloTex = (() => {
-  const c = lienzo(64, 512), x = c.getContext('2d');
-  const g = x.createLinearGradient(0, 0, 0, 512);
-  g.addColorStop(0, '#5fb2e8'); g.addColorStop(0.55, '#bfe6f2'); g.addColorStop(1, '#ffedb8');
-  x.fillStyle = g; x.fillRect(0, 0, 64, 512);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-})();
-const cielo = new THREE.Mesh(new THREE.CylinderGeometry(280, 280, 420, 24, 1, true), new THREE.MeshBasicMaterial({ map: cieloTex, fog: false, side: THREE.BackSide }));
-cielo.position.set(0, 70, 0); scene.add(cielo);
+// cielo de la biblioteca: degradado con nubes suaves dibujadas (nada de un
+// degradado vacío) — la niebla ya la fijó la escena arriba
+FND.cielo(scene, { arriba: '#5fb2e8', medio: '#bfe6f2', abajo: '#ffedb8', nubes: 10, semilla: 11 });
 function caja(padre, w, h, d, color, x, y, z, ry = 0) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), TOON(color));
   m.position.set(x, y, z); m.rotation.y = ry; padre.add(m); return m;
@@ -42,17 +37,38 @@ function persona(padre, tex, x, y, z, s = 1) {
   const m = new THREE.Mesh(geoChar, new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide }));
   m.position.set(x, y + PIE * s, z); m.scale.setScalar(s); padre.add(m); return m;
 }
-// ---------- jardín ----------
+// ---------- jardín en 3 capas + ambiente (core_fondo, orden 2026-12-06) ----
 const jardin = new THREE.Group(); scene.add(jardin);
 {
-  const suelo = new THREE.Mesh(new THREE.CylinderGeometry(70, 74, 2, 28), TOON(0x77b255));
-  suelo.position.set(0, -1, -25); jardin.add(suelo);
+  // CAPA LEJANA: colinas con arbolitos detrás del cerco + nubes a la deriva
+  FND.capaLejana(scene, { tema: 'colinas', color: 0x9cc184, ancho: 360, alto: 56, y: 15, z: -125, semilla: 9 });
+  for (const [nx, ny, nz, nt] of [[-52, 40, -130, 4.6], [38, 46, -140, 5.6], [86, 36, -120, 3.6]]) {
+    const nb = FND.prop('nube', { t: nt, x: nx, semilla: Math.abs(nx) }); nb.position.set(nx, ny, nz); scene.add(nb);
+  }
+  // CAPA MEDIA: suelo con textura (manchas, motas y briznas) — nunca un plano
+  FND.suelo(scene, { color: 0x77b255, radio: 72, x: 0, z: -25, y: -0.02, rep: 6, semilla: 5 });
   // cerco de madera al fondo y arbustos
   for (let i = 0; i < 9; i++) caja(jardin, 1.1, 4.2, 0.35, 0xb5854d, -24 + i * 6, 1.6, -38);
   caja(jardin, 52, 0.5, 0.3, 0xa06a38, 0, 2.6, -38);
   for (const [bx, bz, br] of [[-16, -20, 3.2], [17, -22, 3.8], [-22, -8, 2.6], [23, -6, 2.8]]) bola(jardin, br, 0x4e8f3a, bx, br * 0.7, bz);
   for (const [fx, fz, fc] of [[-10, -6, 0xd2483d], [12, -4, 0xf2c53d], [-5, -13, 0xe77fb1], [8, -14, 0xd2483d], [19, -13, 0xf2c53d]])
     bola(jardin, 0.55, fc, fx, 0.5, fz);
+  // props del tema repartidos por el jardín (biblioteca FND)
+  const arbolL = FND.prop('arbol', { h: 6.4, semilla: 14 }); arbolL.position.set(-21, 0, -27); jardin.add(arbolL);
+  const arbolR = FND.prop('arbol', { h: 5.4, semilla: 27, frutos: 0xf2a03d }); arbolR.position.set(22.5, 0, -29); jardin.add(arbolR);
+  const roca1 = FND.prop('roca', { r: 1.15, semilla: 3 }); roca1.position.set(-13.5, 0, -4); jardin.add(roca1);
+  const roca2 = FND.prop('roca', { r: 0.7, semilla: 8 }); roca2.position.set(15.5, 0, -16); jardin.add(roca2);
+  const cartel = FND.prop('cartel', { texto: 'HUERTO', semilla: 6 }); cartel.position.set(11, 0, -21); cartel.rotation.y = -0.35; jardin.add(cartel);
+  const farol = FND.prop('farol', { h: 4.4 }); farol.position.set(-9.5, 0, -18); jardin.add(farol);
+  const planta1 = FND.prop('planta', { semilla: 12 }); planta1.position.set(3.4, 0, -8.2); jardin.add(planta1);
+  const planta2 = FND.prop('planta', { semilla: 19, maceta: 0x3d7bd9 }); planta2.position.set(-6.8, 0, -13); jardin.add(planta2);
+  const cubo = FND.prop('cubo', {}); cubo.position.set(4.6, 0, -7.4); jardin.add(cubo);
+  const pala = FND.prop('pala', {}); pala.position.set(-2.8, 0, -6.4); pala.rotation.y = 0.7; jardin.add(pala);
+  // textura viva sobre el suelo: pasto y flores salpicadas
+  FND.pasto(jardin, { n: 170, cx: 0, cz: -17, rx: 30, rz: 15, evitar: { x: 0, z: -12, r: 3.6 }, semilla: 21 });
+  FND.floresCampo(jardin, { n: 40, cx: 0, cz: -16, rx: 27, rz: 13, evitar: { x: 0, z: -12, r: 3.2 }, semilla: 33 });
+  // AMBIENTE: polen dorado a la deriva en todos los planos
+  FND.particulas(scene, { n: 46, color: 0xfff2b0, size: 0.5, centro: [0, 7, -14], dims: [38, 13, 24], vel: 0.35, opacidad: 0.5, semilla: 17 });
 }
 // sol con halo (brilla más en el beat del sol)
 const sol = new THREE.Group(); sol.position.set(24, 30, -90); scene.add(sol);
@@ -65,6 +81,7 @@ const sol = new THREE.Group(); sol.position.set(24, 30, -90); scene.add(sol);
 }
 // montículo de tierra + semilla
 const monticulo = bola(jardin, 2.2, 0x7a5230, 0, -0.9, -12); monticulo.scale.y = 0.45;
+FND.sombra(jardin, { x: 0, z: -12, r: 3.2, op: 0.45 });
 const semilla = bola(jardin, 0.42, 0x8a5a2a, 0, 1.05, -12);
 // brote (tallo + dos hojas): escala según el beat
 const brote = new THREE.Group(); brote.position.set(0, 0.4, -12); scene.add(brote);
@@ -74,19 +91,10 @@ const brote = new THREE.Group(); brote.position.set(0, 0.4, -12); scene.add(brot
   const h2 = bola(brote, 0.85, 0x57b84a, 0.8, 2.9, 0); h2.scale.set(1.3, 0.5, 0.6); h2.rotation.z = -0.5;
   const h3 = bola(brote, 0.7, 0x6fce5f, 0, 3.4, 0); h3.scale.set(1.1, 0.5, 0.6);
 }
-// árbol adulto (visible desde el beat 7)
-const arbol = new THREE.Group(); arbol.position.set(0, 0, -13); scene.add(arbol);
-{
-  cil(arbol, 0.8, 1.3, 7.5, 0x7a5230, 0, 3.7, 0, 10);
-  bola(arbol, 4.6, 0x3f8f35, 0, 10.5, 0);
-  bola(arbol, 3.4, 0x4da344, -3.4, 8.6, 0.5);
-  bola(arbol, 3.2, 0x57b84a, 3.4, 8.8, -0.4);
-  bola(arbol, 2.4, 0x3f8f35, 0.5, 13, 0.3);
-  for (const [ax, ay] of [[-2.2, 9.6], [1.8, 11.4], [3.2, 8.2], [-3.4, 7.8], [0.4, 12.6]])
-    bola(arbol, 0.42, 0xd2483d, ax, ay, 2.2);
-  const sombra = new THREE.Mesh(new THREE.CircleGeometry(6.5, 22), new THREE.MeshBasicMaterial({ color: 0x2e5a24, transparent: true, opacity: 0.35 }));
-  sombra.rotation.x = -Math.PI / 2; sombra.position.set(0.8, 0.06, 1.5); arbol.add(sombra);
-}
+// árbol adulto (visible desde el beat 7): prop de la biblioteca — ramas,
+// cinco copas que se mecen con el aire, frutos y sombra suave degradada
+const arbol = FND.prop('arbol', { h: 8.6, copa: 4.4, frutos: 0xd2483d, semilla: 3 });
+arbol.position.set(0, 0, -13); scene.add(arbol);
 // lluvia (gotas que caen en el beat 4)
 const lluvia = new THREE.Group(); scene.add(lluvia);
 const gotas = [];
@@ -108,6 +116,7 @@ const CFG_N = { piel: '#f6c89f', iris: '#2e5a8a', pelo: '#8a5a2a', estiloPelo: '
 const CARAS_N = ['sorpresa', 'feliz', 'normal', 'feliz', 'sorpresa', 'feliz', 'feliz', 'feliz'];
 const TEX_N = CARAS_N.map(c => texCfg({ ...CFG_N, cara: c }));
 const nina = persona(scene, TEX_N[0], -4.6, 0, -9);
+FND.sombra(scene, { x: -4.6, z: -9, r: 1.9, op: 0.4 }); // la niña apoya en el suelo
 // ---- cámara
 const PLANOS = [
   { p0: [20, 13, 18], p1: [16, 11, 12], l0: [0, 7, -20], l1: [0, 7, -20] },       // 1 gancho: el jardín y la semilla que cae
@@ -130,6 +139,7 @@ function camaraEn(t) {
   camera.lookAt(lk);
 }
 function posar(t) {
+  FND.tick(t); // ambiente vivo: partículas, copas que se mecen, farol, nubes
   const b = BEAT(t);
   nina.material.map = TEX_N[b];
   nina.position.y = PIE + Math.sin(t * 1.5) * 0.04;

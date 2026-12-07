@@ -2,6 +2,9 @@
 """Verificación de un MP4 terminado contra el estándar de la línea:
 H.264 1080×1920 + AAC, duración ≥59,5 s, −15..−14 LUFS, pico ≤ −1 dB,
 0 silencios >2,5 s y balance voz−música ≥ +15 dB (frase 4).
+MÁS la QA visual de detalle (verificar_visual.py, orden 2026-12-06): un
+plano con el fondo plano/vacío marca el video como NO ok — no cuenta como
+hecho aunque el audio y el formato estén perfectos.
 
 Uso: verificar.py <id>   → imprime JSON; exit 0 si ok, 1 si no.
 Funciones tomadas de driver_ronda2.py de la línea local.
@@ -62,6 +65,23 @@ def balance(vid):
     return round(rv - rm, 2)
 
 
+def verificar_visual(vid, out):
+    """QA visual de detalle: 1 fotograma por plano, métricas de fondo.
+    Devuelve {'ok': bool, 'rehacer': [...]} o {'error': ...} si la
+    herramienta falla (el fallo queda registrado, no se esconde)."""
+    tj = f"{BASE}/audio/{vid}/tiempos.json"
+    if not os.path.exists(tj):
+        return None
+    sal = f"{BASE}/qa_visual/{vid}"
+    try:
+        run([sys.executable, f"{BASE}/verificar_visual.py", out,
+             "--tiempos", tj, "--salida", sal], timeout=900)
+        inf = json.load(open(f"{sal}/qa_visual.json"))
+        return {"ok": inf["ok"], "rehacer": inf["rehacer"]}
+    except Exception as e:
+        return {"error": str(e)[:200]}
+
+
 def verificar(vid, cfg):
     out = f"{BASE}/salida/{cfg['archivo']}"
     if not os.path.exists(out):
@@ -79,9 +99,12 @@ def verificar(vid, cfg):
           and lufs is not None and -15.0 <= lufs <= -14.0
           and tp is not None and tp <= -1.0 + 0.06
           and sil == 0 and bal is not None and bal >= 15)
+    vis = verificar_visual(vid, out)
+    if vis and vis.get("ok") is False:
+        ok = False  # plano pobre/feo = video no hecho (orden 2026-12-06)
     return {"archivo": cfg["archivo"], "dur": round(dur, 2),
             "lufs": lufs, "pico": tp, "silencios": sil, "balance": bal,
-            "ok": ok, "bytes": os.path.getsize(out)}
+            "ok": ok, "bytes": os.path.getsize(out), "visual": vis}
 
 
 def main():
