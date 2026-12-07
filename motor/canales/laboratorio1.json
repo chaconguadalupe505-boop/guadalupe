@@ -1,0 +1,27 @@
+{
+ "archivo": "laboratorio1.mp4",
+ "canal": "Laboratorio en 60",
+ "estilo_musica": "campana",
+ "frases": [
+  "¿Sabías que un simple perro, una campana y un plato de comida cambiaron para siempre lo que sabemos sobre cómo aprende el cerebro humano?",
+  "El científico ruso Iván Pavlov estudiaba la digestión de los perros, y notó algo curioso: los animales babeaban antes de ver siquiera su comida diaria.",
+  "Babeaban al escuchar los pasos de quien los alimentaba, como si su cuerpo ya supiera, de antemano, que la comida estaba a punto de llegar.",
+  "Entonces Pavlov tuvo una idea brillante: tocar una campana justo antes de darles de comer, y repetir esa misma escena muchas veces, día tras día.",
+  "Al principio, la campana no significaba nada para los perros, pero con las repeticiones su cerebro unió el sonido con la comida de forma automática.",
+  "Después de un tiempo, bastaba con tocar la campana, sin comida alguna, y los perros empezaban a babear igual, esperando su plato con mucha ilusión.",
+  "A eso lo llamó reflejo condicionado, y demostró que aprendemos conectando estímulos, igual que conectas una canción con un recuerdo bonito de tu infancia querida.",
+  "Y pensar que todo empezó con un perro que babeaba antes de tiempo… ¿qué sonidos te hacen a ti anticipar algo rico o algo emocionante?"
+ ],
+ "id": "laboratorio1",
+ "subs": [
+  "Un perro, una campana y un plato\\Ncambiaron lo que sabemos del aprendizaje.",
+  "Pavlov notó que sus perros babeaban\\Nantes de ver siquiera la comida.",
+  "Babeaban al oír los pasos de quien\\Nlos alimentaba: su cuerpo ya lo sabía.",
+  "Tocó una campana antes de darles de\\Ncomer, y repitió la escena muchas veces.",
+  "Con las repeticiones, el cerebro de los\\Nperros unió el sonido con la comida.",
+  "Después bastaba la campana, sin comida,\\Ny los perros babeaban igual, esperando.",
+  "Lo llamó reflejo condicionado: aprendemos\\Nconectando estímulos, como canciones y recuerdos.",
+  "Todo empezó con un perro que babeaba…\\N¿qué sonidos te anticipan algo a ti?"
+ ],
+ "titulo": "El perro de Pavlov y el experimento de la campana"
+}

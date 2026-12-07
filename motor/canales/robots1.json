@@ -1,0 +1,27 @@
+{
+ "archivo": "robots1.mp4",
+ "canal": "Robots en 60",
+ "estilo_musica": "synth",
+ "frases": [
+  "¿Sabías que unos robots pequeños ya reparten comida por las aceras, esquivan personas, cruzan calles con cuidado y llegan solitos hasta la puerta de tu casa?",
+  "Estos repartidores rodantes guardan pizzas, mercados y paquetes en una caja segura que solo se abre cuando el cliente escribe su código en el teléfono.",
+  "No tienen ojos como nosotros, pero usan cámaras, sensores y láseres que dibujan un mapa del barrio cientos de veces en cada segundo del recorrido.",
+  "Su velocidad es la de una persona caminando, porque comparten la acera con niños, abuelos, perros y bicicletas, y deben frenar ante cualquier sorpresa inesperada.",
+  "Cuando la batería se agota, el robot busca su estación, se conecta solo y espera paciente hasta quedar listo para repartir el siguiente pedido del día.",
+  "En varias ciudades universitarias estos robots ya son vecinos conocidos: los estudiantes los saludan, les toman fotos y hasta les ponen nombres graciosos y cariñosos.",
+  "También ayudan al planeta, porque son eléctricos, no queman gasolina y reemplazan viajes cortos en auto que llenaban las calles de humo y ruido innecesario.",
+  "La próxima vez que veas una cajita con ruedas esperando el semáforo, salúdala con calma… ¿y si dentro viaja justo tu cena favorita de esta noche?"
+ ],
+ "id": "robots1",
+ "subs": [
+  "Unos robots pequeños ya reparten comida\\Npor las aceras de la ciudad.",
+  "Guardan pizzas y paquetes en una caja\\Nque solo abre el cliente.",
+  "Usan cámaras, sensores y láseres para\\Ndibujar un mapa del barrio.",
+  "Caminan despacio, compartiendo la acera\\Ncon niños, perros y bicicletas.",
+  "Cuando se agota la batería, buscan\\Nsu estación y se recargan solos.",
+  "Los estudiantes los saludan y hasta\\Nles ponen nombres graciosos.",
+  "Son eléctricos y reemplazan viajes cortos\\Nque llenaban las calles de humo.",
+  "¿Y si dentro de esa cajita con ruedas\\Nviaja justo tu cena favorita?"
+ ],
+ "titulo": "Los robots repartidores que ya caminan por las aceras"
+}
