@@ -67,6 +67,101 @@ const tema = new THREE.Group(); tema.position.set(2, 0, -15); scene.add(tema);
 }
 FND.sombra(scene, { x: 2, z: -15, r: 5.0, op: 0.3 });
 
+// ---------- EXTRA plano 4 (índice 3): 17 años de obra con tuneladoras ----------
+// Tiro desde (-10,6.5,0) hacia (1,4,-13): corredor de suelo x -6..2, z -8..-16,
+// rocas sobre la falda frontal del cono y cielo lejano a la derecha (x 14..26).
+const extra3 = new THREE.Group(); scene.add(extra3);
+{
+  const tbm = new THREE.Group(); tbm.position.set(-0.5, 0, -15); tbm.rotation.y = 0.35; extra3.add(tbm);
+  const cuerpoT = cil(tbm, 2.3, 2.3, 3.4, 0x8a929e, 0, 2.3, 0, 16); cuerpoT.rotation.x = Math.PI / 2;
+  const discoT = cil(tbm, 2.35, 2.35, 0.5, 0xd2483d, 0, 2.3, 1.9, 18); discoT.rotation.x = Math.PI / 2;
+  bola(tbm, 0.55, 0xf2c53d, 0, 2.3, 2.25);
+  for (let i = 0; i < 4; i++) { const pala = caja(tbm, 0.5, 1.9, 0.3, 0xf2c53d, 0, 2.3, 2.2); pala.rotation.z = i * Math.PI / 4; }
+  caja(tbm, 3.4, 1.6, 2.6, 0x3d7bd9, 0, 1.1, -3.2);
+  for (const px of [-4.9, -3.4]) { cil(extra3, 0.09, 0.09, 5.2, 0x9aa0a6, px, 2.6, -13, 8); }
+  caja(extra3, 2.2, 0.18, 1.1, 0xb5854d, -4.15, 3.4, -13);
+  caja(extra3, 2.2, 0.18, 1.1, 0xb5854d, -4.15, 1.8, -13);
+  cil(extra3, 0.14, 0.18, 11, 0xf2a03d, 4, 5.5, -18, 10); // grúa de obra
+  const pluma = caja(extra3, 7.5, 0.35, 0.35, 0xf2a03d, 1.8, 10.8, -18); pluma.rotation.z = 0.1;
+  cil(extra3, 0.04, 0.04, 3.4, 0x37424e, -1.2, 9.2, -18, 6);
+  bola(extra3, 0.85, 0x7e8a94, -1.2, 7.2, -18);
+  const cinta = caja(extra3, 6.5, 0.35, 1.0, 0x5a4632, -5.5, 1.6, -16); cinta.rotation.z = 0.38; // cinta de escombros
+  const obreros3 = [[-4, -9], [-2.5, -10.5], [0, -9.5], [-6, -11], [1.5, -12]];
+  for (const [ox, oz] of obreros3) {
+    cil(extra3, 0.3, 0.38, 1.05, 0xf2a03d, ox, 0.55, oz, 8);
+    bola(extra3, 0.34, 0xf6c89f, ox, 1.38, oz);
+    const casco = bola(extra3, 0.37, 0xf2c53d, ox, 1.52, oz); casco.scale.y = 0.55;
+  }
+  const roca3a = FND.prop('roca', { r: 1.2, semilla: 121 }); roca3a.position.set(-5.5, 0, -12.5); extra3.add(roca3a);
+  const roca3b = FND.prop('roca', { r: 1.0, semilla: 123 }); roca3b.position.set(2.5, 0, -13); extra3.add(roca3b);
+  bola(extra3, 0.7, 0x6e7a84, 0, 3.2, -10.2); // rocas y nieve pegadas a la falda del cono
+  bola(extra3, 0.6, 0x7e8a94, 4.5, 4.2, -11.2);
+  bola(extra3, 0.65, 0x6e7a84, -3, 5, -13.3);
+  const nieve3a = bola(extra3, 1.1, 0xffffff, 1.5, 8.5, -13.9); nieve3a.scale.set(1.3, 0.5, 0.7);
+  const nieve3b = bola(extra3, 0.9, 0xffffff, 5, 9.5, -15.8); nieve3b.scale.set(1.2, 0.5, 0.7);
+  const nub3a = FND.prop('nube', { t: 3.4, x: 18 }); nub3a.position.set(18, 18, -48); extra3.add(nub3a);
+  const nub3b = FND.prop('nube', { t: 4.2, x: 24 }); nub3b.position.set(24, 21, -58); extra3.add(nub3b);
+  const nub3c = FND.prop('nube', { t: 2.6, x: 14 }); nub3c.position.set(14, 15.5, -42); extra3.add(nub3c);
+  FND.pasto(extra3, { n: 110, cx: -3, cz: -10, rx: 10, rz: 5, semilla: 131 });
+  FND.floresCampo(extra3, { n: 26, cx: -3, cz: -10, rx: 9, rz: 4.5, semilla: 137 });
+  FND.particulas(extra3, { n: 40, color: 0xfff2b0, size: 0.45, centro: [-1, 4, -12], dims: [18, 7, 12], vel: 0.4, opacidad: 0.6, semilla: 139 });
+}
+// ---------- EXTRA plano 6 (índice 5): la roca caliente y el enfriamiento ----------
+// Tiro desde (-12.5,5.6,4) hacia (0,4.5,-14): corredor x -6..2, z -8..-17,
+// cielo lejano visible a la derecha (x 16..26, z -44..-62).
+const extra5 = new THREE.Group(); scene.add(extra5);
+{
+  for (const [fx, fz, s] of [[-3, -15, 1], [1.5, -17.5, 0.8]]) { // torres de ventilación
+    const fan = new THREE.Group(); fan.position.set(fx, 0, fz); fan.scale.setScalar(s); extra5.add(fan);
+    cil(fan, 0.5, 0.7, 1.2, 0x6e7a84, 0, 0.6, 0, 10);
+    const aro = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.22, 8, 20), TOON(0x9aa2ae)); aro.position.set(0, 2.6, 0.6); fan.add(aro);
+    for (let i = 0; i < 3; i++) { const aspa = caja(fan, 0.45, 1.25, 0.12, 0x3d7bd9, 0, 2.6, 0.62); aspa.rotation.z = i * Math.PI / 3; }
+    cil(fan, 0.09, 0.09, 1.5, 0x6e7a84, 0, 1.6, 0.2, 8);
+  }
+  const tubo5a = cil(extra5, 0.32, 0.32, 7, 0xb9c2cc, -3.4, 0.45, -11.5, 10); tubo5a.rotation.z = Math.PI / 2; tubo5a.rotation.y = 0.5;
+  const tubo5b = cil(extra5, 0.26, 0.26, 5.5, 0x9aa2ae, 0.8, 0.4, -13.5, 10); tubo5b.rotation.z = Math.PI / 2; tubo5b.rotation.y = -0.4;
+  cil(extra5, 1.1, 1.1, 3.2, 0x7ec3ee, -6, 1.6, -13, 14); // tanque de agua fría
+  cil(extra5, 0.85, 0.85, 2.5, 0x9fd4e8, 3, 1.25, -14, 14);
+  bola(extra5, 0.6, 0xd2483d, -5, 0.4, -9); // rocas al rojo por el calor profundo
+  bola(extra5, 0.45, 0xf2a03d, -1.5, 0.3, -8);
+  bola(extra5, 0.5, 0xe86a3d, 1, 0.35, -10);
+  for (const [ox, oz] of [[-4, -10.5], [0, -11], [-1, -13]]) {
+    cil(extra5, 0.3, 0.38, 1.05, 0xf2a03d, ox, 0.55, oz, 8);
+    bola(extra5, 0.34, 0xf6c89f, ox, 1.38, oz);
+    const casco = bola(extra5, 0.37, 0xffffff, ox, 1.52, oz); casco.scale.y = 0.55;
+  }
+  const cart5 = FND.prop('cartel', { texto: 'AIRE FRÍO', semilla: 143 }); cart5.position.set(-6.5, 0, -16.5); cart5.rotation.y = 0.4; extra5.add(cart5);
+  const farol5 = FND.prop('farol', { h: 3.8 }); farol5.position.set(-7, 0, -11); extra5.add(farol5);
+  const caja5 = FND.prop('caja', { semilla: 145 }); caja5.position.set(2.8, 0, -10.5); extra5.add(caja5);
+  const nub5a = FND.prop('nube', { t: 3.6, x: 20 }); nub5a.position.set(20, 19, -50); extra5.add(nub5a);
+  const nub5b = FND.prop('nube', { t: 4.2, x: 25 }); nub5b.position.set(25, 22, -60); extra5.add(nub5b);
+  const nub5c = FND.prop('nube', { t: 2.6, x: 16 }); nub5c.position.set(16, 16, -44); extra5.add(nub5c);
+  FND.particulas(extra5, { n: 65, color: 0xffffff, size: 0.65, centro: [0, 6, -14], dims: [16, 10, 10], vel: 0.5, opacidad: 0.7, semilla: 141 }); // vapor
+}
+// ---------- EXTRA plano 8 (índice 7): cierre panorámico con el valle poblado ----------
+// Tiro desde (18,12,15) hacia (0,7,-20): corredor x -3..12, z 1..-15 y
+// cielo lejano visible a la izquierda (x -20..-4, z -50..-70).
+const extra7 = new THREE.Group(); scene.add(extra7);
+{
+  FND.pasto(extra7, { n: 220, cx: 0, cz: -11, rx: 22, rz: 10, evitar: { x: 2, z: -10.5, r: 3 }, semilla: 149 });
+  FND.floresCampo(extra7, { n: 60, cx: 0, cz: -11, rx: 20, rz: 9, semilla: 151 });
+  const arb7a = FND.prop('arbol', { h: 5, semilla: 153 }); arb7a.position.set(7, 0, -3); extra7.add(arb7a);
+  const arb7b = FND.prop('arbol', { h: 4.4, semilla: 155 }); arb7b.position.set(2, 0, -4); extra7.add(arb7b);
+  const arb7c = FND.prop('arbol', { h: 6, semilla: 157 }); arb7c.position.set(12, 0, -14); extra7.add(arb7c);
+  const roca7a = FND.prop('roca', { r: 1.1, semilla: 159 }); roca7a.position.set(5, 0, 1); extra7.add(roca7a);
+  const roca7b = FND.prop('roca', { r: 0.9, semilla: 161 }); roca7b.position.set(-1, 0, -9); extra7.add(roca7b);
+  const far7a = FND.prop('farol', { h: 4.2 }); far7a.position.set(4, 0, -6); extra7.add(far7a);
+  const far7b = FND.prop('farol', { h: 4.2 }); far7b.position.set(-3, 0, -14); extra7.add(far7b);
+  const cart7 = FND.prop('cartel', { texto: '57 KM', semilla: 163 }); cart7.position.set(6, 0, -9); cart7.rotation.y = -0.3; extra7.add(cart7);
+  const nub7a = FND.prop('nube', { t: 4.0, x: -14 }); nub7a.position.set(-14, 20, -58); extra7.add(nub7a);
+  const nub7b = FND.prop('nube', { t: 4.6, x: -4 }); nub7b.position.set(-4, 23, -70); extra7.add(nub7b);
+  const nub7c = FND.prop('nube', { t: 3.0, x: -20 }); nub7c.position.set(-20, 17, -50); extra7.add(nub7c);
+  for (const [gx, gy, gz] of [[-10, 18, -45], [-6, 20, -52]]) {
+    const ala1 = caja(extra7, 0.95, 0.09, 0.2, 0x2a3440, gx - 0.42, gy, gz); ala1.rotation.z = 0.45;
+    const ala2 = caja(extra7, 0.95, 0.09, 0.2, 0x2a3440, gx + 0.42, gy, gz); ala2.rotation.z = -0.45;
+  }
+  FND.particulas(extra7, { n: 44, color: 0xfff2b0, size: 0.45, centro: [0, 7, -12], dims: [30, 11, 20], vel: 0.35, opacidad: 0.55, semilla: 167 });
+}
 // ---------- personaje chibi ----------
 const CFG_P = { piel: '#f6c89f', iris: '#6e4525', pelo: '#6e4525', estiloPelo: 'gorra', ropa: '#f2a03d', acento: '#39404d', camisa: '#f7f1de' };
 const CARAS_P = ['sorpresa', 'normal', 'sorpresa', 'normal', 'sorpresa', 'preocupada', 'feliz', 'feliz'];
@@ -100,6 +195,9 @@ function posar(t) {
   pers.material.map = TEX_P[b];
   pers.position.y = PIE + Math.sin(t * 1.5) * 0.04;
   pers.visible = (b !== 3);
+  extra3.visible = (b === 3);
+  extra5.visible = (b === 5);
+  extra7.visible = (b === 7);
 
   const avance = suave(clamp01((t - STARTS[0]) / Math.max(1, DUR)));
   tema.userData.tren.position.x = -9 + avance * 15 + ((b === 6) ? 2.5 : 0);

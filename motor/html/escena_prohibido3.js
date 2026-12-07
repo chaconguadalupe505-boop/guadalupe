@@ -61,6 +61,48 @@ FND.sombra(tema, { x: 0, z: -14, r: 5, op: 0.35 });
 const barco = new THREE.Group(); barco.position.set(-14, 0.6, -6); tema.add(barco);
 caja(barco, 4.6, 1.1, 1.8, 0x7a2e22, 0, 0.5, 0);
 caja(barco, 1.6, 1.4, 1.4, 0xd8d8d0, -0.6, 1.6, 0);
+// ---------- EXTRA plano 6 (índice 5): la evacuación de 1974 ----------
+// Grupo visible SOLO en ese beat. El tiro va de (10,6,1) a (-1,3.6,-12):
+// el corredor de suelo visible baja en diagonal (4,-7) -> (-9,-22) y el
+// cielo lejano visible cae a la izquierda (x -22..-12, z -40..-60).
+// Muebles, maletas, juguetes y la tele abandonados pueblan ese corredor y
+// dos barcos de evacuación cierran el fondo junto a los edificios.
+const extra5 = new THREE.Group(); scene.add(extra5);
+{
+  const mesa5 = FND.prop('mesa', { semilla: 61 }); mesa5.position.set(1.5, 0, -9); mesa5.rotation.y = 0.4; extra5.add(mesa5);
+  const silla5a = FND.prop('silla', { semilla: 63 }); silla5a.position.set(0.2, 0, -11.5); silla5a.rotation.y = 2.6; extra5.add(silla5a);
+  const silla5b = FND.prop('silla', { semilla: 65 }); silla5b.position.set(3.1, 0, -12.6); silla5b.rotation.y = -0.7; extra5.add(silla5b);
+  caja(extra5, 1.5, 1.1, 0.5, 0x2e3436, -2.5, 0.55, -13.5, 0.3); // televisor abandonado
+  caja(extra5, 1.15, 0.8, 0.08, 0x9fd4e8, -2.42, 0.58, -13.22, 0.3); // su pantalla
+  caja(extra5, 1.25, 0.5, 0.6, 0x8a2432, 2.1, 0.25, -7.2, 0.5); // maletas de la huida
+  caja(extra5, 1.0, 0.42, 0.5, 0x3d7bd9, 2.7, 0.21, -7.9, -0.3);
+  caja(extra5, 1.1, 0.45, 0.55, 0xa5763a, -3.2, 0.23, -15.2, 0.9);
+  caja(extra5, 0.95, 0.4, 0.5, 0x6a6e6a, -4.6, 0.2, -17.5, 0.2);
+  bola(extra5, 0.34, 0xd2483d, -1.0, 0.34, -8.6); // juguetes olvidados
+  bola(extra5, 0.26, 0xf2c53d, 0.4, 0.26, -9.6);
+  bola(extra5, 0.3, 0x3f9e4d, -0.4, 0.3, -10.4);
+  const caja5a = FND.prop('caja', { semilla: 67 }); caja5a.position.set(4.1, 0, -4.2); extra5.add(caja5a);
+  const roca5a = FND.prop('roca', { r: 1.0, semilla: 69 }); roca5a.position.set(-5.8, 0, -19.5); extra5.add(roca5a);
+  const farol5 = FND.prop('farol', { h: 3.6 }); farol5.position.set(-3.8, 0, -18.2); extra5.add(farol5);
+  const cartel5 = FND.prop('cartel', { texto: 'PUERTO', semilla: 71 }); cartel5.position.set(-6.8, 0, -20.5); cartel5.rotation.y = 0.35; extra5.add(cartel5);
+  for (const [bx, bz, s] of [[-8, -21.5, 1], [-12.5, -25, 1.35]]) { // barcos de evacuación
+    const b5 = new THREE.Group(); b5.position.set(bx, 0.3, bz); b5.scale.setScalar(s); extra5.add(b5);
+    caja(b5, 5.2, 1.2, 2.0, 0x7a2e22, 0, 0.6, 0);
+    caja(b5, 1.8, 1.5, 1.5, 0xd8d8d0, -0.7, 1.9, 0);
+    cil(b5, 0.09, 0.11, 4.6, 0x6e4525, 1.4, 3.4, 0, 8);
+    caja(b5, 1.5, 1.0, 0.08, 0xe8dcc4, 1.95, 4.6, 0);
+    caja(b5, 0.8, 0.5, 0.6, 0x8a2432, 0.9, 1.45, 0.4); // bultos a bordo
+    caja(b5, 0.7, 0.45, 0.55, 0x3d7bd9, 1.7, 1.4, -0.4);
+  }
+  const nub5a = FND.prop('nube', { t: 3.6, x: -16 }); nub5a.position.set(-16, 17, -48); extra5.add(nub5a);
+  const nub5b = FND.prop('nube', { t: 4.4, x: -22 }); nub5b.position.set(-22, 20.5, -58); extra5.add(nub5b);
+  const nub5c = FND.prop('nube', { t: 2.6, x: -12 }); nub5c.position.set(-12, 14.5, -40); extra5.add(nub5c);
+  for (const [gx, gy, gz] of [[-14, 15, -38], [-18, 17.5, -44], [-10, 13, -34]]) { // gaviotas
+    const ala1 = caja(extra5, 0.95, 0.09, 0.2, 0x2a3440, gx - 0.42, gy, gz); ala1.rotation.z = 0.45;
+    const ala2 = caja(extra5, 0.95, 0.09, 0.2, 0x2a3440, gx + 0.42, gy, gz); ala2.rotation.z = -0.45;
+  }
+  FND.particulas(extra5, { n: 55, color: 0xffffff, size: 0.5, centro: [-3, 5, -13], dims: [22, 10, 18], vel: 0.6, opacidad: 0.65, semilla: 73 });
+}
 // personaje chibi de cabeza grande
 const CFG_N = { piel: '#e8a878', iris: '#2e5a8a', pelo: '#8a5a2a', estiloPelo: 'sombreroAncho', ropa: '#39404d', acento: '#e8b64c', camisa: '#f2efe8' };
 const CARAS_N = ['sorpresa','normal','feliz','normal','sorpresa','normal','feliz','sorpresa'];
@@ -97,6 +139,7 @@ function posar(t) {
   barco.position.x = -14 + Math.sin(t * 0.35) * 1.2;
   barco.position.y = 0.6 + Math.sin(t * 1.1) * 0.15;
   barco.visible = b === 5 || b === 7;
+  extra5.visible = (b === 5);
   for (const ed of edificios) ed.rotation.z = Math.sin(t * 0.3) * 0.002;
   camaraEn(t);
 }

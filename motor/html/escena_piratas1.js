@@ -80,6 +80,8 @@ function junco(padre, x, z, s) {
 junco(flota, 10, -40, 1.15);
 junco(flota, 19.5, -52, 1.5);
 junco(flota, 3.5, -33, 0.8);
+junco(flota, 14, -38, 1.0);
+junco(flota, 6, -45, 1.3);
 { // cañón, balas y barriles de pólvora en cubierta (capa media)
   caja(extra5, 1.9, 0.7, 1.3, 0x6e4525, -1.5, 0.4, -8.5);
   const tuboC = cil(extra5, 0.26, 0.36, 2.7, 0x2e343c, -1.2, 1.25, -8.5, 10); tuboC.rotation.z = 1.05;
@@ -105,6 +107,18 @@ junco(flota, 3.5, -33, 0.8);
   const nub1 = FND.prop('nube', { t: 3.4, x: 9 }); nub1.position.set(9, 17.5, -46); extra5.add(nub1);
   const nub2 = FND.prop('nube', { t: 2.6, x: 21 }); nub2.position.set(21, 20, -60); extra5.add(nub2);
   FND.particulas(extra5, { n: 42, color: 0xffffff, size: 0.45, centro: [1, 3.5, -13], dims: [30, 6, 20], vel: 0.7, opacidad: 0.6, semilla: 91 });
+  // refuerzo del NUEVO encuadre del índice 5: la cámara mira desde (-7,6,1)
+  // hacia (8,5,-30), así que la espuma, las nubes y las gaviotas extra van
+  // sobre ese corredor (personaje -> su barco -> flota centrada al fondo)
+  const espumas2 = [[-2, -14], [3, -20], [8, -24], [12, -28], [0, -26], [6, -15], [11, -19], [-5, -20], [14, -33], [4, -31], [9, -36], [-3, -29]];
+  for (const [ex, ez] of espumas2) { const e = bola(extra5, 0.8, 0xdff2ff, ex, 0.1, ez); e.scale.set(1.8, 0.26, 0.85); }
+  const nub3 = FND.prop('nube', { t: 3.0, x: 16 }); nub3.position.set(16, 15, -38); extra5.add(nub3);
+  const nub4 = FND.prop('nube', { t: 3.8, x: 12 }); nub4.position.set(12, 18.5, -52); extra5.add(nub4);
+  for (const [gx, gy, gz] of [[12, 14, -36], [15, 16, -42], [9, 12.5, -31]]) {
+    const ala1 = caja(extra5, 0.95, 0.09, 0.2, 0x2a3440, gx - 0.42, gy, gz); ala1.rotation.z = 0.45;
+    const ala2 = caja(extra5, 0.95, 0.09, 0.2, 0x2a3440, gx + 0.42, gy, gz); ala2.rotation.z = -0.45;
+  }
+  FND.particulas(extra5, { n: 36, color: 0xffffff, size: 0.5, centro: [7, 5, -22], dims: [26, 9, 20], vel: 0.7, opacidad: 0.6, semilla: 93 });
 }
 
 // ---------- personaje chibi ----------
@@ -120,7 +134,7 @@ const PLANOS = [
   { p0: [14, 10, 8], p1: [11, 8.5, 3], l0: [3, 7, -28], l1: [3, 7, -28] },
   { p0: [-11, 7, 2], p1: [-8.5, 6, -2], l0: [1, 4, -13], l1: [1, 4, -13] },
   { p0: [5.5, 3.8, -3], p1: [4.6, 3.4, -5.5], l0: [1.5, 2.6, -12.5], l1: [1.5, 2.6, -12.5] },
-  { p0: [-13, 5.6, 5], p1: [-10.6, 4.9, 1], l0: [0.5, 4.2, -14], l1: [0.5, 4.2, -14] },
+  { p0: [-8, 6.2, 3], p1: [-6.8, 5.6, 0], l0: [8, 5, -30], l1: [8, 5, -30] },
   { p0: [18, 12, 13], p1: [14.5, 10, 8], l0: [0, 7.5, -15], l1: [0, 7.5, -15] },
   { p0: [16, 11, 12], p1: [20, 13, 18], l0: [0, 7, -20], l1: [0, 7, -20] },
 ];

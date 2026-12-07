@@ -101,6 +101,25 @@ const prensa = new THREE.Group(); scene.add(prensa);
   const arbP = FND.prop('arbusto', { r: 1.4, hojas: ['#3a5c33', '#446e3c'], semilla: 33 }); arbP.position.set(4, 0, -11.5); prensa.add(arbP);
   const rocaP2 = FND.prop('roca', { r: 1.1, color: 0x7a6a58, semilla: 35 }); rocaP2.position.set(-8, 0, -16); prensa.add(rocaP2);
   FND.particulas(prensa, { n: 55, color: 0xdfeaff, size: 0.55, centro: [-2, 13, -38], dims: [46, 18, 26], vel: 0.2, opacidad: 0.8, semilla: 97 });
+  // refuerzo índice 2 (2ª corrección): el tiro nuevo va de (10,7.4,1.5) a
+  // (0.5,4.2,-22); cielo nocturno con campo de estrellas DENSO (las de la
+  // textura del cielo son de 1 px y no dan textura de bloque) y suelo del
+  // corredor con pasto, más placas, un camión y otra cámara de prensa
+  FND.particulas(prensa, { n: 130, color: 0xffffff, size: 0.7, centro: [-3, 15, -42], dims: [54, 20, 22], vel: 0.15, opacidad: 0.95, semilla: 101 });
+  FND.pasto(prensa, { n: 130, cx: -1, cz: -19, rx: 16, rz: 8, semilla: 103, colores: [0x6a7a44, 0x7a8a52, 0x5c6c3a] });
+  const placas2 = [[-6, -17, 0.7], [2.5, -20, -0.5], [-2.5, -11.5, 0.2], [6.5, -15.5, 0.9], [-8, -23, -0.2], [1, -27, 0.5]];
+  for (const [px, pz, ry] of placas2) { const pl = caja(prensa, 1.9, 0.13, 1.2, 0x9aa2ae, px, 0.16, pz); pl.rotation.set(0.12, ry, 0.08); }
+  caja(prensa, 3.9, 1.5, 1.9, 0x5a5148, 8.5, 1.3, -20); // camión de reparto de periódicos
+  caja(prensa, 1.6, 1.3, 1.85, 0x6a6156, 11.2, 1.15, -20);
+  for (const [wx, wz] of [[7.2, -19], [9.8, -19], [7.2, -21], [9.8, -21]]) {
+    const r = cil(prensa, 0.52, 0.52, 0.2, 0x1e2226, wx, 0.52, wz, 12); r.rotation.x = Math.PI / 2;
+  }
+  cil(prensa, 0.06, 0.06, 1.6, 0x37424e, 3, 0.8, -18, 6); // segunda cámara con flash
+  caja(prensa, 0.95, 0.7, 0.9, 0x2c343c, 3, 1.85, -18);
+  bola(prensa, 0.3, 0xffffff, 3, 2.55, -18);
+  const luzP3 = FND.prop('farol', { h: 3 }); luzP3.position.set(-9, 0, -14.5); prensa.add(luzP3);
+  const cercaP = FND.prop('cerca', { n: 6, semilla: 105 }); cercaP.position.set(-6, 0, -26); cercaP.rotation.y = 0.35; prensa.add(cercaP);
+  const arbP2 = FND.prop('arbusto', { r: 1.5, hojas: ['#3a5c33', '#446e3c'], semilla: 107 }); arbP2.position.set(5, 0, -13); prensa.add(arbP2);
 }
 // ---------- EXTRA plano 6 (índice 5): el globo del proyecto espía secreto ----------
 // Grupo visible SOLO en ese beat: globo de gran altitud con tren de reflectores
@@ -131,6 +150,22 @@ const globo = new THREE.Group(); mogul.add(globo);
   const rocaM2 = FND.prop('roca', { r: 1.3, color: 0x7a6a58, semilla: 45 }); rocaM2.position.set(3.5, 0, -14.5); mogul.add(rocaM2);
   FND.pasto(mogul, { n: 70, cx: -3, cz: -13, rx: 16, rz: 8, semilla: 88, colores: [0x7a8a52, 0x8a9a5e, 0x6a7a44] });
   FND.particulas(mogul, { n: 40, color: 0xffe9a8, size: 0.4, centro: [-3, 6, -14], dims: [26, 10, 16], vel: 0.4, opacidad: 0.55, semilla: 93 });
+  // refuerzo índice 5 (2ª corrección): el tiro nuevo va de (7.9,5.7,-1.2) a
+  // (-2.5,5,-14) con la mira más alta: el globo principal queda dentro de
+  // cuadro y un SEGUNDO globo con reflectores llena el cielo del centro,
+  // que era la zona vacía; estrellas densas y más pasto/rocas en el suelo
+  const balon2 = bola(mogul, 1.7, 0xd8dde2, -9.5, 9.8, -23); balon2.scale.y = 1.25;
+  bola(mogul, 0.34, 0x9aa2ae, -9.5, 7.4, -23);
+  const ref3 = caja(mogul, 1.3, 0.85, 0.09, 0xf2c53d, -9.4, 6.2, -22.6); ref3.rotation.z = 0.6;
+  const ref4 = caja(mogul, 1.3, 0.85, 0.09, 0xe8b64c, -9.4, 6.2, -22.6); ref4.rotation.z = -0.6;
+  caja(mogul, 0.9, 0.55, 0.5, 0x9aa2ae, -9.3, 4.9, -22.3);
+  const eslab1 = caja(mogul, 1.1, 0.7, 0.09, 0xf2c53d, -6, 7, -19); eslab1.rotation.z = 0.5; // cadena de reflectores
+  const eslab2 = caja(mogul, 1.1, 0.7, 0.09, 0xe8b64c, -7.6, 8.2, -20.8); eslab2.rotation.z = -0.5;
+  FND.particulas(mogul, { n: 120, color: 0xffffff, size: 0.7, centro: [-4, 15, -32], dims: [44, 18, 20], vel: 0.15, opacidad: 0.95, semilla: 109 });
+  FND.pasto(mogul, { n: 120, cx: -2, cz: -12, rx: 14, rz: 7, semilla: 111, colores: [0x7a8a52, 0x8a9a5e, 0x6a7a44] });
+  const farolM = FND.prop('farol', { h: 3.2 }); farolM.position.set(2.5, 0, -9); mogul.add(farolM);
+  const rocaM3 = FND.prop('roca', { r: 0.9, color: 0x7a6a58, semilla: 113 }); rocaM3.position.set(-1.5, 0, -7.5); mogul.add(rocaM3);
+  const arbM = FND.prop('arbusto', { r: 1.3, hojas: ['#3a5c33', '#446e3c'], semilla: 115 }); arbM.position.set(4.5, 0, -13); mogul.add(arbM);
 }
 // ---------- EXTRA plano 7 (índice 6): Roswell, capital mundial de los ovnis ----------
 // Grupo visible SOLO en ese beat: museo con mini-ovni en el tejado, banderines,
@@ -172,10 +207,10 @@ FND.sombra(scene, { x: 6.4, z: -6.5, r: 1.9, op: 0.4 });
 const PLANOS = [
   { p0: [20.0, 13.0, 18], p1: [16.0, 11.0, 12], l0: [0.0, 7.0, -20], l1: [0.0, 7.0, -20] },
   { p0: [8.0, 5.5, 1], p1: [6.5, 4.8, -2], l0: [-1.6, 2.4, -10.6], l1: [-1.6, 2.4, -10.6] },
-  { p0: [12.5, 8.6, 5], p1: [10.6, 7.6, 1], l0: [1.5, 5.0, -24], l1: [1.5, 5.0, -24] },
+  { p0: [11.0, 7.8, 3], p1: [9.4, 7.0, 0], l0: [0.5, 4.2, -22], l1: [0.5, 4.2, -22] },
   { p0: [9.0, 7.0, 3], p1: [7.5, 6.2, -1], l0: [0.0, 4.0, -13], l1: [0.0, 4.0, -13] },
   { p0: [6.0, 4.2, -2], p1: [5.0, 3.8, -4], l0: [0.0, 2.2, -12], l1: [0.0, 2.2, -12] },
-  { p0: [10.0, 6.5, 2], p1: [8.5, 5.8, -1], l0: [-2.0, 4.2, -13], l1: [-2.0, 4.2, -13] },
+  { p0: [8.5, 6.0, 0], p1: [7.2, 5.4, -2.5], l0: [-2.5, 5.0, -14], l1: [-2.5, 5.0, -14] },
   { p0: [17.0, 11.0, 12], p1: [14.0, 9.5, 7], l0: [0.0, 6.0, -16], l1: [0.0, 6.0, -16] },
   { p0: [16.0, 11.0, 12], p1: [20.0, 13.0, 18], l0: [0.0, 7.0, -20], l1: [0.0, 7.0, -20] },
 ];
