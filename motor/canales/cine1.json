@@ -1,0 +1,27 @@
+{
+ "archivo": "cine1.mp4",
+ "canal": "Cine en 60",
+ "estilo_musica": "piano",
+ "frases": [
+  "¿Puede un caballo volar por un instante? En mil ochocientos setenta y ocho, una serie de fotografías famosas respondió esa pregunta para siempre jamás.",
+  "Un rico amante de los caballos, Leland Stanford, apostó que al galopar el caballo despegaba las cuatro patas del suelo al mismo tiempo, sin tocar tierra.",
+  "Para comprobarlo contrató al fotógrafo Eadweard Muibrich, un inventor paciente que colocó doce cámaras en fila junto a la pista donde correría el caballo Sali Gardner.",
+  "Unos hilos cruzaban la pista, y cuando el caballo los rompía al pasar, cada cámara disparaba su foto en orden, una tras otra, rapidísimo, sin parar.",
+  "Al revelar las imágenes apareció la respuesta: en pleno galope había un instante en que las cuatro patas estaban en el aire, recogidas bajo la panza.",
+  "Muibrich luego proyectó las fotos en un disco giratorio llamado zoopraxiscopio, y el caballo dibujado volvió a galopar ante los ojos asombrados del público entero.",
+  "Sin saberlo, aquellas fotos en fila acababan de inventar el cine: imágenes quietas que, vistas muy rápido una tras otra, crean la ilusión del movimiento.",
+  "Todo empezó con un caballo que volaba un segundo… si las fotos pudieron atrapar su galope, ¿qué movimiento te gustaría congelar a ti para mirarlo despacio?"
+ ],
+ "id": "cine1",
+ "subs": [
+  "¿Puede un caballo volar un instante?\\NUnas fotos respondieron la pregunta.",
+  "Stanford apostó que al galopar, el\\Ncaballo despegaba las cuatro patas.",
+  "Muibrich colocó doce cámaras en fila\\Njunto a la pista del caballo.",
+  "Unos hilos disparaban cada cámara\\Ncuando el caballo pasaba corriendo.",
+  "En pleno galope, las cuatro patas\\Nestaban en el aire. ¡Volaba!",
+  "Proyectó las fotos en un disco\\Ngiratorio y el caballo galopó otra vez.",
+  "Sin saberlo, acababan de inventar\\Nel cine: fotos que se mueven.",
+  "Un caballo que volaba un segundo…\\N¿qué movimiento congelarías tú?"
+ ],
+ "titulo": "El caballo de Muybridge, la primera película de la historia"
+}

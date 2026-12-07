@@ -1,0 +1,27 @@
+{
+ "archivo": "videojuegos1.mp4",
+ "canal": "Videojuegos en 60",
+ "estilo_musica": "synth",
+ "frases": [
+  "¿Sabías que el videojuego más famoso del mundo nació de una pizza incompleta, a la que un diseñador hambriento le había quitado una sola rebanada?",
+  "En mil novecientos ochenta, en Japón, el creador Toru Igüatani miraba su pizza cuando vio la forma perfecta: un círculo amarillo con la boca abierta.",
+  "Así nació Pac-Man, un personaje que solo hace dos cosas: comer puntitos en un laberinto y escapar de cuatro fantasmas de colores que lo persiguen siempre.",
+  "Cada fantasma persigue a su manera: el rojo va directo a por ti, el rosa intenta emboscarte, y el naranja, distraído, a veces se aleja sin razón.",
+  "El nombre viene del sonido japonés paku paku, que imita abrir y cerrar la boca al masticar; en los recreativos, ese sonido se escuchaba por todas partes.",
+  "Pac-Man fue un fenómeno enorme: tuvo su propia canción famosa, dibujos animados en televisión y montañas de juguetes, algo nunca visto para un personaje de videojuegos.",
+  "El juego tiene doscientos cincuenta y seis niveles, y el último está tan roto por un error del programa que resulta imposible de terminar jugando normalmente.",
+  "Todo eso salió de una pizza sin una rebanada… si una comida te inspirara un personaje, ¿qué comida elegirías tú para convertirla en héroe de videojuego?"
+ ],
+ "id": "videojuegos1",
+ "subs": [
+  "El juego más famoso nació de\\Nuna pizza sin una rebanada.",
+  "En mil novecientos ochenta, Igüatani\\Nvio la forma perfecta en su pizza.",
+  "Pac-Man come puntitos y escapa\\Nde cuatro fantasmas de colores.",
+  "Cada fantasma persigue a su manera:\\Nel rojo va directo a por ti.",
+  "Su nombre imita el sonido paku paku\\Nde abrir y cerrar la boca.",
+  "Tuvo canción, dibujos animados\\Ny montañas de juguetes.",
+  "Tiene doscientos cincuenta y seis niveles\\Ny el último está roto.",
+  "Salió de una pizza… ¿qué comida\\Nconvertirías tú en héroe?"
+ ],
+ "titulo": "Pac-Man nació de una pizza a la que le faltaba una rebanada"
+}
