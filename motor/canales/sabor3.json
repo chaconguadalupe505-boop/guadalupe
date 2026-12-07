@@ -1,0 +1,27 @@
+{
+ "archivo": "sabor3.mp4",
+ "canal": "Sabor Imposible",
+ "estilo_musica": "marimba",
+ "frases": [
+  "En Japón existe un plato tan peligroso que solo un chef con licencia especial puede prepararlo: el fugu, el famoso pez globo japonés.",
+  "El fugu guarda en su cuerpo una toxina llamada tetrodotoxina, muchísimo más potente que el cianuro, concentrada sobre todo en hígado y ovarios.",
+  "Un solo pez mal cortado puede contener veneno suficiente para matar a varias personas, y no existe ningún antídoto conocido contra esa toxina.",
+  "Por eso los cocineros entrenan durante años, practican con cientos de peces y deben aprobar un examen oficial muy estricto del gobierno japonés.",
+  "En ese examen preparan un fugu completo y luego deben comerse ellos mismos el plato que cocinaron, demostrando confianza total en su trabajo.",
+  "El chef retira con cortes precisos cada parte venenosa y sirve la carne en láminas finísimas, casi transparentes, colocadas como pétalos de flor.",
+  "Bien preparado, el fugu es seguro y muy apreciado: su sabor es delicado, sutil, y su textura firme lo convierte en manjar exclusivo.",
+  "Un plato que puede matar si se cocina mal y deleitar si se cocina bien… ¿te atreverías a probar una sola lámina de fugu?"
+ ],
+ "id": "sabor3",
+ "subs": [
+  "En Japón, solo un chef con licencia\\Npuede preparar el fugu.",
+  "El pez globo guarda tetrodotoxina,\\Nuna toxina potentísima sin antídoto.",
+  "Un solo pez mal cortado puede\\Nmatar a varias personas.",
+  "Los cocineros entrenan años y\\Naprueban un examen oficial.",
+  "En el examen deben comerse el\\Nplato que ellos prepararon.",
+  "El chef retira lo venenoso y sirve\\Nláminas finas como pétalos.",
+  "Bien hecho, es seguro, delicado\\Ny un manjar muy exclusivo.",
+  "¿Te atreverías a probar una sola\\Nlámina de este pez peligroso?"
+ ],
+ "titulo": "El fugu, el pez globo que solo un chef con licencia puede servir"
+}

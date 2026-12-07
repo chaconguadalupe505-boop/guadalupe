@@ -1,0 +1,105 @@
+// ================= universo3 · LA LLUVIA DE DIAMANTES EN NEPTUNO =================
+// El Universo en 60 Segundos: escena del motor v2 (9:16, 3 capas, ambiente vivo, 8 planos
+// distintos y el 8 como eco del 1 para el bucle).
+const Q = new URLSearchParams(location.search);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+const W = +(Q.get('w') || 1080);
+renderer.setSize(W, W * 16 / 9);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x0a1a4a, 70, 260);
+FND.vineta();
+const camera = new THREE.PerspectiveCamera(58, 9 / 16, 0.1, 600);
+const gradMap = (() => { const c = lienzo(4, 1), x = c.getContext('2d'); const g = x.createLinearGradient(0, 0, 4, 0); g.addColorStop(0, '#7d7d88'); g.addColorStop(0.55, '#c6c6cf'); g.addColorStop(1, '#ffffff'); x.fillStyle = g; x.fillRect(0, 0, 4, 1); const t = new THREE.CanvasTexture(c); t.minFilter = t.magFilter = THREE.NearestFilter; return t; })();
+const TOON = (color, extra = {}) => new THREE.MeshToonMaterial({ color, gradientMap: gradMap, ...extra });
+const hemi = new THREE.HemisphereLight(0xeaf6ff, 0x5a4a3a, 1.25); scene.add(hemi);
+const luz = new THREE.DirectionalLight(0xfff0b8, 1.4); luz.position.set(12, 30, 14); scene.add(luz);
+FND.cielo(scene, { arriba: '#061238', medio: '#123a8a', abajo: '#3d7bd9', nubes: 4, semilla: 7 });
+function caja(padre, w, h, d, color, x, y, z, ry = 0) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), TOON(color));
+  m.position.set(x, y, z); m.rotation.y = ry; padre.add(m); return m;
+}
+function cil(padre, rt, rb, h, color, x, y, z, seg = 12) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), TOON(color));
+  m.position.set(x, y, z); padre.add(m); return m;
+}
+function bola(padre, r, color, x, y, z) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 14), TOON(color));
+  m.position.set(x, y, z); padre.add(m); return m;
+}
+const geoChar = new THREE.PlaneGeometry(2.63, 4.6);
+const PIE = 2.14;
+function persona(padre, tex, x, y, z, s = 1) {
+  const m = new THREE.Mesh(geoChar, new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide }));
+  m.position.set(x, y + PIE * s, z); m.scale.setScalar(s); padre.add(m); return m;
+}
+// ---------- entorno en 3 capas + ambiente (core_fondo) ----------
+const entorno = new THREE.Group(); scene.add(entorno);
+{
+  FND.capaLejana(scene, { tema: 'mar', color: 0x1d3a7a, ancho: 360, alto: 56, y: 15, z: -125, semilla: 7 });
+  FND.suelo(scene, { color: 0x2e4a8a, radio: 72, x: 0, z: -25, y: -0.02, rep: 6, semilla: 7 });
+  const roca1 = FND.prop('roca', { r: 1.4, semilla: 3 }); roca1.position.set(-14, 0, -8); entorno.add(roca1);
+  const roca2 = FND.prop('roca', { r: 0.9, semilla: 8 }); roca2.position.set(15, 0, -16); entorno.add(roca2);
+  const roca3 = FND.prop('roca', { r: 1.1, semilla: 13 }); roca3.position.set(9, 0, -5); entorno.add(roca3);
+  const luna1 = FND.prop('luna', {}); luna1.position.set(-18, 13, -42); entorno.add(luna1);
+  const nube1 = FND.prop('nube', { t: 5, x: -30, semilla: 6 }); nube1.position.set(-30, 34, -90); scene.add(nube1);
+  FND.marcoFrente(scene, { tema: 'hojas', color: '#3a5a34', x: 0, y: 8, z: 6, ancho: 34, alto: 30, semilla: 4 });
+  FND.particulas(scene, { n: 70, color: 0xbfe6ff, size: 0.5, centro: [0, 9, -14], dims: [40, 16, 26], vel: 0.4, opacidad: 0.7, semilla: 3 });
+}
+// Neptuno gigante al fondo y diamantes que caen como lluvia brillante
+const tema = new THREE.Group(); scene.add(tema);
+const planeta = bola(tema, 9, 0x2e5fd8, 14, 17, -70);
+bola(tema, 3.2, 0x5f9af2, 10, 20, -60);
+FND.sombra(tema, { x: 0, z: -12, r: 4, op: 0.35 });
+const diamantes = [];
+for (let i = 0; i < 12; i++) {
+  const dm = caja(tema, 0.85, 0.85, 0.85, 0xbfe6ff, -12 + i * 2.1, 13 + (i % 3) * 2.4, -13 - (i % 2) * 3);
+  dm.rotation.set(0.7, 0.4, 0.7); diamantes.push(dm);
+}
+// personaje chibi de cabeza grande
+const CFG_N = { piel: '#d99a63', iris: '#3a2a20', pelo: '#14100e', estiloPelo: 'gorra', ropa: '#3d7bd9', acento: '#ffd83d', camisa: '#f7f1de' };
+const CARAS_N = ['sorpresa','feliz','normal','sorpresa','feliz','normal','feliz','sorpresa'];
+const TEX_N = CARAS_N.map(c => texCfg({ ...CFG_N, cara: c }));
+const nina = persona(scene, TEX_N[0], -4.6, 0, -9);
+FND.sombra(scene, { x: -4.6, z: -9, r: 1.9, op: 0.4 });
+// ---- cámara: 8 planos distintos, el 8 eco del 1
+const PLANOS = [
+  { p0: [20, 13, 18], p1: [16, 11, 12], l0: [0, 7, -20], l1: [0, 7, -20] },
+  { p0: [8, 5.5, 1], p1: [6.5, 4.8, -2], l0: [-1.6, 2.4, -10.6], l1: [-1.6, 2.4, -10.6] },
+  { p0: [13, 9, 6], p1: [11, 8, 2], l0: [3, 6, -28], l1: [3, 6, -28] },
+  { p0: [9, 7, 3], p1: [7.5, 6.2, -1], l0: [0, 4, -13], l1: [0, 4, -13] },
+  { p0: [5, 3.6, -3], p1: [4.2, 3.2, -5], l0: [0.5, 3, -12.5], l1: [0.5, 3, -12.5] },
+  { p0: [11, 6.8, 3], p1: [9, 6, 0], l0: [-1, 3.6, -12], l1: [-1, 3.6, -12] },
+  { p0: [17, 11, 12], p1: [14, 9.5, 7], l0: [0, 7, -15], l1: [0, 7, -15] },
+  { p0: [16, 11, 12], p1: [20, 13, 18], l0: [0, 7, -20], l1: [0, 7, -20] },
+];
+const V3 = a => new THREE.Vector3(...a);
+function camaraEn(t) {
+  const b = BEAT(t);
+  const pl = PLANOS[b];
+  const t0 = STARTS[b], t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
+  const k = suave(clamp01((t - t0) / Math.max(0.001, t1 - t0)));
+  camera.position.lerpVectors(V3(pl.p0), V3(pl.p1), k);
+  const lk = V3(pl.l0).lerp(V3(pl.l1), k);
+  camera.lookAt(lk);
+}
+function posar(t) {
+  FND.tick(t);
+  const b = BEAT(t);
+  nina.material.map = TEX_N[b];
+  nina.position.y = PIE + Math.sin(t * 1.5) * 0.04;
+  nina.visible = (b === 0 || b === 1 || b === 4 || b === 5 || b === 7);
+  planeta.rotation.y = t * 0.05;
+  for (let i = 0; i < diamantes.length; i++) {
+    const dm = diamantes[i];
+    dm.position.y = 14 - ((t * (1.1 + i * 0.12) + i * 1.7) % 12);
+    dm.rotation.y = t * 1.4 + i;
+    dm.visible = b >= 3;
+  }
+  camaraEn(t);
+}
+window.__setT = t => { posar(t); renderer.render(scene, camera); };
+if (Q.has('t')) window.__setT(+Q.get('t')); else window.__setT(0);
+</script>
+</body></html>
