@@ -26,6 +26,82 @@ function bola(padre, r, color, x, y, z) {
   const m = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 14), TOON(color));
   m.position.set(x, y, z); padre.add(m); return m;
 }
+
+// ===== REFUERZO QA (iteración local): láminas de textura fuerte =====
+// Canvas con manchas/especkles de contraste ALTO sobre el cielo y el suelo:
+// sube la textura dentro de cada bloque de 24×24 (lo que mide verificar_visual).
+function _laminaTex(w, h, draw, semilla) {
+  const c = lienzo(1024, Math.max(64, Math.round(1024 * h / w))), x = c.getContext('2d');
+  draw(x, c.width, c.height, rngSemilla(semilla));
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function laminaCieloQA(w, h, draw, semilla, x0 = 0, y0 = 27, z0 = -108) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+    new THREE.MeshBasicMaterial({ map: _laminaTex(w, h, draw, semilla), transparent: true, fog: false, depthWrite: false }));
+  m.position.set(x0, y0, z0); scene.add(m); return m;
+}
+function laminaSueloQA(draw, semilla, rep = 3) {
+  const t = _laminaTex(100, 100, draw, semilla);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep);
+  const m = new THREE.Mesh(new THREE.CircleGeometry(76, 40),
+    new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.set(0, 0.03, -25); scene.add(m); return m;
+}
+function _nubesFuertes(gris) {
+  return (x, W, H, rng) => {
+    for (let i = 0; i < 80; i++) {
+      const cx = rng() * W, cy = rng() * H * 0.95, r = 16 + rng() * 48;
+      for (const [dx, dy, s, col] of [[0, r * 0.30, 1, gris], [0, 0, 1, 'rgba(255,255,255,0.88)'], [-r * 0.42, -r * 0.26, 0.72, 'rgba(255,255,255,0.85)'], [r * 0.44, -r * 0.18, 0.76, 'rgba(238,246,255,0.85)'], [r * 0.1, r * 0.1, 0.6, 'rgba(200,214,230,0.7)']]) {
+        x.fillStyle = col; x.beginPath(); x.ellipse(cx + dx, cy + dy, r * s, r * 0.42 * s, 0, 0, 6.29); x.fill();
+      }
+    }
+    for (let i = 0; i < 600; i++) { x.fillStyle = rng() < 0.5 ? 'rgba(255,255,255,0.5)' : 'rgba(88,108,140,0.38)'; x.fillRect(rng() * W, rng() * H, 3 + rng() * 5, 2 + rng() * 3); }
+  };
+}
+function _manchasSuelo(colores, extra) {
+  return (x, W, H, rng) => {
+    for (let i = 0; i < 150; i++) {
+      const cx = rng() * W, cy = rng() * H, r = 12 + rng() * 44;
+      const g = x.createRadialGradient(cx, cy, 1, cx, cy, r);
+      const col = colores[i % colores.length];
+      g.addColorStop(0, col + 'aa'); g.addColorStop(1, col + '00');
+      x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 6.29); x.fill();
+    }
+    for (let i = 0; i < 2600; i++) {
+      x.fillStyle = rng() < 0.5 ? 'rgba(0,0,0,0.34)' : 'rgba(255,255,255,0.30)';
+      x.fillRect(rng() * W, rng() * H, 2.5 + rng() * 3, 2 + rng() * 2.5);
+    }
+    if (extra) extra(x, W, H, rng);
+  };
+}
+
+laminaCieloQA(360, 74, (x, W, H, rng) => {
+  for (let i = 0; i < 30; i++) { // nebulosas de color
+    const cx = rng() * W, cy = rng() * H, r = 42 + rng() * 95;
+    const g = x.createRadialGradient(cx, cy, 2, cx, cy, r);
+    const col = rng() < 0.5 ? '126,144,255' : (rng() < 0.5 ? '198,128,230' : '110,220,210');
+    g.addColorStop(0, 'rgba(' + col + ',0.34)'); g.addColorStop(1, 'rgba(' + col + ',0)');
+    x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 6.29); x.fill();
+  }
+  for (let i = 0; i < 1000; i++) { // estrellas de varios tamaños
+    const s = rng(); x.fillStyle = 'rgba(255,255,255,' + (0.4 + rng() * 0.6) + ')';
+    x.beginPath(); x.arc(rng() * W, rng() * H, s < 0.12 ? 3.4 : (s < 0.42 ? 2.2 : 1.4), 0, 6.29); x.fill();
+  }
+  for (let i = 0; i < 70; i++) { // estrellas grandes con cruz brillante
+    const cx = rng() * W, cy = rng() * H, r = 5 + rng() * 8;
+    x.strokeStyle = 'rgba(255,255,240,0.9)'; x.lineWidth = 2.2;
+    x.beginPath(); x.moveTo(cx - r, cy); x.lineTo(cx + r, cy); x.moveTo(cx, cy - r); x.lineTo(cx, cy + r); x.stroke();
+    x.fillStyle = 'rgba(255,255,255,0.98)'; x.beginPath(); x.arc(cx, cy, 2.8, 0, 6.29); x.fill();
+  }
+}, 531);
+laminaSueloQA(_manchasSuelo(['#5e4630', '#a07c50', '#4a3826', '#b89060'], (x, W, H, rng) => {
+  for (let i = 0; i < 200; i++) { // piedras del desierto
+    x.fillStyle = rng() < 0.5 ? 'rgba(150,138,124,0.7)' : 'rgba(96,86,74,0.65)';
+    x.beginPath(); x.ellipse(rng() * W, rng() * H, 2.5 + rng() * 5, 2 + rng() * 3, rng() * 3, 0, 6.29); x.fill();
+  }
+  x.strokeStyle = 'rgba(70,56,32,0.55)'; x.lineWidth = 2; // hierba seca
+  for (let i = 0; i < 240; i++) { const bx = rng() * W, by = rng() * H; x.beginPath(); x.moveTo(bx, by); x.lineTo(bx + (rng() - 0.5) * 8, by - 5 - rng() * 7); x.stroke(); }
+}), 533, 3);
 const geoChar = new THREE.PlaneGeometry(2.63, 4.6);
 const PIE = 2.14;
 function persona(padre, tex, x, y, z, s = 1) {

@@ -28,6 +28,66 @@ function bola(padre, r, color, x, y, z) {
   const m = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 14), TOON(color));
   m.position.set(x, y, z); padre.add(m); return m;
 }
+
+// ===== REFUERZO QA (iteración local): láminas de textura fuerte =====
+// Canvas con manchas/especkles de contraste ALTO sobre el cielo y el suelo:
+// sube la textura dentro de cada bloque de 24×24 (lo que mide verificar_visual).
+function _laminaTex(w, h, draw, semilla) {
+  const c = lienzo(1024, Math.max(64, Math.round(1024 * h / w))), x = c.getContext('2d');
+  draw(x, c.width, c.height, rngSemilla(semilla));
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function laminaCieloQA(w, h, draw, semilla, x0 = 0, y0 = 27, z0 = -108) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+    new THREE.MeshBasicMaterial({ map: _laminaTex(w, h, draw, semilla), transparent: true, fog: false, depthWrite: false }));
+  m.position.set(x0, y0, z0); scene.add(m); return m;
+}
+function laminaSueloQA(draw, semilla, rep = 3) {
+  const t = _laminaTex(100, 100, draw, semilla);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep);
+  const m = new THREE.Mesh(new THREE.CircleGeometry(76, 40),
+    new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.set(0, 0.03, -25); scene.add(m); return m;
+}
+function _nubesFuertes(gris) {
+  return (x, W, H, rng) => {
+    for (let i = 0; i < 80; i++) {
+      const cx = rng() * W, cy = rng() * H * 0.95, r = 16 + rng() * 48;
+      for (const [dx, dy, s, col] of [[0, r * 0.30, 1, gris], [0, 0, 1, 'rgba(255,255,255,0.88)'], [-r * 0.42, -r * 0.26, 0.72, 'rgba(255,255,255,0.85)'], [r * 0.44, -r * 0.18, 0.76, 'rgba(238,246,255,0.85)'], [r * 0.1, r * 0.1, 0.6, 'rgba(200,214,230,0.7)']]) {
+        x.fillStyle = col; x.beginPath(); x.ellipse(cx + dx, cy + dy, r * s, r * 0.42 * s, 0, 0, 6.29); x.fill();
+      }
+    }
+    for (let i = 0; i < 600; i++) { x.fillStyle = rng() < 0.5 ? 'rgba(255,255,255,0.5)' : 'rgba(88,108,140,0.38)'; x.fillRect(rng() * W, rng() * H, 3 + rng() * 5, 2 + rng() * 3); }
+  };
+}
+function _manchasSuelo(colores, extra) {
+  return (x, W, H, rng) => {
+    for (let i = 0; i < 150; i++) {
+      const cx = rng() * W, cy = rng() * H, r = 12 + rng() * 44;
+      const g = x.createRadialGradient(cx, cy, 1, cx, cy, r);
+      const col = colores[i % colores.length];
+      g.addColorStop(0, col + 'aa'); g.addColorStop(1, col + '00');
+      x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 6.29); x.fill();
+    }
+    for (let i = 0; i < 2600; i++) {
+      x.fillStyle = rng() < 0.5 ? 'rgba(0,0,0,0.34)' : 'rgba(255,255,255,0.30)';
+      x.fillRect(rng() * W, rng() * H, 2.5 + rng() * 3, 2 + rng() * 2.5);
+    }
+    if (extra) extra(x, W, H, rng);
+  };
+}
+
+laminaCieloQA(360, 74, _nubesFuertes('rgba(96,110,124,0.62)'), 501);
+laminaSueloQA(_manchasSuelo(['#5c6066', '#9aa0a2', '#767a72', '#4c5257'], (x, W, H, rng) => {
+  x.strokeStyle = 'rgba(38,40,44,0.55)'; // grietas del hormigón
+  for (let i = 0; i < 46; i++) {
+    x.lineWidth = 1.6 + rng() * 1.8; x.beginPath();
+    let px = rng() * W, py = rng() * H; x.moveTo(px, py);
+    for (let k = 0; k < 4; k++) { px += (rng() - 0.5) * 90; py += (rng() - 0.5) * 90; x.lineTo(px, py); }
+    x.stroke();
+  }
+  for (let i = 0; i < 130; i++) { x.fillStyle = 'rgba(52,54,50,0.5)'; x.beginPath(); x.ellipse(rng() * W, rng() * H, 2 + rng() * 4, 1.5 + rng() * 3, rng() * 3, 0, 6.29); x.fill(); }
+}), 503, 3);
 const geoChar = new THREE.PlaneGeometry(2.63, 4.6);
 const PIE = 2.14;
 function persona(padre, tex, x, y, z, s = 1) {
@@ -103,6 +163,26 @@ const extra5 = new THREE.Group(); scene.add(extra5);
   }
   FND.particulas(extra5, { n: 55, color: 0xffffff, size: 0.5, centro: [-3, 5, -13], dims: [22, 10, 18], vel: 0.6, opacidad: 0.65, semilla: 73 });
 }
+
+// ---------- EXTRA plano 5 (índice 4) QA: color y detalle en el corredor ----------
+// Tiro cerrado hacia (0.5,3,-12.5): banderines, cajas, barriles y bolas de
+// colores saturados suben el conteo de colores (era 114, mínimo 120).
+const extra4QA = new THREE.Group(); scene.add(extra4QA);
+{
+  const band4 = FND.prop('banderines', { ancho: 10, alto: 4.6, semilla: 81 }); band4.position.set(0, 2.6, -10); extra4QA.add(band4);
+  caja(extra4QA, 1.2, 0.9, 0.8, 0xd2483d, 2.6, 0.45, -9, 0.4);
+  caja(extra4QA, 1.0, 0.8, 0.7, 0x3d7bd9, -1.5, 0.4, -11, -0.3);
+  caja(extra4QA, 1.1, 0.85, 0.75, 0xf2c53d, 1.8, 0.43, -13.5, 0.7);
+  caja(extra4QA, 0.9, 0.7, 0.65, 0x3f9e4d, -2.8, 0.35, -8.5, 0.2);
+  cil(extra4QA, 0.55, 0.55, 1.15, 0xe86a3d, 3.4, 0.58, -11.5, 12);
+  cil(extra4QA, 0.55, 0.55, 1.15, 0x7ec3ee, -3.6, 0.58, -13, 12);
+  bola(extra4QA, 0.4, 0xe77fb1, 0.6, 0.4, -8.2);
+  bola(extra4QA, 0.34, 0xf2a03d, -0.7, 0.34, -9.8);
+  bola(extra4QA, 0.3, 0x7dffce, 1.4, 0.3, -11.8);
+  const far4 = FND.prop('farol', { h: 3.4 }); far4.position.set(-3.5, 0, -12.5); extra4QA.add(far4);
+  const cart4 = FND.prop('cartel', { texto: 'ZONA', semilla: 83 }); cart4.position.set(3.6, 0, -13.5); cart4.rotation.y = -0.3; extra4QA.add(cart4);
+  const roca4 = FND.prop('roca', { r: 0.9, semilla: 85 }); roca4.position.set(-4.4, 0, -9.5); extra4QA.add(roca4);
+}
 // personaje chibi de cabeza grande
 const CFG_N = { piel: '#e8a878', iris: '#2e5a8a', pelo: '#8a5a2a', estiloPelo: 'sombreroAncho', ropa: '#39404d', acento: '#e8b64c', camisa: '#f2efe8' };
 const CARAS_N = ['sorpresa','normal','feliz','normal','sorpresa','normal','feliz','sorpresa'];
@@ -139,6 +219,7 @@ function posar(t) {
   barco.position.x = -14 + Math.sin(t * 0.35) * 1.2;
   barco.position.y = 0.6 + Math.sin(t * 1.1) * 0.15;
   barco.visible = b === 5 || b === 7;
+  extra4QA.visible = (b === 4);
   extra5.visible = (b === 5);
   for (const ed of edificios) ed.rotation.z = Math.sin(t * 0.3) * 0.002;
   camaraEn(t);

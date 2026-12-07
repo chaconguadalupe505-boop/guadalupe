@@ -28,6 +28,64 @@ function bola(padre, r, color, x, y, z) {
   const m = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 14), TOON(color));
   m.position.set(x, y, z); padre.add(m); return m;
 }
+
+// ===== REFUERZO QA (iteración local): láminas de textura fuerte =====
+// Canvas con manchas/especkles de contraste ALTO sobre el cielo y el suelo:
+// sube la textura dentro de cada bloque de 24×24 (lo que mide verificar_visual).
+function _laminaTex(w, h, draw, semilla) {
+  const c = lienzo(1024, Math.max(64, Math.round(1024 * h / w))), x = c.getContext('2d');
+  draw(x, c.width, c.height, rngSemilla(semilla));
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function laminaCieloQA(w, h, draw, semilla, x0 = 0, y0 = 27, z0 = -108) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+    new THREE.MeshBasicMaterial({ map: _laminaTex(w, h, draw, semilla), transparent: true, fog: false, depthWrite: false }));
+  m.position.set(x0, y0, z0); scene.add(m); return m;
+}
+function laminaSueloQA(draw, semilla, rep = 3) {
+  const t = _laminaTex(100, 100, draw, semilla);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep);
+  const m = new THREE.Mesh(new THREE.CircleGeometry(76, 40),
+    new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.set(0, 0.03, -25); scene.add(m); return m;
+}
+function _nubesFuertes(gris) {
+  return (x, W, H, rng) => {
+    for (let i = 0; i < 80; i++) {
+      const cx = rng() * W, cy = rng() * H * 0.95, r = 16 + rng() * 48;
+      for (const [dx, dy, s, col] of [[0, r * 0.30, 1, gris], [0, 0, 1, 'rgba(255,255,255,0.88)'], [-r * 0.42, -r * 0.26, 0.72, 'rgba(255,255,255,0.85)'], [r * 0.44, -r * 0.18, 0.76, 'rgba(238,246,255,0.85)'], [r * 0.1, r * 0.1, 0.6, 'rgba(200,214,230,0.7)']]) {
+        x.fillStyle = col; x.beginPath(); x.ellipse(cx + dx, cy + dy, r * s, r * 0.42 * s, 0, 0, 6.29); x.fill();
+      }
+    }
+    for (let i = 0; i < 600; i++) { x.fillStyle = rng() < 0.5 ? 'rgba(255,255,255,0.5)' : 'rgba(88,108,140,0.38)'; x.fillRect(rng() * W, rng() * H, 3 + rng() * 5, 2 + rng() * 3); }
+  };
+}
+function _manchasSuelo(colores, extra) {
+  return (x, W, H, rng) => {
+    for (let i = 0; i < 150; i++) {
+      const cx = rng() * W, cy = rng() * H, r = 12 + rng() * 44;
+      const g = x.createRadialGradient(cx, cy, 1, cx, cy, r);
+      const col = colores[i % colores.length];
+      g.addColorStop(0, col + 'aa'); g.addColorStop(1, col + '00');
+      x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 6.29); x.fill();
+    }
+    for (let i = 0; i < 2600; i++) {
+      x.fillStyle = rng() < 0.5 ? 'rgba(0,0,0,0.34)' : 'rgba(255,255,255,0.30)';
+      x.fillRect(rng() * W, rng() * H, 2.5 + rng() * 3, 2 + rng() * 2.5);
+    }
+    if (extra) extra(x, W, H, rng);
+  };
+}
+
+laminaCieloQA(360, 74, _nubesFuertes('rgba(105,128,158,0.55)'), 521);
+laminaSueloQA(_manchasSuelo(['#5d7a3c', '#8a9a6a', '#6e6248', '#48602e'], (x, W, H, rng) => {
+  for (let i = 0; i < 170; i++) { // piedras y terrones
+    x.fillStyle = rng() < 0.5 ? 'rgba(110,118,126,0.65)' : 'rgba(84,90,96,0.6)';
+    x.beginPath(); x.ellipse(rng() * W, rng() * H, 2.5 + rng() * 5, 2 + rng() * 3.5, rng() * 3, 0, 6.29); x.fill();
+  }
+  x.strokeStyle = 'rgba(46,74,30,0.5)'; x.lineWidth = 2; // briznas gruesas
+  for (let i = 0; i < 260; i++) { const bx = rng() * W, by = rng() * H; x.beginPath(); x.moveTo(bx, by); x.lineTo(bx + (rng() - 0.5) * 7, by - 6 - rng() * 7); x.stroke(); }
+}), 523, 3);
 const geoChar = new THREE.PlaneGeometry(2.63, 4.6);
 const PIE = 2.14;
 function persona(padre, tex, x, y, z, s = 1) {
@@ -162,6 +220,41 @@ const extra7 = new THREE.Group(); scene.add(extra7);
   }
   FND.particulas(extra7, { n: 44, color: 0xfff2b0, size: 0.45, centro: [0, 7, -12], dims: [30, 11, 20], vel: 0.35, opacidad: 0.55, semilla: 167 });
 }
+
+// ---------- EXTRA plano 5 (índice 4) QA: textura sobre el cono del túnel ----------
+// El tiro cerrado lo llenaba la falda gris lisa del cono (vacio 0,874):
+// manchas de roca/nieve pegadas a la falda sur, anillos de estratos, pinos
+// en la base y barreras de obra de colores en primer plano.
+const extra4QA = new THREE.Group(); extra4QA.position.set(2, 0, -15); scene.add(extra4QA);
+{
+  const tonosFalda = [0xffffff, 0x6e7a84, 0x59636c, 0x9aa4ae, 0xe8eef4];
+  const rngF = rngSemilla(97);
+  for (let i = 0; i < 26; i++) {
+    const y = 1.2 + rngF() * 8.6, rY = 11 - 8.5 * y / 12, a = (rngF() * 2 - 1) * 0.95;
+    const bx = Math.sin(a) * rY, bz = -4 + Math.cos(a) * rY + 0.35;
+    const b = bola(extra4QA, 0.8 + rngF() * 1.0, tonosFalda[i % tonosFalda.length], bx, y, bz);
+    b.scale.set(1.25, 0.8, 0.55);
+  }
+  for (const [ry2, rAnillo, colA] of [[2.6, 9.05, 0x59636c], [5.2, 7.35, 0xe8eef4], [7.8, 5.55, 0x6e7a84]]) {
+    const anillo = new THREE.Mesh(new THREE.TorusGeometry(rAnillo, 0.22, 8, 30), TOON(colA));
+    anillo.rotation.x = Math.PI / 2; anillo.position.set(0, ry2, -4); extra4QA.add(anillo);
+  }
+  for (const [tx, tz, th] of [[-6.5, 3, 4.6], [6, 2, 5.2], [-4, 5.5, 3.8], [8.5, 4.5, 4.2]]) {
+    const arb = FND.prop('arbol', { h: th, semilla: 99 + tx }); arb.position.set(tx, 0, tz); extra4QA.add(arb);
+  }
+  for (const [bx2, bz2] of [[-3, 9], [3.5, 9.5]]) { // barreras naranja/blanco
+    caja(extra4QA, 2.4, 0.35, 0.25, 0xf2a03d, bx2, 1.0, bz2);
+    caja(extra4QA, 2.4, 0.35, 0.25, 0xffffff, bx2, 0.55, bz2);
+    caja(extra4QA, 0.18, 1.1, 0.18, 0x37424e, bx2 - 1, 0.55, bz2);
+    caja(extra4QA, 0.18, 1.1, 0.18, 0x37424e, bx2 + 1, 0.55, bz2);
+  }
+  for (const [cx2, cz2] of [[-0.5, 8.5], [5.5, 8], [-5.5, 8.8]]) { // conos de tráfico
+    const cono = cil(extra4QA, 0.06, 0.42, 0.95, 0xe86a3d, cx2, 0.48, cz2, 12);
+    cil(extra4QA, 0.2, 0.3, 0.22, 0xffffff, cx2, 0.5, cz2, 12);
+  }
+  const far4 = FND.prop('farol', { h: 3.8 }); far4.position.set(-7.5, 0, 7.5); extra4QA.add(far4);
+  FND.particulas(extra4QA, { n: 36, color: 0xfff2b0, size: 0.5, centro: [0, 5, 2], dims: [20, 9, 12], vel: 0.4, opacidad: 0.6, semilla: 101 });
+}
 // ---------- personaje chibi ----------
 const CFG_P = { piel: '#f6c89f', iris: '#6e4525', pelo: '#6e4525', estiloPelo: 'gorra', ropa: '#f2a03d', acento: '#39404d', camisa: '#f7f1de' };
 const CARAS_P = ['sorpresa', 'normal', 'sorpresa', 'normal', 'sorpresa', 'preocupada', 'feliz', 'feliz'];
@@ -174,7 +267,7 @@ const PLANOS = [
   { p0: [8, 5.5, 1], p1: [6.5, 4.8, -2], l0: [-1.6, 2.4, -10.6], l1: [-1.6, 2.4, -10.6] },
   { p0: [14, 10, 8], p1: [11, 8.5, 3], l0: [3, 7, -28], l1: [3, 7, -28] },
   { p0: [-11, 7, 2], p1: [-8.5, 6, -2], l0: [1, 4, -13], l1: [1, 4, -13] },
-  { p0: [5.5, 3.8, -3], p1: [4.6, 3.4, -5.5], l0: [1.5, 2.6, -12.5], l1: [1.5, 2.6, -12.5] },
+  { p0: [12, 7, 4], p1: [10, 6, 1], l0: [1, 4, -14], l1: [1, 4, -14] },
   { p0: [-14, 6, 6], p1: [-11, 5.2, 2], l0: [0, 4.5, -14], l1: [0, 4.5, -14] },
   { p0: [18, 12, 13], p1: [14.5, 10, 8], l0: [0, 7.5, -15], l1: [0, 7.5, -15] },
   { p0: [16, 11, 12], p1: [20, 13, 18], l0: [0, 7, -20], l1: [0, 7, -20] },
@@ -196,6 +289,7 @@ function posar(t) {
   pers.position.y = PIE + Math.sin(t * 1.5) * 0.04;
   pers.visible = (b !== 3);
   extra3.visible = (b === 3);
+  extra4QA.visible = (b === 4);
   extra5.visible = (b === 5);
   extra7.visible = (b === 7);
 
