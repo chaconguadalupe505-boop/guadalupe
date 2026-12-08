@@ -1,0 +1,27 @@
+{
+ "archivo": "musica2.mp4",
+ "canal": "Música en 60",
+ "estilo_musica": "piano",
+ "frases": [
+  "¿Sabías que existe un instrumento que se toca sin tocarlo, moviendo las manos en el aire como si dirigieras una orquesta invisible?",
+  "Se llama teremín: una caja de madera con dos antenas de metal, una hacia arriba y la otra hacia un lado.",
+  "La mano derecha, cerca de la antena alta, cambia la nota; la mano izquierda, cerca de la otra, controla el volumen.",
+  "Lo inventó el físico ruso León Teremín hace cien años, y al principio la gente creyó que era un truco de magia.",
+  "Su sonido es único en el mundo: parece una voz suave llegada de otro planeta, que sube y baja llorando como un canto lejano.",
+  "Por eso aparece en tantas películas de misterio y de ciencia ficción, sonando justo cuando algo muy extraño está a punto de suceder.",
+  "Tocarlo bien es dificilísimo: no hay teclas ni cuerdas que guíen los dedos, solo el oído y unas manos que tiemblan en el aire.",
+  "Un instrumento que se toca sin tocarlo y suena a otro mundo… si tuvieras un teremín en casa, ¿qué melodía tocarías primero tú?"
+ ],
+ "id": "musica2",
+ "subs": [
+  "Existe un instrumento que\\Nse toca sin tocarlo.",
+  "El teremín es una caja\\Ncon dos antenas de metal.",
+  "Una mano cambia la nota\\Ny la otra, el volumen.",
+  "Lo inventó el físico ruso\\NLeón Teremín hace cien años.",
+  "Suena como una voz suave\\Nllegada de otro planeta.",
+  "Aparece en películas de misterio\\Ny de ciencia ficción.",
+  "No hay teclas ni cuerdas:\\Nsolo el oído y las manos.",
+  "Se toca sin tocarlo…\\N¿qué melodía tocarías tú?"
+ ],
+ "titulo": "El teremín, el instrumento que se toca sin tocarlo"
+}

@@ -1,0 +1,27 @@
+{
+ "archivo": "cine2.mp4",
+ "canal": "Cine en 60",
+ "estilo_musica": "campana",
+ "frases": [
+  "¿Sabías que la primera película de terror duró apenas dos minutos, y aun así dejó al público con la boca abierta?",
+  "En mil ochocientos noventa y seis, el mago y cineasta Yors Meliés filmó una mansión encantada llena de trucos nunca vistos.",
+  "En la pantalla, un murciélago simpático entraba volando por la ventana y, de pronto, se convertía en un diablo con capa y cuernos.",
+  "Luego las sillas desaparecían, los muebles se movían solos y un esqueleto se esfumaba en el aire como si fuera humo.",
+  "El público nunca había visto algo así: algunos gritaban de emoción y otros se reían, sin entender cómo era posible tanta magia.",
+  "El secreto era muy sencillo: todo estaba hecho con cartón pintado, telas oscuras, hilos invisibles y muchísima imaginación sobre un pequeño escenario.",
+  "Su truco favorito era detener la cámara, cambiar las cosas de lugar y seguir filmando: así, sin que nadie lo notara, nacieron los efectos especiales.",
+  "Así empezó el cine de fantasía, con dos minutos de cartón y magia… si pudieras filmar un truco imposible, ¿qué harías aparecer?"
+ ],
+ "id": "cine2",
+ "subs": [
+  "La primera película de terror\\Nduró apenas dos minutos.",
+  "Yors Meliés filmó una mansión\\Nencantada llena de trucos.",
+  "Un murciélago se convertía\\Nen un diablo con capa.",
+  "Las sillas desaparecían y un\\Nesqueleto se esfumaba como humo.",
+  "El público gritaba y reía\\Nsin entender tanta magia.",
+  "Todo era cartón pintado,\\Ntelas e hilos invisibles.",
+  "Detenía la cámara y cambiaba\\Nlas cosas: nacieron los efectos.",
+  "Dos minutos de cartón y magia…\\N¿qué harías aparecer?"
+ ],
+ "titulo": "La primera película de terror duró dos minutos"
+}

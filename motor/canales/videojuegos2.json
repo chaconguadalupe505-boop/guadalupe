@@ -1,0 +1,27 @@
+{
+ "archivo": "videojuegos2.mp4",
+ "canal": "Videojuegos en 60",
+ "estilo_musica": "synth",
+ "frases": [
+  "¿Sabías que el juego más famoso del mundo nació en Rusia, en una computadora tan vieja que ni siquiera podía mostrar colores?",
+  "En mil novecientos ochenta y cuatro, el programador ruso Alexéi Páyitnov creó unas piezas que caían, hechas con solo cuatro bloques.",
+  "Cada pieza caía desde arriba de la pantalla, y el jugador debía girarla y moverla para encajarla y formar líneas completas que desaparecían.",
+  "Su nombre mezcla dos palabras queridas: tetra, que significa cuatro en griego, y tenis, que era el deporte favorito de su creador.",
+  "Al principio el juego se compartía gratis, copiado de mano en mano, porque nadie imaginaba que aquella idea sencilla valía una fortuna.",
+  "Cuando llegó a las consolas portátiles, millones de personas lo jugaron en autobuses, escuelas y salas de espera de todo el planeta.",
+  "Con los años apareció en casi todo aparato con pantalla: teléfonos, relojes, calculadoras y hasta en las luces de un edificio entero.",
+  "Cuatro bloques, una idea sencilla y un mundo entero jugando… y dime: ¿cuál es la pieza que más te cuesta encajar?"
+ ],
+ "id": "videojuegos2",
+ "subs": [
+  "El juego más famoso nació en Rusia,\\Nsin colores en la pantalla.",
+  "Alexéi Páyitnov creó piezas\\Nde solo cuatro bloques.",
+  "Había que girarlas y encajarlas\\Npara formar líneas completas.",
+  "Su nombre mezcla tetra, cuatro\\Nen griego, y tenis.",
+  "Se compartía gratis, copiado\\Nde mano en mano.",
+  "Las consolas portátiles lo llevaron\\Na millones de jugadores.",
+  "Apareció en teléfonos, relojes\\Ny hasta en un edificio.",
+  "Cuatro bloques y un mundo jugando…\\N¿qué pieza te cuesta más?"
+ ],
+ "titulo": "Tetris, el juego que nació en Rusia y conquistó el mundo"
+}
