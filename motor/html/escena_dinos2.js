@@ -15,7 +15,7 @@ const gradMap = (() => { const c = lienzo(4, 1), x = c.getContext('2d'); const g
 const TOON = (color, extra = {}) => new THREE.MeshToonMaterial({ color, gradientMap: gradMap, ...extra });
 const hemi = new THREE.HemisphereLight(0xeaf6ff, 0x4a5a6a, 1.25); scene.add(hemi);
 const luz = new THREE.DirectionalLight(0xfff0b8, 1.4); luz.position.set(12, 30, 14); scene.add(luz);
-FND.cielo(scene, { arriba: '#5fa8dd', medio: '#c8e8f2', abajo: '#ffeec2', nubes: 7, semilla: 101 });
+FND.cielo(scene, { arriba: '#5fa8dd', medio: '#c8e8f2', abajo: '#ffeec2', nubes: 12, semilla: 101 });
 function caja(padre, w, h, d, color, x, y, z, ry = 0) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), TOON(color));
   m.position.set(x, y, z); m.rotation.y = ry; padre.add(m); return m;
@@ -38,7 +38,7 @@ function persona(padre, tex, x, y, z, s = 1) {
 const entorno = new THREE.Group(); scene.add(entorno);
 {
   FND.capaLejana(scene, { tema: 'colinas', color: 0xc2a878, ancho: 360, alto: 46, y: 12, z: -125, semilla: 102 });
-  FND.suelo(scene, { color: 0xc9b183, radio: 72, x: 0, z: -25, y: -0.02, rep: 9, semilla: 103 });
+  FND.suelo(scene, { color: 0xc9b183, radio: 72, x: 0, z: -25, y: -0.02, rep: 9, semilla: 103, manchas: ['#b59a6e', '#d8c090', '#a88a5e', '#c2a878', '#9a8a5e'] });
   const p1 = FND.prop('arbol', { semilla: 4 }); p1.position.set(11, 0, -22); p1.scale.setScalar(1.5); entorno.add(p1);
   const p2 = FND.prop('arbol', { semilla: 9 }); p2.position.set(-17, 0, -18); entorno.add(p2);
   const p3 = FND.prop('arbusto', { semilla: 6 }); p3.position.set(-12, 0, -8); entorno.add(p3);
@@ -47,6 +47,38 @@ const entorno = new THREE.Group(); scene.add(entorno);
   const p6 = FND.prop('tronco', {}); p6.position.set(-8, 0, -25); p6.rotation.y = 1.1; entorno.add(p6);
   const p7 = FND.prop('planta', {}); p7.position.set(6, 0, -7); entorno.add(p7);
   FND.particulas(scene, { n: 34, color: 0xffe9a0, size: 0.45, centro: [0, 8, -14], dims: [38, 15, 24], vel: 0.5, opacidad: 0.45, semilla: 104 });
+}
+// ---------- detalle de suelo (rework QA: el suelo liso vaciaba los planos 2, 5 y 6) ----------
+// hierba seca patagónica, florecillas, rocas y fragmentos de hueso en todo el
+// terreno visible, con un parche denso en primer plano para los planos cercanos.
+{
+  FND.pasto(scene, { n: 320, cx: 0, cz: -13, rx: 33, rz: 18, colores: [0xb59a5a, 0x8a7a45, 0xc9a86a, 0x9a8a55], evitar: { x: 0.5, z: -19, r: 9 }, semilla: 211 });
+  FND.pasto(scene, { n: 150, cx: 0, cz: -6, rx: 14, rz: 7, colores: [0xb59a5a, 0x8a7a45, 0xc9a86a], semilla: 212 });
+  FND.floresCampo(scene, { n: 48, cx: 0, cz: -13, rx: 32, rz: 18, colores: [0xd2483d, 0xf2c53d, 0xffffff, 0xe77fb1], evitar: { x: 0.5, z: -19, r: 9 }, semilla: 213 });
+  const rng = rngSemilla(87);
+  const tonos = [0x8d9299, 0x7c8288, 0xb59a6e, 0x9a8a6a, 0x6a7076, 0xc2a878];
+  for (let i = 0; i < 46; i++) {
+    const px = -20 + rng() * 40, pz = -30 + rng() * 28;
+    if (Math.hypot(px - 0.5, pz + 19) < 9) continue; // no tapar al Patagotitán
+    const r = 0.18 + rng() * 0.5;
+    const p = bola(entorno, r, tonos[Math.floor(rng() * tonos.length)], px, r * 0.35, pz);
+    p.scale.y = 0.45; p.rotation.y = rng() * 3;
+  }
+  // fragmentos de hueso fósil y parches de tierra seca
+  for (let i = 0; i < 10; i++) {
+    const px = -18 + rng() * 36, pz = -28 + rng() * 24;
+    if (Math.hypot(px - 0.5, pz + 19) < 9) continue;
+    const h = cil(entorno, 0.09, 0.09, 0.9 + rng() * 0.7, 0xf7f1de, px, 0.12, pz, 8);
+    h.rotation.z = Math.PI / 2; h.rotation.y = rng() * 3;
+  }
+  const parches = [0xa88a5e, 0x8a7a52, 0xd8c090, 0x9a7a4e, 0xb59a6e];
+  for (let i = 0; i < 22; i++) {
+    const px = -19 + rng() * 38, pz = -29 + rng() * 26;
+    if (Math.hypot(px - 0.5, pz + 19) < 9) continue;
+    const m = new THREE.Mesh(new THREE.CircleGeometry(0.7 + rng() * 1.3, 14),
+      new THREE.MeshBasicMaterial({ color: parches[Math.floor(rng() * parches.length)], transparent: true, opacity: 0.5 }));
+    m.rotation.x = -Math.PI / 2; m.rotation.z = rng() * 3; m.position.set(px, 0.03, pz); entorno.add(m);
+  }
 }
 // ---------- prop del tema: el Patagotitán gigante ----------
 const hero = new THREE.Group(); hero.position.set(0.5, 0, -19); scene.add(hero);
@@ -122,10 +154,10 @@ function beatBase(x, z) { const g = new THREE.Group(); g.position.set(x, 0, z); 
   const h = bola(g, 0.85, 0xf7f1de, 0, 1.0, 0); h.scale.set(0.85, 1.1, 0.85);
   bola(g, 0.3, 0xe8dcc4, -0.9, 0.6, 0.5).scale.set(0.85, 1.1, 0.85);
 }
-// personaje chibi cabeza grande: la paleontóloga diminuta junto a la pata
-const CFG_P = { piel: '#e8a878', iris: '#2e2a26', pelo: '#7a3a22', estiloPelo: 'coleta', ropa: '#c9a86a', vestido: '#8a6a44', acento: '#d2483d', camisa: '#f7f1de' };
+// personaje chibi cabeza grande: la paleontóloga de campo, con gafas, chaleco caqui y libreta de notas
+const CFG_P = { piel: '#e8a878', iris: '#2e2a26', pelo: '#7a3a22', estiloPelo: 'coleta', gafas: true, ropa: '#c9a86a', vestido: false, chaleco: '#8a6a44', acento: '#d2483d', camisa: '#f7f1de', brazos: 'papel', prop: 'papel' };
 const CARAS_P = ['sorpresa', 'feliz', 'sorpresa', 'normal', 'sorpresa', 'normal', 'preocupada', 'feliz'];
-const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
+const TEX_P = CARAS_P.map(c => texAnim({ ...CFG_P, cara: c }));
 const pers = persona(scene, TEX_P[0], 6.8, 0, -13.5, 0.55);
 FND.sombra(scene, { x: 6.8, z: -13.5, r: 1.1, op: 0.4 });
 const VISIBLES = [0, 1, 2, 3, 4, 5, 6, 7];
@@ -155,8 +187,7 @@ function posar(t) {
   const b = BEAT(t);
   const t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
   const kBeat = suave(clamp01((t - STARTS[b]) / Math.max(0.001, t1 - STARTS[b])));
-  pers.material.map = TEX_P[b];
-  pers.position.y = PIE * 0.55 + Math.sin(t * 1.5) * 0.03;
+  animarChar(pers, TEX_P, t, b, PIE * 0.55);
   pers.visible = VISIBLES.includes(b);
   beatGrupos.forEach((g, i) => {
     g.visible = (i === b);

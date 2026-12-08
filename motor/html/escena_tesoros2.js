@@ -15,7 +15,7 @@ const gradMap = (() => { const c = lienzo(4, 1), x = c.getContext('2d'); const g
 const TOON = (color, extra = {}) => new THREE.MeshToonMaterial({ color, gradientMap: gradMap, ...extra });
 const hemi = new THREE.HemisphereLight(0xeaf6ff, 0x4a5a6a, 1.25); scene.add(hemi);
 const luz = new THREE.DirectionalLight(0xfff0b8, 1.4); luz.position.set(12, 30, 14); scene.add(luz);
-FND.cielo(scene, { arriba: '#6fa8cf', medio: '#cfe4ef', abajo: '#ffedbe', nubes: 9, semilla: 71 });
+FND.cielo(scene, { arriba: '#6fa8cf', medio: '#cfe4ef', abajo: '#ffedbe', nubes: 14, semilla: 71 });
 function caja(padre, w, h, d, color, x, y, z, ry = 0) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), TOON(color));
   m.position.set(x, y, z); m.rotation.y = ry; padre.add(m); return m;
@@ -38,7 +38,7 @@ function persona(padre, tex, x, y, z, s = 1) {
 const entorno = new THREE.Group(); scene.add(entorno);
 {
   FND.capaLejana(scene, { tema: 'montanas', color: 0x8fa8bf, ancho: 360, alto: 62, y: 16, z: -125, semilla: 72 });
-  FND.suelo(scene, { color: 0x8f9a72, radio: 72, x: 0, z: -25, y: -0.02, rep: 9, semilla: 73 });
+  FND.suelo(scene, { color: 0x8f9a72, radio: 72, x: 0, z: -25, y: -0.02, rep: 9, semilla: 73, manchas: ['#7a8a5e', '#a8b078', '#6a7a52', '#9aa078', '#8a9a6a'] });
   const p1 = FND.prop('cartel', { texto: 'EL POEMA', semilla: 6 }); p1.position.set(-11, 0, -20); p1.rotation.y = 0.35; entorno.add(p1);
   const p2 = FND.prop('arbol', { semilla: 3 }); p2.position.set(13, 0, -21); entorno.add(p2);
   const p3 = FND.prop('arbol', { semilla: 8 }); p3.position.set(-16, 0, -14); entorno.add(p3);
@@ -48,6 +48,32 @@ const entorno = new THREE.Group(); scene.add(entorno);
   const p7 = FND.prop('arbusto', { semilla: 5 }); p7.position.set(-14, 0, -24); entorno.add(p7);
   const p8 = FND.prop('hongo', { semilla: 2 }); p8.position.set(6, 0, -11); entorno.add(p8);
   FND.particulas(scene, { n: 42, color: 0xffe9a0, size: 0.45, centro: [0, 7, -14], dims: [38, 13, 24], vel: 0.3, opacidad: 0.55, semilla: 74 });
+}
+// ---------- detalle de suelo (rework QA: el suelo liso vaciaba los planos 2-6) ----------
+// matas de montaña, flores silvestres y guijarros en todo el terreno visible,
+// con un parche denso en primer plano para los planos cercanos.
+{
+  FND.pasto(scene, { n: 320, cx: 0, cz: -13, rx: 33, rz: 18, colores: [0x5d7a44, 0x77a05a, 0x4e6f3a, 0x8a9a5e], evitar: { x: 1.5, z: -17, r: 7 }, semilla: 201 });
+  FND.pasto(scene, { n: 150, cx: 0, cz: -6, rx: 14, rz: 7, colores: [0x5d7a44, 0x77a05a, 0x4e6f3a], semilla: 202 });
+  FND.floresCampo(scene, { n: 60, cx: 0, cz: -13, rx: 32, rz: 18, colores: [0xe77fb1, 0xffffff, 0xf2c53d, 0xd2483d], evitar: { x: 1.5, z: -17, r: 7 }, semilla: 203 });
+  const rng = rngSemilla(77);
+  const tonos = [0x8d9299, 0x7c8288, 0x9aa0a6, 0xb59a6e, 0x6a7076, 0xa8b078];
+  for (let i = 0; i < 46; i++) {
+    const px = -20 + rng() * 40, pz = -30 + rng() * 28;
+    if (Math.hypot(px - 1.5, pz + 17) < 6.5) continue; // no tapar el cofre
+    const r = 0.18 + rng() * 0.5;
+    const p = bola(entorno, r, tonos[Math.floor(rng() * tonos.length)], px, r * 0.35, pz);
+    p.scale.y = 0.45; p.rotation.y = rng() * 3;
+  }
+  // manchas de tierra y hojas caídas: parches planos de color variado
+  const parches = [0x7a6a44, 0x8a7a52, 0x6a7a52, 0xa88a5e, 0x5d6a44];
+  for (let i = 0; i < 22; i++) {
+    const px = -19 + rng() * 38, pz = -29 + rng() * 26;
+    if (Math.hypot(px - 1.5, pz + 17) < 6.5) continue;
+    const m = new THREE.Mesh(new THREE.CircleGeometry(0.7 + rng() * 1.3, 14),
+      new THREE.MeshBasicMaterial({ color: parches[Math.floor(rng() * parches.length)], transparent: true, opacity: 0.5 }));
+    m.rotation.x = -Math.PI / 2; m.rotation.z = rng() * 3; m.position.set(px, 0.03, pz); entorno.add(m);
+  }
 }
 // ---------- prop del tema: el cofre del tesoro ----------
 const hero = new THREE.Group(); hero.position.set(1.5, 0, -17); scene.add(hero);
@@ -125,10 +151,10 @@ function beatBase(x, z) { const g = new THREE.Group(); g.position.set(x, 0, z); 
   const f = caja(g, 1.5, 0.9, 0.08, 0xf2a03d, 0.8, 2.6, 0);
   bola(g, 0.7, 0x8d9299, 0, 0.25, 0.6).scale.y = 0.55;
 }
-// personaje chibi cabeza grande: el buscador con gorra y mochila
-const CFG_P = { piel: '#f0b98a', iris: '#3a2a1a', pelo: '#5a3a22', estiloPelo: 'gorra', ropa: '#3f8f36', vestido: '#8a6a44', acento: '#f2a03d', camisa: '#f7f1de' };
+// personaje chibi cabeza grande: el cazatesoros con fedora, barba, chaleco y lupa
+const CFG_P = { piel: '#f0b98a', iris: '#3a2a1a', pelo: '#5a3a22', estiloPelo: 'fedora', sombrero: '#6a4a2a', barba: '#5a3a22', ropa: '#3f8f36', vestido: false, chaleco: '#8a6a44', acento: '#f2a03d', camisa: '#f7f1de', brazos: 'lupa', prop: 'lupa' };
 const CARAS_P = ['sorpresa', 'normal', 'preocupada', 'normal', 'cansado', 'sorpresa', 'feliz', 'feliz'];
-const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
+const TEX_P = CARAS_P.map(c => texAnim({ ...CFG_P, cara: c }));
 const pers = persona(scene, TEX_P[0], -5.2, 0, -9);
 FND.sombra(scene, { x: -5.2, z: -9, r: 1.9, op: 0.4 });
 const VISIBLES = [0, 1, 2, 3, 5, 6, 7];
@@ -158,8 +184,7 @@ function posar(t) {
   const b = BEAT(t);
   const t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
   const kBeat = suave(clamp01((t - STARTS[b]) / Math.max(0.001, t1 - STARTS[b])));
-  pers.material.map = TEX_P[b];
-  pers.position.y = PIE + Math.sin(t * 1.5) * 0.04;
+  animarChar(pers, TEX_P, t, b, PIE);
   pers.visible = VISIBLES.includes(b);
   beatGrupos.forEach((g, i) => {
     g.visible = (i === b);

@@ -15,7 +15,7 @@ const gradMap = (() => { const c = lienzo(4, 1), x = c.getContext('2d'); const g
 const TOON = (color, extra = {}) => new THREE.MeshToonMaterial({ color, gradientMap: gradMap, ...extra });
 const hemi = new THREE.HemisphereLight(0xeaf6ff, 0x4a5a6a, 1.25); scene.add(hemi);
 const luz = new THREE.DirectionalLight(0xfff0b8, 1.4); luz.position.set(12, 30, 14); scene.add(luz);
-FND.cielo(scene, { arriba: '#6fb2e0', medio: '#cfeaf5', abajo: '#fff3cf', nubes: 8, semilla: 91 });
+FND.cielo(scene, { arriba: '#6fb2e0', medio: '#cfeaf5', abajo: '#fff3cf', nubes: 14, semilla: 91 });
 function caja(padre, w, h, d, color, x, y, z, ry = 0) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), TOON(color));
   m.position.set(x, y, z); m.rotation.y = ry; padre.add(m); return m;
@@ -38,7 +38,7 @@ function persona(padre, tex, x, y, z, s = 1) {
 const entorno = new THREE.Group(); scene.add(entorno);
 {
   FND.capaLejana(scene, { tema: 'mar', color: 0x7ab5d9, ancho: 360, alto: 40, y: 10, z: -125, semilla: 92 });
-  FND.suelo(scene, { color: 0xd8c090, radio: 72, x: 0, z: -25, y: -0.02, rep: 7, semilla: 93 });
+  FND.suelo(scene, { color: 0xd8c090, radio: 72, x: 0, z: -25, y: -0.02, rep: 7, semilla: 93, manchas: ['#c9a86a', '#e8d0a0', '#b59a6e', '#d8c090', '#c2a878'] });
   const p1 = FND.prop('banderines', {}); p1.position.set(-9, 0, -24); entorno.add(p1);
   const p2 = FND.prop('banderines', {}); p2.position.set(9, 0, -24); entorno.add(p2);
   const p3 = FND.prop('farol', { h: 4.8 }); p3.position.set(-14, 0, -16); entorno.add(p3);
@@ -47,6 +47,38 @@ const entorno = new THREE.Group(); scene.add(entorno);
   const p6 = FND.prop('cartel', { texto: 'LA PAZ', semilla: 5 }); p6.position.set(-16, 0, -21); p6.rotation.y = 0.4; entorno.add(p6);
   const p7 = FND.prop('mesa', {}); p7.position.set(13, 0, -19); entorno.add(p7);
   FND.particulas(scene, { n: 38, color: 0xffffff, size: 0.45, centro: [0, 8, -14], dims: [38, 14, 24], vel: 0.4, opacidad: 0.5, semilla: 94 });
+}
+// ---------- detalle de suelo (rework QA: el plano 5 salía vacío, cielo 0.97) ----------
+// hierba seca del muelle, conchas, guijarros y tablones en todo el terreno
+// visible, con un parche denso en primer plano para los planos cercanos.
+{
+  FND.pasto(scene, { n: 300, cx: 0, cz: -13, rx: 33, rz: 18, colores: [0xc2a878, 0xb59a6e, 0x9a8a5a, 0xd8c090], evitar: { x: 0, z: -18, r: 8 }, semilla: 221 });
+  FND.pasto(scene, { n: 140, cx: 0, cz: -6, rx: 14, rz: 7, colores: [0xc2a878, 0xb59a6e, 0x9a8a5a], semilla: 222 });
+  const rng = rngSemilla(97);
+  const tonos = [0xf7f1de, 0xe8b8a0, 0x8d9299, 0xc9a86a, 0xffffff, 0xb59a6e];
+  for (let i = 0; i < 52; i++) {
+    const px = -20 + rng() * 40, pz = -30 + rng() * 28;
+    if (Math.hypot(px, pz + 18) < 8) continue; // no tapar las mesas de la paz
+    const r = 0.16 + rng() * 0.42;
+    const p = bola(entorno, r, tonos[Math.floor(rng() * tonos.length)], px, r * 0.35, pz);
+    p.scale.y = 0.45; p.rotation.y = rng() * 3;
+  }
+  // tablones sueltos del muelle y parches de arena
+  const maderas = [0x8a6a44, 0x7a5a38, 0x9a7a52];
+  for (let i = 0; i < 16; i++) {
+    const px = -19 + rng() * 38, pz = -29 + rng() * 26;
+    if (Math.hypot(px, pz + 18) < 8) continue;
+    const t = caja(entorno, 1.6 + rng() * 1.2, 0.09, 0.55, maderas[Math.floor(rng() * maderas.length)], px, 0.06, pz);
+    t.rotation.y = rng() * 3;
+  }
+  const parches = [0xc9a86a, 0xe8d0a0, 0xb59a6e, 0xd8c090, 0xa88a5e];
+  for (let i = 0; i < 20; i++) {
+    const px = -19 + rng() * 38, pz = -29 + rng() * 26;
+    if (Math.hypot(px, pz + 18) < 8) continue;
+    const m = new THREE.Mesh(new THREE.CircleGeometry(0.7 + rng() * 1.3, 14),
+      new THREE.MeshBasicMaterial({ color: parches[Math.floor(rng() * parches.length)], transparent: true, opacity: 0.5 }));
+    m.rotation.x = -Math.PI / 2; m.rotation.z = rng() * 3; m.position.set(px, 0.03, pz); entorno.add(m);
+  }
 }
 // ---------- prop del tema: el papel de paz gigante y los barcos ----------
 const hero = new THREE.Group(); hero.position.set(0, 0, -18); scene.add(hero);
@@ -101,10 +133,17 @@ function bandera(g, color, cruz) {
 }
 { // 4 · la pesca tranquila de los isleños
   const g = beatBase(4.2, -22);
+  // muellecito de tablones bajo los pescadores
+  for (let i = 0; i < 4; i++) { const t = caja(g, 3.2, 0.1, 0.6, i % 2 ? 0x8a6a44 : 0x7a5a38, 0, 0.08, -1.0 + i * 0.65); t.rotation.y = 0.06; }
+  const cuerda = cil(g, 0.42, 0.42, 0.16, 0xc9a86a, -1.5, 0.14, -0.6, 12);
   cil(g, 0.05, 0.05, 2.6, 0x8a6a44, -0.9, 1.4, 0, 8).rotation.z = 0.45;
   bola(g, 0.42, 0xf2a03d, 0.6, 0.7, 0.3).scale.set(1.3, 0.7, 0.6);
   bola(g, 0.35, 0xc0c6cc, 1.1, 0.5, -0.4).scale.set(1.3, 0.7, 0.6);
+  bola(g, 0.3, 0x3d7bd9, -0.2, 0.5, 0.9).scale.set(1.3, 0.7, 0.6);
   const cub = FND.prop('cubo', {}); cub.position.set(-1.2, 0, 0.7); g.add(cub);
+  const alga = caja(g, 0.12, 1.1, 0.12, 0x4e8f3a, 1.5, 0.55, 0.9); alga.rotation.z = 0.25;
+  const alga2 = caja(g, 0.12, 0.9, 0.12, 0x5da244, 1.7, 0.45, 0.6); alga2.rotation.z = -0.2;
+  bola(g, 0.22, 0xf7f1de, 0.2, 0.35, 1.1).scale.y = 0.5;
 }
 { // 5 · la carta del historiador con su sello
   const g = beatBase(8.5, -25);
@@ -125,15 +164,15 @@ function bandera(g, color, cruz) {
   const camp = cil(g, 0.35, 0.75, 1.1, 0xf2c53d, 0, 1.9, 0, 14);
   bola(g, 0.18, 0xd8a92e, 0, 1.25, 0);
 }
-// personajes chibi cabeza grande: dos marineros de banderas distintas saludándose
-const CFG_P = { piel: '#f0c098', iris: '#2e2a26', pelo: '#2e2a26', estiloPelo: 'corto', ropa: '#f27a2e', vestido: '#3d7bd9', acento: '#f7f1de', camisa: '#f7f1de' };
+// personajes chibi cabeza grande: un marinero con el papel de la paz y un oficial naval del otro bando
+const CFG_P = { piel: '#f0c098', iris: '#2e2a26', pelo: '#2e2a26', estiloPelo: 'marinero', ropa: '#3d7bd9', vestido: false, corbata: '#d2483d', acento: '#f7f1de', camisa: '#f7f1de', brazos: 'papel', prop: 'papel' };
 const CARAS_P = ['normal', 'feliz', 'normal', 'feliz', 'feliz', 'sorpresa', 'feliz', 'feliz'];
-const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
+const TEX_P = CARAS_P.map(c => texAnim({ ...CFG_P, cara: c }));
 const pers = persona(scene, TEX_P[0], -5.6, 0, -10);
 FND.sombra(scene, { x: -5.6, z: -10, r: 1.9, op: 0.4 });
-const CFG_P2 = { piel: '#c98a5e', iris: '#26221e', pelo: '#17130f', estiloPelo: 'mono', ropa: '#d2483d', vestido: '#f7f1de', acento: '#f2c53d', camisa: '#efe6d4' };
+const CFG_P2 = { piel: '#c98a5e', iris: '#26221e', pelo: '#17130f', estiloPelo: 'oficial', sombrero: '#33465e', ropa: '#8a2432', vestido: false, corbata: '#f2c53d', acento: '#f2c53d', camisa: '#efe6d4' };
 const CARAS_P2 = ['feliz', 'feliz', 'normal', 'feliz', 'normal', 'feliz', 'feliz', 'feliz'];
-const TEX_P2 = CARAS_P2.map(c => texCfg({ ...CFG_P2, cara: c }));
+const TEX_P2 = CARAS_P2.map(c => texAnim({ ...CFG_P2, cara: c }));
 const pers2 = persona(scene, TEX_P2[0], 5.6, 0, -10);
 FND.sombra(scene, { x: 5.6, z: -10, r: 1.9, op: 0.4 });
 const VISIBLES = [0, 1, 2, 3, 4, 5, 6, 7];
@@ -163,11 +202,9 @@ function posar(t) {
   const b = BEAT(t);
   const t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
   const kBeat = suave(clamp01((t - STARTS[b]) / Math.max(0.001, t1 - STARTS[b])));
-  pers.material.map = TEX_P[b];
-  pers.position.y = PIE + Math.sin(t * 1.5) * 0.04;
+  animarChar(pers, TEX_P, t, b, PIE);
   pers.visible = VISIBLES.includes(b);
-  pers2.material.map = TEX_P2[b];
-  pers2.position.y = PIE + Math.sin(t * 1.5 + 1.2) * 0.04;
+  animarChar(pers2, TEX_P2, t, b, PIE);
   beatGrupos.forEach((g, i) => {
     g.visible = (i === b);
     if (g.visible) { g.scale.setScalar(0.7 + 0.3 * kBeat); g.position.y = Math.sin(t * 2 + i) * 0.08; }
