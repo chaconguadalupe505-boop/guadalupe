@@ -47,14 +47,51 @@ const entorno = new THREE.Group(); scene.add(entorno);
   const p6 = FND.prop('farol', { h: 4.2 }); p6.position.set(9, 0, -8); entorno.add(p6);
   const p7 = FND.prop('cerca', { }); p7.position.set(-20, 0, -22); entorno.add(p7);
   FND.pasto(entorno, { n: 150, cx: 0, cz: -18, rx: 30, rz: 15, evitar: { x: 0, z: -18, r: 8 }, semilla: 55 });
+  FND.pasto(scene, { n: 160, cx: 0, cz: 1, rx: 24, rz: 8, semilla: 57 });
+  FND.floresCampo(scene, { n: 55, cx: 0, cz: -6, rx: 20, rz: 10, semilla: 58 });
+  for (const [rx, rz, rr, rc] of [[-12, -8, 1.0, 0x8d9299], [12, -9, 1.2, 0x9aa0a6], [-13, -17, 0.9, 0x8d9299], [13, -18, 1.1, 0x7a7a80], [2, -5.5, 0.8, 0x9aa0a6]]) {
+    const ro = FND.prop('roca', { r: rr, color: rc, semilla: 61 }); ro.position.set(rx, 0, rz); entorno.add(ro);
+  }
+  for (const [bx, bz, bs] of [[-9, -7, 1.4], [-16, -14, 1.6], [15, -14, 1.5]]) {
+    const ar = FND.prop('arbusto', { r: bs, flores: 0xe77fb1, semilla: 62 }); ar.position.set(bx, 0, bz); entorno.add(ar);
+  }
   FND.particulas(scene, { n: 40, color: 0xffffff, size: 0.5, centro: [0, 9, -16], dims: [38, 15, 24], vel: 0.35, opacidad: 0.45, semilla: 56 });
+}
+// nubes 3D y pájaros: rompen el cielo degradado sobre el océano
+const nubes3d = new THREE.Group(); scene.add(nubes3d);
+for (const [nx, ny, nz] of [[-38, 21, -70], [-18, 24, -85], [2, 20, -60], [22, 23, -80], [42, 21, -65], [-55, 24, -55], [55, 25, -75], [-8, 19, -50]]) {
+  const nub = new THREE.Group(); nub.position.set(nx, ny, nz);
+  bola(nub, 3.2, 0xffffff, 0, 0, 0); bola(nub, 2.4, 0xf2f6f8, -3, -0.5, 0.5); bola(nub, 2.4, 0xf2f6f8, 3, -0.4, -0.5); bola(nub, 2.0, 0xffffff, 0, 1.2, 0);
+  nub.scale.set(1.6, 0.8, 1); nubes3d.add(nub);
+}
+const pajaros = new THREE.Group(); scene.add(pajaros);
+for (const [px, py, pz] of [[-14, 22, -45], [6, 25, -55], [18, 21, -48]]) {
+  const pa = new THREE.Group(); pa.position.set(px, py, pz);
+  const a1 = caja(pa, 1.1, 0.09, 0.3, 0x2e2a26, -0.5, 0, 0); a1.rotation.z = 0.5;
+  const a2 = caja(pa, 1.1, 0.09, 0.3, 0x2e2a26, 0.5, 0, 0); a2.rotation.z = -0.5;
+  pajaros.add(pa);
 }
 // ---------- hero: la isla volcánica con su pueblito ----------
 const hero = new THREE.Group(); hero.position.set(0, 0, -19); scene.add(hero);
 FND.sombra(hero, { x: 0, z: 0, r: 10, op: 0.3 });
 {
   const base = cil(hero, 11, 13.5, 1.8, 0xd8c48e, 0, 0.5, 0, 24); base.scale.z = 0.8;
+  // estratos de arena en la falda de la isla (siguen la conicidad de la base)
+  const estr1 = cil(hero, 12.0, 12.15, 0.3, 0xc8b47e, 0, 0.7, 0, 24); estr1.scale.z = 0.8;
+  const estr2 = cil(hero, 11.4, 11.55, 0.3, 0xe8d8a8, 0, 1.15, 0, 24); estr2.scale.z = 0.8;
   const cono = cil(hero, 2.4, 9.5, 8.5, 0x4e7a36, 0, 5.4, -1.5, 22); cono.scale.z = 0.8;
+  // parches de vegetación en la ladera del volcán (rompen el verde plano)
+  const radioCono = y => 9.5 - (y - 1.15) / 8.5 * 7.1;
+  for (const [th, py, pc, pr] of [[-55, 3, 0x3d6a2a, 1.6], [30, 3.5, 0x5d8a42, 1.8], [65, 4, 0x3d6a2a, 1.4], [-20, 5.5, 0x6c9a4e, 1.7], [45, 6, 0x3d6a2a, 1.5], [0, 7.5, 0x5d8a42, 1.4], [-45, 6.5, 0x3d6a2a, 1.3]]) {
+    const a = th * Math.PI / 180, rr = radioCono(py) * 0.88;
+    const p = bola(hero, pr, pc, rr * Math.sin(a), py, -1.5 + rr * Math.cos(a) * 0.8); p.scale.set(1.3, 0.55, 0.7);
+  }
+  // sendero en zigzag que sube al cráter
+  for (let i = 0; i < 8; i++) {
+    const th = (-60 + i * 17) * Math.PI / 180, py = 2 + i * 0.8, rr = radioCono(py) * 0.9;
+    const s = caja(hero, 0.9, 0.12, 0.55, 0xd8c48e, rr * Math.sin(th), py, -1.5 + rr * Math.cos(th) * 0.8, th);
+    s.rotation.z = 0.12;
+  }
   cil(hero, 2.5, 2.5, 0.7, 0x6a625a, 0, 9.8, -1.5, 22);
   bola(hero, 1.5, 0x9a938a, -1, 10.6, -1.5).scale.y = 0.6;
 }
@@ -80,15 +117,18 @@ const barco = new THREE.Group(); barco.position.set(16, 0, -6); scene.add(barco)
 const muelle = new THREE.Group(); muelle.position.set(7.5, 0, -5); scene.add(muelle);
 {
   caja(muelle, 7, 0.3, 2.2, 0x9a7448, 0, 0.75, 0);
+  for (let i = 0; i < 6; i++) caja(muelle, 0.09, 0.06, 2.2, 0x6a4a2a, -3 + i * 1.2, 0.92, 0);
+  cil(muelle, 0.45, 0.45, 0.9, 0x8a6a44, -2.6, 1.35, 0, 10);
+  cil(muelle, 0.45, 0.45, 0.9, 0x6a4e30, 2.6, 1.35, 0, 10);
   for (let i = 0; i < 4; i++) { cil(muelle, 0.14, 0.14, 1.6, 0x6a4a2a, -3 + i * 2, 0, -0.9, 8); cil(muelle, 0.14, 0.14, 1.6, 0x6a4a2a, -3 + i * 2, 0, 0.9, 8); }
 }
 // elementos por beat: uno distinto que ilustra cada frase
 const beatGrupos = [];
 function beatBase(x, y, z) { const g = new THREE.Group(); g.position.set(x, y, z); scene.add(g); FND.sombra(g, { x: 0, z: 0, r: 1.6, op: 0.3 }); beatGrupos.push(g); return g; }
 { const g = beatBase(-7, 0, -26); cil(g, 0.7, 2.2, 3.2, 0x4e7a36, 0, 1.6, 0, 14); bola(g, 0.9, 0xcfd8dc, 0, 3.8, 0).scale.y = 0.55; }
-{ const g = beatBase(8, 0, -27); for (let i = 0; i < 3; i++) { caja(g, 1.1, 0.9, 1.0, CASAS_COL[i], -1.4 + i * 1.4, 0.45, 0); caja(g, 1.3, 0.5, 1.2, 0x8a4a3a, -1.4 + i * 1.4, 1.1, 0); } }
+{ const g = beatBase(10, 0, -11); for (let i = 0; i < 3; i++) { caja(g, 1.6, 1.3, 1.4, CASAS_COL[i], -2.1 + i * 2.1, 0.65, 0); caja(g, 1.9, 0.7, 1.7, 0x8a4a3a, -2.1 + i * 2.1, 1.6, 0); caja(g, 0.5, 0.8, 0.08, 0x6a4a2a, -2.1 + i * 2.1, 0.4, 0.72); caja(g, 0.55, 0.55, 0.08, 0xffe9a0, -2.7 + i * 2.1, 0.85, 0.72); } }
 { const g = beatBase(-12, 0, -14); caja(g, 2.6, 0.7, 1.1, 0x8a4a3a, 0, 0.5, 0); cil(g, 0.06, 0.06, 2.2, 0x6a4a2a, 0.3, 1.8, 0, 8); caja(g, 0.06, 1.5, 1.1, 0xffffff, 0.4, 1.8, 0); }
-{ const g = beatBase(12, 0, -22); const c = FND.prop('cartel', { texto: '¡LLEGÓ EL BARCO!', semilla: 9 }); g.add(c); }
+{ const g = beatBase(11, 0, -10); const c = FND.prop('cartel', { texto: '¡LLEGÓ EL BARCO!', semilla: 9 }); g.add(c); }
 { const g = beatBase(-4, 0, -28); const c = FND.prop('cartel', { texto: 'SIN AEROPUERTO', semilla: 4 }); g.add(c); }
 { const g = beatBase(5, 0, -13); const v = FND.prop('ventana', { ancho: 2.6, alto: 3.0, luz: 0xffe9a0 }); g.add(v); }
 { const g = beatBase(-13, 0, -22); const reloj = cil(g, 1.1, 1.1, 0.25, 0xf7f1de, 0, 2.4, 0, 20); reloj.rotation.x = Math.PI / 2; caja(g, 0.14, 0.85, 0.1, 0x2e2a26, 0, 2.7, 0.18); const ag = caja(g, 0.14, 0.7, 0.1, 0x2e2a26, 0.3, 2.3, 0.18); ag.rotation.z = -0.8; cil(g, 0.12, 0.16, 2.0, 0x8a6a44, 0, 1.0, 0, 8); }
@@ -96,16 +136,16 @@ function beatBase(x, y, z) { const g = new THREE.Group(); g.position.set(x, y, z
 // personaje chibi cabeza grande: la niña del muelle
 const CFG_P = { piel: '#8a5a34', iris: '#2e1c10', pelo: '#2e1c10', estiloPelo: 'coleta', ropa: '#f2a03d', vestido: '#e77fb1', acento: '#3d7bd9', camisa: '#f7f1de' };
 const CARAS_P = ['sorpresa', 'feliz', 'normal', 'feliz', 'normal', 'feliz', 'cansado', 'feliz'];
-const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
+const TEX_P = CARAS_P.map(c => texAnim({ ...CFG_P, cara: c }));
 const pers = persona(scene, TEX_P[0], 7.5, 0.9, -5);
 FND.sombra(scene, { x: 7.5, z: -5, r: 1.7, op: 0.35 });
 const VISIBLES = [0, 1, 2, 3, 5, 6, 7];
 // ---- cámara
 const PLANOS = [
   { p0: [16, 11, 14], p1: [12, 9, 8], l0: [0, 5, -19], l1: [0, 5, -19] },
-  { p0: [7, 5, 2], p1: [5.5, 4.2, -1], l0: [-2, 3.5, -16], l1: [-2, 3.5, -16] },
+  { p0: [16, 8, 6], p1: [14, 7, 2], l0: [8, 2.5, -13], l1: [8, 2.5, -13] },
   { p0: [11, 7, 6], p1: [9, 6, 2], l0: [8, 2, -8], l1: [8, 2, -8] },
-  { p0: [6, 5.5, 0], p1: [4.5, 4.6, -3], l0: [2, 3, -14], l1: [2, 3, -14] },
+  { p0: [6, 6, 8], p1: [4, 5, 4], l0: [11, 2.5, -8], l1: [11, 2.5, -8] },
   { p0: [13, 9, 9], p1: [10, 7.5, 5], l0: [-3, 4, -22], l1: [-3, 4, -22] },
   { p0: [5, 4.5, -1], p1: [3.5, 3.8, -4], l0: [-1, 2.5, -15], l1: [-1, 2.5, -15] },
   { p0: [9, 6.5, 3], p1: [7, 5.5, 0], l0: [7, 3, -6], l1: [7, 3, -6] },
@@ -126,8 +166,7 @@ function posar(t) {
   const b = BEAT(t);
   const t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
   const kBeat = suave(clamp01((t - STARTS[b]) / Math.max(0.001, t1 - STARTS[b])));
-  pers.material.map = TEX_P[b];
-  pers.position.y = 0.9 + PIE + Math.abs(Math.sin(t * 2.4)) * 0.12;
+  animarChar(pers, TEX_P, t, b, 0.9 + PIE);
   pers.visible = VISIBLES.includes(b);
   beatGrupos.forEach((g, i) => {
     g.visible = (i === b);
