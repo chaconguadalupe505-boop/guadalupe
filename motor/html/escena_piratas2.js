@@ -124,7 +124,7 @@ function grupoBeat(x, z) { const g = new THREE.Group(); g.position.set(x, 0, z);
 // personaje chibi cabeza grande: el capitán Barbanegra
 const CFG_P = { piel: '#e0aa72', iris: '#2e2a26', pelo: '#17171c', estiloPelo: 'gorra', ropa: '#3a2e4a', vestido: '#7a2436', acento: '#f2c53d', camisa: '#e8ddc8' };
 const CARAS_P = ['normal', 'normal', 'sorpresa', 'feliz', 'normal', 'feliz', 'preocupada', 'feliz'];
-const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
+const TEX_P = CARAS_P.map(c => texAnim({ ...CFG_P, cara: c }));
 const pers = persona(scene, TEX_P[0], -4.6, 0.5, -12.5, 1.15);
 FND.sombra(scene, { x: -4.6, z: -12.5, r: 2.1, op: 0.4 });
 const VISIBLES = [0, 1, 2, 3, 4, 5, 7];
@@ -154,8 +154,7 @@ function posar(t) {
   const b = BEAT(t);
   const t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
   const kBeat = suave(clamp01((t - STARTS[b]) / Math.max(0.001, t1 - STARTS[b])));
-  pers.material.map = TEX_P[b];
-  pers.position.y = 0.5 + PIE * 1.15 + Math.sin(t * 1.5) * 0.04;
+  animarChar(pers, TEX_P, t, b, 0.5 + PIE * 1.15);
   pers.visible = VISIBLES.includes(b);
   beatGrupos.forEach((g, i) => {
     g.visible = (i === b);

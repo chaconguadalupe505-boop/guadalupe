@@ -236,7 +236,7 @@ const beatGrupos = [];
 // personaje chibi cabeza grande
 const CFG_P = { piel: '#c98a5a', iris: '#2e2015', pelo: '#1e1a16', estiloPelo: 'coleta', ropa: '#7a4fb0', vestido: '#4fc3c3', acento: '#f2c53d', camisa: '#f7f1de' };
 const CARAS_P = ['sorpresa', 'preocupada', 'normal', 'feliz', 'preocupada', 'sorpresa', 'normal', 'sorpresa'];
-const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
+const TEX_P = CARAS_P.map(c => texAnim({ ...CFG_P, cara: c }));
 const pers = persona(scene, TEX_P[0], -6, 0, -10);
 FND.sombra(scene, { x: -6, z: -10, r: 1.9, op: 0.4 });
 const VISIBLES = [0, 1, 3, 4, 6, 7];
@@ -271,8 +271,7 @@ function posar(t) {
   marco7.visible = (b === 6); marco8.visible = (b === 7);
   const t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
   const kBeat = suave(clamp01((t - STARTS[b]) / Math.max(0.001, t1 - STARTS[b])));
-  pers.material.map = TEX_P[b];
-  pers.position.y = PIE + Math.sin(t * 1.5) * 0.04;
+  animarChar(pers, TEX_P, t, b, PIE);
   pers.visible = VISIBLES.includes(b);
   beatGrupos.forEach((g, i) => {
     g.visible = (i === b);

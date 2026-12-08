@@ -233,7 +233,8 @@ function drawChar(ctx, o) {
     case 'lupa': manoI = [112, 472]; manoD = [268, 320]; break;
     case 'camara': manoI = [140, 272]; manoD = [244, 272]; break;
     case 'senala': manoI = [112, 472]; manoD = [304, 332]; break;
-    default: manoI = [112, 472]; manoD = [272, 472];
+    case 'gesto': manoI = [110 + Math.sin(p + 1.3) * 7, 462 - Math.max(0, Math.sin(p * 0.5 + 2)) * 26]; manoD = [276 + Math.sin(p) * 8, 408 - Math.max(0, Math.sin(p)) * 56]; break;
+    default: manoI = [112 + Math.sin(p) * 3, 472 + Math.cos(p) * 3]; manoD = [272 - Math.sin(p) * 3, 472 + Math.sin(p) * 3];
   }
   const manga = o.chaleco ? (o.camisa || '#f7f1de') : (esVestido ? colorVestido : o.ropa);
   for (const [h, m] of [[homI, manoI], [homD, manoD]]) {
@@ -819,4 +820,29 @@ function texColapsado(vi) {
 }
 function texCfg(cfg, fase) {
   return texUnica((x) => drawChar(x, { ...cfg, fase: fase || 0 }), CW, CH, 1.5);
+}
+
+// ---- Animación de personajes (orden del usuario 2026-12-08: nada de personajes estáticos) ----
+// texAnim(cfg) genera 4 fases de UNA expresión: la fase mueve los brazos (pose
+// 'gesto' si la escena no define pose; las poses con fase baileA/baileB/palmas/
+// caminar/tambor se animan solas; las poses con prop — bandeja, maletín, flauta,
+// violín, lupa, cámara, papel… — se conservan por contexto), la inclinación y el
+// bob mueven cabeza/cuerpo y una fase parpadea. animarChar cicla las fases en
+// posar() y añade balanceo y giro suave del plano: el personaje se mueve siempre.
+const FASES_ANIM = [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2];
+const POSES_CON_FASE = ['baileA', 'baileB', 'palmas', 'caminar', 'tambor', 'gesto'];
+function texAnim(cfg) {
+  return FASES_ANIM.map((f, i) => {
+    const o = { ...cfg, incl: (cfg.incl || 0) + [0, 2.5, 0, -2.5][i], bob: (cfg.bob || 0) + [0, 2, 4, 2][i], parpadeo: i === 2 ? 1 : (cfg.parpadeo || 0) };
+    if (!cfg.brazos) o.brazos = 'gesto';
+    return texCfg(o, f);
+  });
+}
+function animarChar(pers, texs, t, b, yBase) {
+  const fases = texs[b];
+  const f = Math.floor(t * 2.4) % fases.length;
+  if (pers.material.map !== fases[f]) pers.material.map = fases[f];
+  pers.position.y = yBase + Math.sin(t * 2.4) * 0.05;
+  pers.rotation.z = Math.sin(t * 1.3) * 0.035;
+  pers.rotation.y = Math.sin(t * 0.8) * 0.10;
 }

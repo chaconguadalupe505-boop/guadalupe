@@ -123,7 +123,7 @@ function grupoBeat(x, z) { const g = new THREE.Group(); g.position.set(x, 0, z);
 // personaje chibi cabeza grande: Pun Lim, el náufrago
 const CFG_P = { piel: '#d8a068', iris: '#241a12', pelo: '#17120c', estiloPelo: 'corto', ropa: '#3d7bd9', vestido: '#2e5a8a', acento: '#f2a03d', camisa: '#f7f1de' };
 const CARAS_P = ['preocupada', 'preocupada', 'normal', 'feliz', 'normal', 'cansado', 'sorpresa', 'feliz'];
-const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
+const TEX_P = CARAS_P.map(c => texAnim({ ...CFG_P, cara: c }));
 const pers = persona(scene, TEX_P[0], -1.6, 1.15, -16.6, 0.95);
 FND.sombra(scene, { x: -1.6, z: -16.6, r: 1.7, op: 0.3 });
 const VISIBLES = [0, 1, 2, 3, 4, 5, 6, 7];
@@ -153,8 +153,7 @@ function posar(t) {
   const b = BEAT(t);
   const t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
   const kBeat = suave(clamp01((t - STARTS[b]) / Math.max(0.001, t1 - STARTS[b])));
-  pers.material.map = TEX_P[b];
-  pers.position.y = 1.15 + PIE * 0.95 + Math.sin(t * 1.4) * 0.05;
+  animarChar(pers, TEX_P, t, b, 1.15 + PIE * 0.95);
   pers.visible = VISIBLES.includes(b);
   beatGrupos.forEach((g, i) => {
     g.visible = (i === b);

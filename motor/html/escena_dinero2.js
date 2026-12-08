@@ -165,17 +165,17 @@ function grupoBeat(x, z) { const g = new THREE.Group(); g.position.set(x, 0, z);
 // personajes chibi cabeza grande: los aldeanos de Yap
 const CFG_P = { piel: '#a06a3c', iris: '#241a12', pelo: '#1c1410', estiloPelo: 'corto', ropa: '#e2574c', vestido: '#f2c53d', acento: '#3d7bd9', camisa: '#f7e8c8' };
 const CARAS_P = ['sorpresa', 'feliz', 'normal', 'feliz', 'sorpresa', 'normal', 'feliz', 'feliz'];
-const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
+const TEX_P = CARAS_P.map(c => texAnim({ ...CFG_P, cara: c }));
 const pers = persona(scene, TEX_P[0], -6, 0, -9);
 FND.sombra(scene, { x: -6, z: -9, r: 1.9, op: 0.4 });
 const CFG_P2 = { piel: '#8a5a30', iris: '#241a12', pelo: '#1c1410', estiloPelo: 'coleta', ropa: '#3f9e4d', vestido: '#e77fb1', acento: '#f2c53d', camisa: '#f7e8c8' };
 const CARAS_P2 = ['feliz', 'normal', 'sorpresa', 'feliz', 'normal', 'feliz', 'normal', 'feliz'];
-const TEX_P2 = CARAS_P2.map(c => texCfg({ ...CFG_P2, cara: c }));
+const TEX_P2 = CARAS_P2.map(c => texAnim({ ...CFG_P2, cara: c }));
 const pers2 = persona(scene, TEX_P2[0], 7.5, 0, -10, 0.95);
 FND.sombra(scene, { x: 7.5, z: -10, r: 1.8, op: 0.4 });
 const CFG_P3 = { piel: '#b57a44', iris: '#241a12', pelo: '#241a12', estiloPelo: 'gorra', ropa: '#3d7bd9', vestido: '#f2a03d', acento: '#d2483d', camisa: '#eef3f6' };
 const CARAS_P3 = ['normal', 'feliz', 'feliz', 'normal', 'feliz', 'normal', 'sorpresa', 'feliz'];
-const TEX_P3 = CARAS_P3.map(c => texCfg({ ...CFG_P3, cara: c }));
+const TEX_P3 = CARAS_P3.map(c => texAnim({ ...CFG_P3, cara: c }));
 const pers3 = persona(scene, TEX_P3[0], -10.5, 0, -13, 0.8);
 FND.sombra(scene, { x: -10.5, z: -13, r: 1.5, op: 0.4 });
 const VISIBLES = [0, 1, 2, 3, 5, 6, 7];
@@ -207,14 +207,11 @@ function posar(t) {
   const b = BEAT(t);
   const t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
   const kBeat = suave(clamp01((t - STARTS[b]) / Math.max(0.001, t1 - STARTS[b])));
-  pers.material.map = TEX_P[b];
-  pers.position.y = PIE + Math.sin(t * 1.5) * 0.04;
+  animarChar(pers, TEX_P, t, b, PIE);
   pers.visible = VISIBLES.includes(b);
-  pers2.material.map = TEX_P2[b];
-  pers2.position.y = PIE * 0.95 + Math.sin(t * 1.5 + 2) * 0.04;
+  animarChar(pers2, TEX_P2, t, b, PIE * 0.95);
   pers2.visible = VISIBLES2.includes(b);
-  pers3.material.map = TEX_P3[b];
-  pers3.position.y = PIE * 0.8 + Math.sin(t * 1.7 + 4) * 0.03;
+  animarChar(pers3, TEX_P3, t, b, PIE * 0.8);
   pers3.visible = VISIBLES3.includes(b);
   beatGrupos.forEach((g, i) => {
     g.visible = (i === b);

@@ -145,7 +145,7 @@ function beatBase(i, x, z) {
 // personaje chibi cabeza grande: niña pasajera de pelo largo sobre su nube
 const CFG_P = { piel: '#f0bd90', iris: '#5a3421', pelo: '#7a4a26', estiloPelo: 'largo', ropa: '#e86a9a', vestido: '#b45fd2', acento: '#f2c53d', camisa: '#f7f1de' };
 const CARAS_P = ['sorpresa', 'feliz', 'cansado', 'normal', 'feliz', 'feliz', 'sorpresa', 'feliz'];
-const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
+const TEX_P = CARAS_P.map(c => texAnim({ ...CFG_P, cara: c }));
 const nubePers = FND.prop('nube', { semilla: 23 }); nubePers.position.set(-6.2, 1.4, -10.5); nubePers.scale.setScalar(1.35); scene.add(nubePers);
 const pers = persona(scene, TEX_P[0], -6.2, 2.6, -10.5, 0.95);
 FND.sombra(scene, { x: -6.2, z: -10.5, r: 1.8, op: 0.25 });
@@ -176,8 +176,7 @@ function posar(t) {
   const b = BEAT(t);
   const t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
   const kBeat = suave(clamp01((t - STARTS[b]) / Math.max(0.001, t1 - STARTS[b])));
-  pers.material.map = TEX_P[b];
-  pers.position.y = 2.6 + PIE * 0.95 + Math.sin(t * 1.3) * 0.06;
+  animarChar(pers, TEX_P, t, b, 2.6 + PIE * 0.95);
   pers.visible = VISIBLES.includes(b);
   beatGrupos.forEach((g, i) => {
     g.visible = (i === b);
