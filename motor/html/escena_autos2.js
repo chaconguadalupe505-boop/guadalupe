@@ -16,7 +16,7 @@ const gradMap = (() => { const c = lienzo(4, 1), x = c.getContext('2d'); const g
 const TOON = (color, extra = {}) => new THREE.MeshToonMaterial({ color, gradientMap: gradMap, ...extra });
 const hemi = new THREE.HemisphereLight(0xfff2d8, 0x6a7a4a, 1.25); scene.add(hemi);
 const luz = new THREE.DirectionalLight(0xffd9a0, 1.4); luz.position.set(12, 30, 14); scene.add(luz);
-FND.cielo(scene, { arriba: '#7fa8cf', medio: '#f2d9a8', abajo: '#ffedc8', nubes: 9, semilla: 41 });
+FND.cielo(scene, { arriba: '#7fa8cf', medio: '#f2d9a8', abajo: '#ffedc8', nubes: 16, semilla: 41 });
 function caja(padre, w, h, d, color, x, y, z, ry = 0) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), TOON(color));
   m.position.set(x, y, z); m.rotation.y = ry; padre.add(m); return m;
@@ -59,6 +59,62 @@ const entorno = new THREE.Group(); scene.add(entorno);
   for (const [fx, fz] of [[-7, -12], [8, -20], [-22, -10], [24, -20], [4, -6]]) { const fl = FND.prop('flor', { semilla: 6 }); fl.position.set(fx, 0, fz); entorno.add(fl); }
   const bus1 = FND.prop('arbusto', { semilla: 2 }); bus1.position.set(-11, 0, -27); entorno.add(bus1);
   const bus2 = FND.prop('arbusto', { semilla: 11 }); bus2.position.set(23, 0, -24); entorno.add(bus2);
+  // ---- cielo poblado: sol naciente, nubes grandes y golondrinas ----
+  const sol = FND.prop('luna', { r: 7 }); sol.position.set(-52, 33, -118); entorno.add(sol);
+  for (const [nx, ny, nz, nt] of [[-30, 34, -95, 5.2], [10, 40, -110, 6.4], [-60, 29, -85, 4.4], [-14, 45, -122, 5.6], [32, 31, -92, 4.6], [-46, 41, -104, 5.0], [58, 37, -108, 5.4]]) {
+    const nb = FND.prop('nube', { t: nt, x: nx, semilla: Math.abs(nx) + 3 }); nb.position.set(nx, ny, nz); entorno.add(nb);
+  }
+  const golondrinas = [];
+  for (const [bx, by, bz] of [[-16, 26, -58], [-24, 29, -66], [-33, 25, -60], [-42, 28, -74], [-20, 31, -80]]) {
+    const gd = new THREE.Group(); gd.position.set(bx, by, bz); entorno.add(gd);
+    const aI = caja(gd, 1.15, 0.07, 0.3, 0x3a3a44, -0.55, 0.15, 0); aI.rotation.z = 0.55;
+    const aD = caja(gd, 1.15, 0.07, 0.3, 0x3a3a44, 0.55, 0.15, 0); aD.rotation.z = -0.55;
+    bola(gd, 0.16, 0x3a3a44, 0, 0, 0);
+    gd.userData.fase = bx * 0.41; golondrinas.push(gd);
+  }
+  FND.registrar(t => { for (const gd of golondrinas) { gd.position.y += Math.sin(t * 2.2 + gd.userData.fase) * 0.008; gd.rotation.z = Math.sin(t * 1.4 + gd.userData.fase) * 0.12; } });
+  // ---- molino de viento al fondo: rompe la línea del horizonte ----
+  const molino = new THREE.Group(); molino.position.set(-36, 0, -50); entorno.add(molino);
+  cil(molino, 1.0, 1.8, 11, 0x9a7a56, 0, 5.5, 0, 10);
+  caja(molino, 2.6, 1.8, 2.4, 0x8a5a2a, 0, 11.6, 0);
+  const aspas = new THREE.Group(); aspas.position.set(0, 11.8, 1.6); molino.add(aspas);
+  bola(aspas, 0.42, 0x6e4525, 0, 0, 0);
+  for (let i = 0; i < 4; i++) {
+    const pala = caja(aspas, 0.85, 5.4, 0.08, 0xf2e6cc, 0, 2.9, 0);
+    const marco = new THREE.Group(); marco.rotation.z = i * Math.PI / 2; marco.add(pala); aspas.add(marco);
+    pala.position.set(0.35, 2.9, 0);
+  }
+  FND.registrar(t => { aspas.rotation.z = t * 0.45; });
+  FND.sombra(molino, { x: 0, z: 0, r: 3, op: 0.3 });
+  // ---- más árboles y arbustos en el sector que miran las cámaras ----
+  const arb4 = FND.prop('arbol', { h: 8.6, semilla: 14 }); arb4.position.set(-28, 0, -33); entorno.add(arb4);
+  const arb5 = FND.prop('arbol', { h: 7.4, semilla: 19 }); arb5.position.set(-41, 0, -13); entorno.add(arb5);
+  const arb6 = FND.prop('arbol', { h: 6.4, semilla: 23, frutos: 0xd2483d }); arb6.position.set(26, 0, -36); entorno.add(arb6);
+  const bus3 = FND.prop('arbusto', { semilla: 27, flores: 0xe77fb1 }); bus3.position.set(-6, 0, -30); entorno.add(bus3);
+  const bus4 = FND.prop('arbusto', { semilla: 31 }); bus4.position.set(6, 0, -8); entorno.add(bus4);
+  // ---- el camino de tierra con sus dos rodadas, por donde pasa el coche ----
+  for (let rx = -36; rx <= 36; rx += 6) caja(entorno, 6.4, 0.07, 4.8, (rx / 6) % 2 ? 0x9a7a4e : 0x93744a, rx, 0.035, -15.5);
+  caja(entorno, 74, 0.09, 0.42, 0x6e5232, 0, 0.05, -14.2);
+  caja(entorno, 74, 0.09, 0.42, 0x6e5232, 0, 0.05, -16.8);
+  for (const [px, pz, pr] of [[-24, -12.6, 0.4], [14, -18.6, 0.5], [28, -12.8, 0.35], [-8, -18.8, 0.45]]) {
+    const pd = FND.prop('roca', { r: pr, color: 0x9a8a72, semilla: Math.abs(px) }); pd.position.set(px, 0, pz); entorno.add(pd);
+  }
+  // ---- pacas de paja en el prado ----
+  for (const [hx, hz] of [[-21, -21], [19, -33], [-9, -31]]) {
+    const paja = cil(entorno, 1.0, 1.0, 1.5, 0xd9b96a, hx, 1.0, hz, 14); paja.rotation.z = Math.PI / 2;
+    cil(entorno, 0.99, 0.99, 0.1, 0xbfa050, hx - 0.72, 1.0, hz, 14).rotation.z = Math.PI / 2;
+    FND.sombra(entorno, { x: hx, z: hz, r: 1.5, op: 0.28 });
+  }
+  // ---- la farmacia vestida: barriles, cajas y flores en la ventana ----
+  cil(entorno, 0.55, 0.62, 1.3, 0x8a5a2a, 13.2, 0.65, -25.3, 12);
+  cil(entorno, 0.45, 0.5, 1.05, 0x7a4a26, 14.3, 0.53, -25.0, 12);
+  const caj1 = FND.prop('caja', { t: 1.1 }); caj1.position.set(21.6, 0, -25.6); entorno.add(caj1);
+  const caj2 = FND.prop('caja', { t: 0.85 }); caj2.position.set(22.6, 0, -25.2); caj2.rotation.y = 0.4; entorno.add(caj2);
+  caja(entorno, 3.4, 0.45, 0.55, 0x7a4a2a, 14, 2.15, -26.15);
+  for (const [fx, fc] of [[12.8, 0xd2483d], [13.5, 0xf2c53d], [14.2, 0xe77fb1], [14.9, 0xd2483d], [15.5, 0xffffff]]) bola(entorno, 0.21, fc, fx, 2.5, -26.15);
+  // ---- hierba y flores de campo por todo el prado (textura del suelo) ----
+  FND.pasto(scene, { n: 240, cx: 0, cz: -17, rx: 36, rz: 19, evitar: { x: 0, z: -15.5, r: 5 }, semilla: 45 });
+  FND.floresCampo(scene, { n: 70, cx: 0, cz: -17, rx: 34, rz: 18, semilla: 46 });
   FND.particulas(scene, { n: 36, color: 0xfff0b8, size: 0.45, centro: [0, 6, -14], dims: [40, 12, 24], vel: 0.3, opacidad: 0.45, semilla: 44 });
 }
 // ---------- hero: el coche primitivo de tres ruedas con toldo ----------
@@ -108,11 +164,12 @@ const beatGrupos = [];
     beatGrupos.push(g);
   }
 }
-// personaje chibi cabeza grande: Berta con coleta y sombrero de época (vestido largo)
-const CFG_P = { piel: '#f0c09a', iris: '#3a2a1a', pelo: '#6a3a1e', estiloPelo: 'coleta', ropa: '#7a2e3e', vestido: '#8a3a52', acento: '#e8c87a', camisa: '#f7ecd8' };
+// personaje chibi cabeza grande: Berta Benz en 1888 — sombrero ancho de época,
+// vestido largo burdeos de viaje y su maleta en la mano
+const CFG_P = { piel: '#f0c09a', iris: '#3a2a1a', pelo: '#4a2c1a', estiloPelo: 'sombreroAncho', sombrero: '#4a2f3a', ropa: '#7a2e3e', vestido: '#8a3a52', acento: '#e8c87a', camisa: '#f7ecd8', prop: 'maleta', brazos: 'maleta' };
 const CARAS_P = ['sorpresa', 'feliz', 'normal', 'preocupada', 'normal', 'feliz', 'feliz', 'feliz'];
-const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
-const pers = persona(scene, TEX_P[0], -5.4, 0, -9.5);
+const TEX_P = CARAS_P.map(c => texAnim({ ...CFG_P, cara: c }));
+const pers = persona(scene, TEX_P[0][0], -5.4, 0, -9.5);
 FND.sombra(scene, { x: -5.4, z: -9.5, r: 1.9, op: 0.4 });
 const VISIBLES = [0, 1, 2, 3, 5, 6, 7];
 // ---- cámara
@@ -141,8 +198,7 @@ function posar(t) {
   const b = BEAT(t);
   const t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
   const kBeat = suave(clamp01((t - STARTS[b]) / Math.max(0.001, t1 - STARTS[b])));
-  pers.material.map = TEX_P[b];
-  pers.position.y = PIE + Math.sin(t * 1.5) * 0.04;
+  animarChar(pers, TEX_P, t, b, PIE);
   pers.visible = VISIBLES.includes(b);
   beatGrupos.forEach((g, i) => {
     g.visible = (i === b);
