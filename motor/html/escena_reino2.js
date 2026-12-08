@@ -13,7 +13,7 @@ const gradMap = (() => { const c = lienzo(4, 1), x = c.getContext('2d'); const g
 const TOON = (color, extra = {}) => new THREE.MeshToonMaterial({ color, gradientMap: gradMap, ...extra });
 const hemi = new THREE.HemisphereLight(0xeaf6ff, 0x4a5a6a, 1.25); scene.add(hemi);
 const luz = new THREE.DirectionalLight(0xfff0b8, 1.4); luz.position.set(12, 30, 14); scene.add(luz);
-FND.cielo(scene, { arriba: '#5fa8d8', medio: '#c4e8e0', abajo: '#fff0c0', nubes: 8, semilla: 301 });
+FND.cielo(scene, { arriba: '#5fa8d8', medio: '#c4e8e0', abajo: '#fff0c0', nubes: 14, semilla: 301 });
 function caja(padre, w, h, d, color, x, y, z, ry = 0) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), TOON(color));
   m.position.set(x, y, z); m.rotation.y = ry; padre.add(m); return m;
@@ -35,8 +35,8 @@ function persona(padre, tex, x, y, z, s = 1) {
 // ---------- entorno en 3 capas + ambiente (core_fondo) ----------
 const entorno = new THREE.Group(); scene.add(entorno);
 {
-  FND.capaLejana(scene, { tema: 'bosque', color: 0x5e8f4e, ancho: 360, alto: 56, y: 15, z: -125, semilla: 302 });
-  FND.suelo(scene, { color: 0x6aa84e, radio: 72, x: 0, z: -25, y: -0.02, rep: 6, semilla: 303 });
+  FND.capaLejana(scene, { tema: 'bosque', color: 0x46763a, ancho: 360, alto: 56, y: 15, z: -125, semilla: 302 });
+  FND.suelo(scene, { color: 0x6aa84e, manchas: ['#4a8a35', '#8ac85e', '#3e7a2a'], radio: 72, x: 0, z: -25, y: -0.02, rep: 9, semilla: 303 });
   const p1 = FND.prop('arbol', { h: 7.6, semilla: 31 }); p1.position.set(-20, 0, -27);  entorno.add(p1);
   const p2 = FND.prop('arbol', { h: 5.8, semilla: 32 }); p2.position.set(20, 0, -25);  entorno.add(p2);
   const p3 = FND.prop('arbusto', { semilla: 21 }); p3.position.set(16, 0, -14);  entorno.add(p3);
@@ -45,6 +45,18 @@ const entorno = new THREE.Group(); scene.add(entorno);
   const p6 = FND.prop('roca', { r: 1.1, semilla: 24 }); p6.position.set(-15, 0, -10);  entorno.add(p6);
   const p7 = FND.prop('tronco', { largo: 3.8 }); p7.position.set(13, 0, -8);  entorno.add(p7);
   const p8 = FND.prop('hongo', { color: 0xe87fa5, semilla: 25 }); p8.position.set(-7, 0, -13);  entorno.add(p8);
+  // rompedores de cielo: nubes 3D grandes + sol (el tercio superior era plano)
+  const n1 = FND.prop('nube', { semilla: 41, x: -18 }); n1.position.set(-18, 13, -48); n1.scale.setScalar(2.4); entorno.add(n1);
+  const n2 = FND.prop('nube', { semilla: 42, x: 8 }); n2.position.set(8, 16, -55); n2.scale.setScalar(2.7); entorno.add(n2);
+  const n3 = FND.prop('nube', { semilla: 43, x: -2 }); n3.position.set(-2, 10, -64); n3.scale.setScalar(2.1); entorno.add(n3);
+  const n4 = FND.prop('nube', { semilla: 44, x: 24 }); n4.position.set(24, 12, -40); n4.scale.setScalar(1.9); entorno.add(n4);
+  const solR = new THREE.Mesh(new THREE.SphereGeometry(3, 18, 14), new THREE.MeshBasicMaterial({ color: 0xffd94a, fog: false })); solR.position.set(-16, 17, -58); solR.scale.z = 0.4; entorno.add(solR);
+  // eucaliptos altos que rompen el horizonte
+  const p9 = FND.prop('arbol', { h: 10, semilla: 61, hojas: ['#5a9a4e', '#6aa84e', '#7ab85e'] }); p9.position.set(-26, 0, -33); entorno.add(p9);
+  const p10 = FND.prop('arbol', { h: 8.5, semilla: 62, hojas: ['#5a9a4e', '#6aa84e', '#7ab85e'] }); p10.position.set(25, 0, -31); entorno.add(p10);
+  // textura viva del suelo: pasto + flores de campo por todo el claro
+  FND.pasto(scene, { n: 200, cx: 0, cz: -16, rx: 30, rz: 16, semilla: 305 });
+  FND.floresCampo(scene, { n: 50, cx: 0, cz: -16, rx: 28, rz: 15, semilla: 306 });
   FND.particulas(scene, { n: 40, color: 0xfff2b0, size: 0.5, centro: [0, 7, -14], dims: [38, 13, 24], vel: 0.35, opacidad: 0.5, semilla: 304 });
   FND.marcoFrente(scene, { semilla: 43 });
 }
@@ -74,8 +86,9 @@ hero.userData.patita = patita;
 // marcadores por beat: un elemento distinto por frase que ilustra la narración
 const beatGrupos = [];
 const COLORES_BEAT = [0x8a9098, 0xbfe6f2, 0x37424e, 0xf2c53d, 0xb8a898, 0x57b84a, 0xa89878, 0xe8b088];
+const BEAT_POS = [[5, -19], [2.5, -12], [7.5, -25], [4.5, -15], [4.5, -14], [3.5, -13], [5, -16], [5, -19]];
 for (let i = 0; i < 8; i++) {
-  const g = new THREE.Group(); g.position.set(-14 + i * 4.0, 0, -23 - (i % 2) * 3); scene.add(g);
+  const g = new THREE.Group(); g.position.set(BEAT_POS[i][0], 0, BEAT_POS[i][1]); scene.add(g);
   FND.sombra(g, { x: 0, z: 0, r: 1.4, op: 0.3 });
 
   if (i === 0) { const pa = bola(g, 1.0, 0x8a9098, 0, 1.6, 0); pa.scale.set(1, 1.15, 0.5); bola(g, 0.45, 0xd8b8a8, 0, 1.7, 0.45); }
@@ -90,9 +103,10 @@ for (let i = 0; i < 8; i++) {
   beatGrupos.push(g);
 }
 // personaje chibi cabeza grande
-const CFG_P = { piel: '#8a5a34', iris: '#2a4a2a', pelo: '#241a10', estiloPelo: 'largo', ropa: '#2e7ab8', vestido: '#5aa8d8', acento: '#f2c53d', camisa: '#eaf6ff' };
+// la naturalista de safari con su cámara: documenta al koala y su huella
+const CFG_P = { piel: '#8a5a34', iris: '#2a4a2a', pelo: '#241a10', estiloPelo: 'coleta', ropa: '#7a8a4a', vestido: false, chaleco: '#5d6a3a', acento: '#f2c53d', camisa: '#f7f1de', prop: 'camara', brazos: 'camara' };
 const CARAS_P = ['sorpresa', 'normal', 'sorpresa', 'feliz', 'normal', 'feliz', 'dormido', 'feliz'];
-const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
+const TEX_P = CARAS_P.map(c => texAnim({ ...CFG_P, cara: c }));
 const pers = persona(scene, TEX_P[0], -5.8, 0, -9);
 FND.sombra(scene, { x: -5.8, z: -9, r: 1.9, op: 0.4 });
 const VISIBLES = [0, 1, 2, 3, 5, 7];
@@ -122,12 +136,11 @@ function posar(t) {
   const b = BEAT(t);
   const t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
   const kBeat = suave(clamp01((t - STARTS[b]) / Math.max(0.001, t1 - STARTS[b])));
-  pers.material.map = TEX_P[b];
-  pers.position.y = PIE + Math.sin(t * 1.5) * 0.04;
+  animarChar(pers, TEX_P, t, b, PIE);
   pers.visible = VISIBLES.includes(b);
   beatGrupos.forEach((g, i) => {
     g.visible = (i === b);
-    if (g.visible) { g.scale.setScalar(0.7 + 0.3 * kBeat); g.position.y = Math.sin(t * 2 + i) * 0.08; }
+    if (g.visible) { g.scale.setScalar(1.15 + 0.4 * kBeat); g.position.y = Math.sin(t * 2 + i) * 0.08; }
   });
 
   hero.userData.patita.rotation.z = Math.sin(t * 1.6) * 0.14;

@@ -13,7 +13,7 @@ const gradMap = (() => { const c = lienzo(4, 1), x = c.getContext('2d'); const g
 const TOON = (color, extra = {}) => new THREE.MeshToonMaterial({ color, gradientMap: gradMap, ...extra });
 const hemi = new THREE.HemisphereLight(0xeaf6ff, 0x4a5a6a, 1.25); scene.add(hemi);
 const luz = new THREE.DirectionalLight(0xfff0b8, 1.4); luz.position.set(12, 30, 14); scene.add(luz);
-FND.cielo(scene, { arriba: '#5fb2e8', medio: '#bfe6f2', abajo: '#fff2c8', nubes: 8, semilla: 201 });
+FND.cielo(scene, { arriba: '#5fb2e8', medio: '#bfe6f2', abajo: '#fff2c8', nubes: 14, semilla: 201 });
 function caja(padre, w, h, d, color, x, y, z, ry = 0) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), TOON(color));
   m.position.set(x, y, z); m.rotation.y = ry; padre.add(m); return m;
@@ -35,8 +35,8 @@ function persona(padre, tex, x, y, z, s = 1) {
 // ---------- entorno en 3 capas + ambiente (core_fondo) ----------
 const entorno = new THREE.Group(); scene.add(entorno);
 {
-  FND.capaLejana(scene, { tema: 'bosque', color: 0x6a9a52, ancho: 360, alto: 56, y: 15, z: -125, semilla: 202 });
-  FND.suelo(scene, { color: 0x77b255, radio: 72, x: 0, z: -25, y: -0.02, rep: 6, semilla: 203 });
+  FND.capaLejana(scene, { tema: 'bosque', color: 0x527a3e, ancho: 360, alto: 56, y: 15, z: -125, semilla: 202 });
+  FND.suelo(scene, { color: 0x77b255, manchas: ['#4a8a35', '#9ed45f', '#3e7a2a'], radio: 72, x: 0, z: -25, y: -0.02, rep: 9, semilla: 203 });
   const p1 = FND.prop('arbol', { h: 7.2, semilla: 22, frutos: 0xd2483d }); p1.position.set(-19, 0, -26);  entorno.add(p1);
   const p2 = FND.prop('flor', { color: 0xe87fa5 }); p2.position.set(8, 0, -8);  entorno.add(p2);
   const p3 = FND.prop('flor', { color: 0xf2c53d }); p3.position.set(11, 0, -11);  entorno.add(p3);
@@ -45,6 +45,20 @@ const entorno = new THREE.Group(); scene.add(entorno);
   const p6 = FND.prop('cerca', {  }); p6.position.set(-20, 0, -24);  entorno.add(p6);
   const p7 = FND.prop('roca', { r: 0.9, semilla: 6 }); p7.position.set(-14, 0, -7);  entorno.add(p7);
   const p8 = FND.prop('planta', { semilla: 16 }); p8.position.set(6, 0, -6);  entorno.add(p8);
+  // rompedores de cielo: nubes 3D grandes + sol (el tercio superior era plano)
+  const n1 = FND.prop('nube', { semilla: 31, x: -16 }); n1.position.set(-16, 12, -45); n1.scale.setScalar(2.2); entorno.add(n1);
+  const n2 = FND.prop('nube', { semilla: 32, x: 10 }); n2.position.set(10, 15, -52); n2.scale.setScalar(2.6); entorno.add(n2);
+  const n3 = FND.prop('nube', { semilla: 33, x: -4 }); n3.position.set(-4, 9, -62); n3.scale.setScalar(2.0); entorno.add(n3);
+  const n4 = FND.prop('nube', { semilla: 34, x: 22 }); n4.position.set(22, 11, -38); n4.scale.setScalar(1.8); entorno.add(n4);
+  const solI = new THREE.Mesh(new THREE.SphereGeometry(3, 18, 14), new THREE.MeshBasicMaterial({ color: 0xffd94a, fog: false })); solI.position.set(16, 17, -58); solI.scale.z = 0.4; entorno.add(solI);
+  // árboles altos que rompen el horizonte + farol + marco de frente
+  const p9 = FND.prop('arbol', { h: 9.5, semilla: 51, frutos: 0xd2483d }); p9.position.set(-25, 0, -32); entorno.add(p9);
+  const p10 = FND.prop('arbol', { h: 8.5, semilla: 52 }); p10.position.set(24, 0, -30); entorno.add(p10);
+  const p11 = FND.prop('farol', { h: 5 }); p11.position.set(15, 0, -12); entorno.add(p11);
+  FND.marcoFrente(scene, { semilla: 44 });
+  // textura viva del suelo: pasto + flores de campo por todo el prado
+  FND.pasto(scene, { n: 220, cx: 0, cz: -16, rx: 30, rz: 16, semilla: 205 });
+  FND.floresCampo(scene, { n: 70, cx: 0, cz: -16, rx: 28, rz: 15, semilla: 206 });
   FND.particulas(scene, { n: 40, color: 0xfff2b0, size: 0.5, centro: [0, 7, -14], dims: [38, 13, 24], vel: 0.35, opacidad: 0.5, semilla: 204 });
 }
 // ---------- prop del tema ----------
@@ -71,15 +85,16 @@ hero.userData.cardos = cardos; hero.userData.cola = colaP;
 // marcadores por beat: un elemento distinto por frase que ilustra la narración
 const beatGrupos = [];
 const COLORES_BEAT = [0xffd98a, 0xa8723c, 0xbfe6f2, 0x7a9a3a, 0x3d7bd9, 0x57b84a, 0xd8dee8, 0xf2c53d];
+const BEAT_POS = [[5, -19], [2.5, -12], [7.5, -25], [4.5, -15], [4.5, -14], [3.5, -13], [5, -16], [5, -19]];
 for (let i = 0; i < 8; i++) {
-  const g = new THREE.Group(); g.position.set(-14 + i * 4.0, 0, -23 - (i % 2) * 3); scene.add(g);
+  const g = new THREE.Group(); g.position.set(BEAT_POS[i][0], 0, BEAT_POS[i][1]); scene.add(g);
   FND.sombra(g, { x: 0, z: 0, r: 1.4, op: 0.3 });
 
   if (i === 0) { cil(g, 0.09, 0.13, 2.4, 0x37424e, 0, 1.2, 0, 8); bola(g, 0.55, 0xffd98a, 0, 2.7, 0); }
   if (i === 1) { bola(g, 1.0, 0xa8723c, 0, 1.0, 0); bola(g, 0.45, 0x7a9a3a, -0.5, 1.7, 0.4); bola(g, 0.4, 0x7a9a3a, 0.6, 1.5, -0.3); }
   if (i === 2) { const an = bola(g, 1.15, 0xbfe6f2, 0, 2.0, 0); an.scale.set(1, 1, 0.16); cil(g, 0.13, 0.13, 1.7, 0x8a5a2a, 0.85, 0.75, 0, 8); }
   if (i === 3) { bola(g, 0.95, 0x7a9a3a, 0, 1.7, 0); for (let k = 0; k < 5; k++) cil(g, 0.05, 0.05, 0.6, 0x4e6a24, -0.6 + k * 0.3, 2.4, 0.5, 5); }
-  if (i === 4) { caja(g, 2.6, 0.5, 0.9, 0x3d7bd9, 0, 1.5, 0, 0.2); caja(g, 2.6, 0.5, 0.9, 0xd2483d, 0, 2.15, 0, -0.2); }
+  if (i === 4) { caja(g, 3.4, 0.62, 1.15, 0x3d7bd9, 0, 1.5, 0, 0.2); caja(g, 3.4, 0.62, 1.15, 0xd2483d, 0, 2.35, 0, -0.2); caja(g, 3.2, 0.6, 1.1, 0x3f9e4d, 0, 3.2, 0, 0.12); const par = bola(g, 1.0, 0xf2c53d, -2.1, 2.4, 0.3); par.scale.set(1, 1, 0.3); caja(g, 3.0, 0.85, 1.5, 0xf7f1de, 0.3, 0.5, 0); }
   if (i === 5) { caja(g, 1.3, 1.9, 0.25, 0x57b84a, -0.7, 1.2, 0); caja(g, 1.3, 1.9, 0.25, 0xf2a03d, 0.7, 1.2, 0); }
   if (i === 6) { caja(g, 1.1, 2.2, 1.1, 0xd8dee8, 0, 1.4, 0); bola(g, 0.75, 0x3d7bd9, 0, 3.0, 0); caja(g, 1.8, 0.4, 0.4, 0xf2a03d, 0, 2.2, 0.7); }
   if (i === 7) { bola(g, 0.9, 0xc08a4e, 0, 1.2, 0); bola(g, 0.42, 0x7a9a3a, 0.4, 2.0, 0.3); bola(g, 0.6, 0xf2c53d, 0, 2.9, 0); }
@@ -87,9 +102,10 @@ for (let i = 0; i < 8; i++) {
   beatGrupos.push(g);
 }
 // personaje chibi cabeza grande
-const CFG_P = { piel: '#f0c8a0', iris: '#3a5a8a', pelo: '#8a4a1e', estiloPelo: 'coleta', ropa: '#3f9e4d', vestido: '#7ec850', acento: '#ffffff', camisa: '#fff6dd' };
+// el inventor (de Mestral) con su lupa: examina los cardos como en la historia
+const CFG_P = { piel: '#f0c8a0', iris: '#3a5a8a', pelo: '#4a2c1a', estiloPelo: 'despeinado', ropa: '#8a6a3a', vestido: false, chaleco: '#6a4a2a', acento: '#f2c53d', camisa: '#fff6dd', prop: 'lupa', brazos: 'lupa' };
 const CARAS_P = ['feliz', 'sorpresa', 'normal', 'sorpresa', 'preocupada', 'feliz', 'feliz', 'feliz'];
-const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
+const TEX_P = CARAS_P.map(c => texAnim({ ...CFG_P, cara: c }));
 const pers = persona(scene, TEX_P[0], -5.6, 0, -9);
 FND.sombra(scene, { x: -5.6, z: -9, r: 1.9, op: 0.4 });
 const VISIBLES = [0, 1, 3, 4, 5, 7];
@@ -119,12 +135,11 @@ function posar(t) {
   const b = BEAT(t);
   const t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
   const kBeat = suave(clamp01((t - STARTS[b]) / Math.max(0.001, t1 - STARTS[b])));
-  pers.material.map = TEX_P[b];
-  pers.position.y = PIE + Math.sin(t * 1.5) * 0.04;
+  animarChar(pers, TEX_P, t, b, PIE);
   pers.visible = VISIBLES.includes(b);
   beatGrupos.forEach((g, i) => {
     g.visible = (i === b);
-    if (g.visible) { g.scale.setScalar(0.7 + 0.3 * kBeat); g.position.y = Math.sin(t * 2 + i) * 0.08; }
+    if (g.visible) { g.scale.setScalar(1.15 + 0.4 * kBeat); g.position.y = Math.sin(t * 2 + i) * 0.08; }
   });
 
   hero.userData.cola.rotation.x = Math.sin(t * 5) * 0.35;

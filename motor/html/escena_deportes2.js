@@ -13,7 +13,7 @@ const gradMap = (() => { const c = lienzo(4, 1), x = c.getContext('2d'); const g
 const TOON = (color, extra = {}) => new THREE.MeshToonMaterial({ color, gradientMap: gradMap, ...extra });
 const hemi = new THREE.HemisphereLight(0xeaf6ff, 0x4a5a6a, 1.25); scene.add(hemi);
 const luz = new THREE.DirectionalLight(0xfff0b8, 1.4); luz.position.set(12, 30, 14); scene.add(luz);
-FND.cielo(scene, { arriba: '#4a90c8', medio: '#a8d4f0', abajo: '#ffe9b0', nubes: 8, semilla: 401 });
+FND.cielo(scene, { arriba: '#4a90c8', medio: '#a8d4f0', abajo: '#ffe9b0', nubes: 14, semilla: 401 });
 function caja(padre, w, h, d, color, x, y, z, ry = 0) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), TOON(color));
   m.position.set(x, y, z); m.rotation.y = ry; padre.add(m); return m;
@@ -35,8 +35,8 @@ function persona(padre, tex, x, y, z, s = 1) {
 // ---------- entorno en 3 capas + ambiente (core_fondo) ----------
 const entorno = new THREE.Group(); scene.add(entorno);
 {
-  FND.capaLejana(scene, { tema: 'colinas', color: 0x9ab86a, ancho: 360, alto: 56, y: 15, z: -125, semilla: 402 });
-  FND.suelo(scene, { color: 0xc8b088, radio: 72, x: 0, z: -25, y: -0.02, rep: 6, semilla: 403 });
+  FND.capaLejana(scene, { tema: 'colinas', color: 0x7a9a4e, ancho: 360, alto: 56, y: 15, z: -125, semilla: 402 });
+  FND.suelo(scene, { color: 0xc8b088, manchas: ['#a8895e', '#d8c090', '#8a6f45'], radio: 72, x: 0, z: -25, y: -0.02, rep: 9, semilla: 403 });
   const p1 = FND.prop('arbol', { h: 6.2, semilla: 41 }); p1.position.set(-19, 0, -26);  entorno.add(p1);
   const p2 = FND.prop('arbol', { h: 5.4, semilla: 42 }); p2.position.set(19, 0, -24);  entorno.add(p2);
   const p3 = FND.prop('cartel', { texto: 'ATENAS', semilla: 43 }); p3.position.set(12, 0, -21); p3.rotation.y = -0.3; entorno.add(p3);
@@ -45,6 +45,20 @@ const entorno = new THREE.Group(); scene.add(entorno);
   const p6 = FND.prop('cerca', {  }); p6.position.set(-20, 0, -23);  entorno.add(p6);
   const p7 = FND.prop('planta', { semilla: 46 }); p7.position.set(7, 0, -7);  entorno.add(p7);
   const p8 = FND.prop('banderines', { ancho: 12 }); p8.position.set(0, 0, -28);  entorno.add(p8);
+  // rompedores de cielo: nubes 3D grandes (el tercio superior era plano)
+  const n1 = FND.prop('nube', { semilla: 51, x: -16 }); n1.position.set(-16, 12, -45); n1.scale.setScalar(2.2); entorno.add(n1);
+  const n2 = FND.prop('nube', { semilla: 52, x: 10 }); n2.position.set(10, 15, -52); n2.scale.setScalar(2.6); entorno.add(n2);
+  const n3 = FND.prop('nube', { semilla: 53, x: -4 }); n3.position.set(-4, 9, -62); n3.scale.setScalar(2.0); entorno.add(n3);
+  const n4 = FND.prop('nube', { semilla: 54, x: 22 }); n4.position.set(22, 11, -38); n4.scale.setScalar(1.8); entorno.add(n4);
+  // olivos altos y farol que rompen el horizonte + marco de ramas al frente
+  const p9 = FND.prop('arbol', { h: 8, semilla: 71, hojas: ['#7a9a4e', '#8aa85e', '#6a8a42'] }); p9.position.set(-24, 0, -30); entorno.add(p9);
+  const p10 = FND.prop('arbol', { h: 7, semilla: 72, hojas: ['#7a9a4e', '#8aa85e', '#6a8a42'] }); p10.position.set(23, 0, -28); entorno.add(p10);
+  const p11 = FND.prop('farol', { h: 5 }); p11.position.set(-15, 0, -12); entorno.add(p11);
+  const p12 = FND.prop('roca', { r: 1.5, semilla: 73 }); p12.position.set(20, 0, -10); entorno.add(p12);
+  FND.marcoFrente(scene, { tema: 'ramas', color: '#8a6a3a', semilla: 45 });
+  // textura viva del suelo seco: pasto dorado + flores del camino
+  FND.pasto(scene, { n: 180, cx: 0, cz: -16, rx: 30, rz: 16, colores: [0xb8a05a, 0x9a8a4a, 0xc8b878], semilla: 405 });
+  FND.floresCampo(scene, { n: 40, cx: 0, cz: -16, rx: 28, rz: 15, colores: [0xd2483d, 0xf2c53d, 0xffffff], semilla: 406 });
   FND.particulas(scene, { n: 40, color: 0xfff2b0, size: 0.5, centro: [0, 7, -14], dims: [38, 13, 24], vel: 0.35, opacidad: 0.5, semilla: 404 });
 }
 // ---------- prop del tema ----------
@@ -77,8 +91,9 @@ hero.userData.corredor = corredor; hero.userData.cinta = cinta; hero.userData.pi
 // marcadores por beat: un elemento distinto por frase que ilustra la narración
 const beatGrupos = [];
 const COLORES_BEAT = [0xe0a878, 0xd8c9a8, 0x9ab86a, 0xd8dee8, 0xf7c53d, 0x3d7bd9, 0xf2c53d, 0x8a8f96];
+const BEAT_POS = [[5, -19], [2.5, -12], [7.5, -25], [4.5, -15], [4.5, -14], [3.5, -13], [5, -16], [5, -19]];
 for (let i = 0; i < 8; i++) {
-  const g = new THREE.Group(); g.position.set(-14 + i * 4.0, 0, -23 - (i % 2) * 3); scene.add(g);
+  const g = new THREE.Group(); g.position.set(BEAT_POS[i][0], 0, BEAT_POS[i][1]); scene.add(g);
   FND.sombra(g, { x: 0, z: 0, r: 1.4, op: 0.3 });
 
   if (i === 0) { cil(g, 0.2, 0.26, 2.0, 0xe0a878, 0, 1.4, 0, 8); bola(g, 0.62, 0xe0a878, 0.2, 2.9, 0); caja(g, 1.2, 0.4, 0.4, 0x6a3a1e, 0.2, 3.5, 0); }
@@ -93,9 +108,10 @@ for (let i = 0; i < 8; i++) {
   beatGrupos.push(g);
 }
 // personaje chibi cabeza grande
-const CFG_P = { piel: '#c68642', iris: '#241a10', pelo: '#3a2410', estiloPelo: 'gorra', ropa: '#f7f1de', vestido: '#c23a2e', acento: '#c8a03a', camisa: '#ffffff' };
+// el atleta con camiseta deportiva roja y gorra azul, junto a la meta
+const CFG_P = { piel: '#c68642', iris: '#241a10', pelo: '#3a2410', estiloPelo: 'gorra', gorra: '#2a4a8a', ropa: '#d2483d', vestido: false, acento: '#f2c53d', camisa: '#ffffff' };
 const CARAS_P = ['sorpresa', 'normal', 'preocupada', 'cansado', 'normal', 'feliz', 'feliz', 'feliz'];
-const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
+const TEX_P = CARAS_P.map(c => texAnim({ ...CFG_P, cara: c }));
 const pers = persona(scene, TEX_P[0], 5.2, 0, -8);
 FND.sombra(scene, { x: 5.2, z: -8, r: 1.9, op: 0.4 });
 const VISIBLES = [0, 2, 3, 5, 6, 7];
@@ -125,12 +141,11 @@ function posar(t) {
   const b = BEAT(t);
   const t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
   const kBeat = suave(clamp01((t - STARTS[b]) / Math.max(0.001, t1 - STARTS[b])));
-  pers.material.map = TEX_P[b];
-  pers.position.y = PIE + Math.sin(t * 1.5) * 0.04;
+  animarChar(pers, TEX_P, t, b, PIE);
   pers.visible = VISIBLES.includes(b);
   beatGrupos.forEach((g, i) => {
     g.visible = (i === b);
-    if (g.visible) { g.scale.setScalar(0.7 + 0.3 * kBeat); g.position.y = Math.sin(t * 2 + i) * 0.08; }
+    if (g.visible) { g.scale.setScalar(1.15 + 0.4 * kBeat); g.position.y = Math.sin(t * 2 + i) * 0.08; }
   });
 
   hero.userData.corredor.position.x = -1 + Math.sin(t * 2.2) * 0.55;
