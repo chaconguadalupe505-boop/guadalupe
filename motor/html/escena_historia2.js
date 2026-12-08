@@ -13,7 +13,7 @@ const gradMap = (() => { const c = lienzo(4, 1), x = c.getContext('2d'); const g
 const TOON = (color, extra = {}) => new THREE.MeshToonMaterial({ color, gradientMap: gradMap, ...extra });
 const hemi = new THREE.HemisphereLight(0xeaf6ff, 0x4a5a6a, 1.25); scene.add(hemi);
 const luz = new THREE.DirectionalLight(0xfff0b8, 1.4); luz.position.set(12, 30, 14); scene.add(luz);
-FND.cielo(scene, { arriba: '#6fa8c8', medio: '#cfe8d8', abajo: '#ffe9c4', nubes: 8, semilla: 101 });
+FND.cielo(scene, { arriba: '#6fa8c8', medio: '#cfe8d8', abajo: '#ffe9c4', nubes: 14, semilla: 101 });
 function caja(padre, w, h, d, color, x, y, z, ry = 0) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), TOON(color));
   m.position.set(x, y, z); m.rotation.y = ry; padre.add(m); return m;
@@ -36,7 +36,7 @@ function persona(padre, tex, x, y, z, s = 1) {
 const entorno = new THREE.Group(); scene.add(entorno);
 {
   FND.capaLejana(scene, { tema: 'colinas', color: 0x7aa85e, ancho: 360, alto: 56, y: 15, z: -125, semilla: 102 });
-  FND.suelo(scene, { color: 0x77a84e, radio: 72, x: 0, z: -25, y: -0.02, rep: 6, semilla: 103 });
+  FND.suelo(scene, { color: 0x77a84e, radio: 72, x: 0, z: -25, y: -0.02, rep: 10, semilla: 103, manchas: ['#5d9a41', '#8ec468', '#4e8f3a', '#a8b060'] });
   const p1 = FND.prop('arbol', { h: 6.8, semilla: 15 }); p1.position.set(-19, 0, -26);  entorno.add(p1);
   const p2 = FND.prop('arbusto', { semilla: 9 }); p2.position.set(17, 0, -22);  entorno.add(p2);
   const p3 = FND.prop('roca', { r: 1.0, semilla: 5 }); p3.position.set(-14, 0, -8);  entorno.add(p3);
@@ -47,6 +47,51 @@ const entorno = new THREE.Group(); scene.add(entorno);
   const p8 = FND.prop('hongo', { semilla: 3 }); p8.position.set(-8, 0, -6);  entorno.add(p8);
   FND.particulas(scene, { n: 40, color: 0xfff2b0, size: 0.5, centro: [0, 7, -14], dims: [38, 13, 24], vel: 0.35, opacidad: 0.5, semilla: 104 });
   FND.marcoFrente(scene, { semilla: 41 });
+  // densificación suelo (QA stills: uni_suelo 0.72-0.82, textura 0.17-0.19 en planos 2, 3 y 5)
+  FND.pasto(scene, { n: 320, cx: 0, cz: -12, rx: 34, rz: 19, semilla: 201, evitar: { x: 0, z: -18, r: 8 } });
+  FND.floresCampo(scene, { n: 72, cx: 0, cz: -12, rx: 32, rz: 18, semilla: 202, evitar: { x: 0, z: -18, r: 8 } });
+  const p9 = FND.prop('farol', { h: 4.2, semilla: 31 }); p9.position.set(14, 0, -6);  entorno.add(p9);
+  const p10 = FND.prop('farol', { h: 3.6, semilla: 32 }); p10.position.set(-16, 0, -10);  entorno.add(p10);
+  const p11 = FND.prop('farol', { h: 3.8, semilla: 33 }); p11.position.set(4, 0, -6);  entorno.add(p11);
+  const p12 = FND.prop('roca', { r: 1.4, semilla: 34 }); p12.position.set(12, 0, -2);  entorno.add(p12);
+  const p13 = FND.prop('roca', { r: 1.1, semilla: 35 }); p13.position.set(-11, 0, -4);  entorno.add(p13);
+  const p14 = FND.prop('roca', { r: 1.2, semilla: 36 }); p14.position.set(1, 0, -8);  entorno.add(p14);
+  const p15 = FND.prop('arbusto', { r: 1.9, flores: 0xe87fa5, semilla: 37 }); p15.position.set(-9, 0, -14);  entorno.add(p15);
+  const p16 = FND.prop('arbusto', { r: 1.7, semilla: 38 }); p16.position.set(8, 0, -4);  entorno.add(p16);
+  const p17 = FND.prop('arbol', { h: 8.5, semilla: 39 }); p17.position.set(-22, 0, -14);  entorno.add(p17);
+  const p18 = FND.prop('arbol', { h: 7.5, semilla: 40 }); p18.position.set(22, 0, -18);  entorno.add(p18);
+  const p19 = FND.prop('cerca', { n: 5, semilla: 41 }); p19.position.set(8, 0, -18); p19.rotation.y = 0.5;  entorno.add(p19);
+  // arrozales en terrazas a ambos lados de la muralla (tema: arroz)
+  const VERDES_ARROZ = [0x6fae4e, 0x86c05e, 0x9ed06a];
+  for (const lado of [-1, 1]) {
+    for (let k = 0; k < 3; k++) {
+      caja(entorno, 11 - k * 1.5, 0.7, 4.5, VERDES_ARROZ[k % 3], lado * (23 + k * 0.6), 0.35 + k * 0.55, -30 - k * 2.2, lado * 0.12);
+    }
+  }
+  // refuerzo primer plano (plano 5/beat 4: suelo 0.776, textura 0.214, casi REHACER)
+  FND.pasto(scene, { n: 150, cx: 2, cz: -8, rx: 12, rz: 8, semilla: 203 });
+  FND.floresCampo(scene, { n: 32, cx: 2, cz: -8, rx: 11, rz: 7, semilla: 204 });
+  const p20 = FND.prop('farol', { h: 3.8, semilla: 42 }); p20.position.set(5.5, 0, -9);  entorno.add(p20);
+  const p21 = FND.prop('roca', { r: 1.0, semilla: 43 }); p21.position.set(2.5, 0, -11);  entorno.add(p21);
+}
+// ---------- cielo roto: nubes 3D grandes, sol y pájaros ----------
+{
+  const nubes3d = [[-38, 30, -95, 7.5], [-8, 27, -105, 9], [24, 32, -90, 7], [44, 26, -100, 6.5], [2, 34, -80, 6], [-2, 30, -85, 10], [-14, 33, -95, 8]];
+  for (let i = 0; i < nubes3d.length; i++) {
+    const nb = FND.prop('nube', { t: nubes3d[i][3], x: nubes3d[i][0], semilla: 210 + i });
+    nb.position.set(nubes3d[i][0], nubes3d[i][1], nubes3d[i][2]);
+    scene.add(nb);
+  }
+  const sol = FND.prop('luna', { r: 4.2 }); sol.position.set(36, 30, -108); scene.add(sol);
+  const pajaros = [[-28, 24, -70], [-18, 27, -78], [8, 22, -66], [18, 26, -84], [-2, 29, -92]];
+  for (const [bx, by, bz] of pajaros) {
+    const paj = new THREE.Group();
+    const alaI = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.09, 0.22), TOON(0x2e2a26));
+    alaI.position.x = -0.42; alaI.rotation.z = 0.5; paj.add(alaI);
+    const alaD = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.09, 0.22), TOON(0x2e2a26));
+    alaD.position.x = 0.42; alaD.rotation.z = -0.5; paj.add(alaD);
+    paj.position.set(bx, by, bz); scene.add(paj);
+  }
 }
 // ---------- prop del tema ----------
 

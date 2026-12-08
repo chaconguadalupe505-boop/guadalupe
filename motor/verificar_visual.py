@@ -111,14 +111,23 @@ def veredicto(m):
     return "OK"
 
 
-def tiempos_muestreo(mp4, tiempos_json):
+def tiempos_muestreo(mp4, tiempos_json, stills=False):
     dur = duracion(mp4)
+    if stills:
+        # Modo stills: el MP4 es 8 fotogramas de 1 s (uno por beat, en
+        # orden cronológico tras el arreglo de stills_r2.py) + relleno.
+        # OJO: ffmpeg -ss t -frames:v 1 devuelve el PRIMER fotograma
+        # con pts >= t, no el que cubre t: muestrear en 0.5+i salta un
+        # fotograma (el beat 1 nunca se medía y el beat 8 salía dos
+        # veces). Muestrear en segundos ENTEROS 0..7: pts i = beat i+1.
+        # La tarjeta final se trata aparte en modo stills.
+        return [float(i) for i in range(8)], dur
     if tiempos_json and os.path.exists(tiempos_json):
         tj = json.load(open(tiempos_json))
         starts, durs = tj["starts"], tj["durs"]
         return [starts[i] + durs[i] / 2 for i in range(len(starts))], dur
     paso = dur / 8
-    return [paso * (i + 0.5) for i in range(8)], dur
+    return [min(paso * (i + 0.5), max(0.05, dur - 0.05)) for i in range(8)], dur
 
 
 def hoja_contacto(frames, destino):
@@ -142,13 +151,16 @@ def main():
     ap.add_argument("--tiempos", default=None)
     ap.add_argument("--salida", default=None)
     ap.add_argument("--ancho", type=int, default=540)
+    ap.add_argument("--stills", action="store_true",
+                    help="MP4 de stills (8 fotogramas de 1 s): muestrea "
+                         "en 0, 1, ..., 7 s (un still por beat)")
     a = ap.parse_args()
 
     nombre = os.path.splitext(os.path.basename(a.mp4))[0]
     salida = a.salida or os.path.join(os.path.dirname(os.path.abspath(a.mp4)),
                                      f"qa_visual_{nombre}")
     os.makedirs(salida, exist_ok=True)
-    ts, dur = tiempos_muestreo(a.mp4, a.tiempos)
+    ts, dur = tiempos_muestreo(a.mp4, a.tiempos, stills=a.stills)
 
     planos, frames = [], []
     for i, t in enumerate(ts):

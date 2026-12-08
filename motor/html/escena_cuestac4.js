@@ -38,7 +38,16 @@ function persona(padre, tex, x, y, z, s = 1) {
 const entorno = new THREE.Group(); scene.add(entorno);
 {
   FND.capaLejana(scene, { tema: 'ciudad', color: 0xb0a58e, ancho: 360, alto: 50, y: 14, z: -125, semilla: 142 });
-  FND.suelo(scene, { color: 0x9a7a54, radio: 72, x: 0, z: -25, y: -0.02, rep: 6, semilla: 143 });
+  FND.suelo(scene, { color: 0x9a7a54, radio: 72, x: 0, z: -25, y: -0.02, rep: 10, semilla: 143 });
+  // baldosas de dos tonos alternados bajo la vitrina: rompen el piso liso del plano general
+  for (let bx = -3; bx <= 3; bx++) for (let bz = 0; bz < 4; bz++) {
+    caja(entorno, 2.6, 0.06, 2.6, (bx + bz) % 2 ? 0x8a6844 : 0xb08c5e, 1.5 + bx * 2.65, 0.03, -8 - bz * 2.65);
+  }
+  // alfombra roja con borde dorado frente a la vitrina
+  caja(entorno, 9.5, 0.07, 4.6, 0x7a2e35, 1.5, 0.05, -10.5);
+  caja(entorno, 8.3, 0.09, 3.4, 0x93383f, 1.5, 0.06, -10.5);
+  caja(entorno, 9.5, 0.08, 0.35, 0xd9b45b, 1.5, 0.06, -8.35);
+  caja(entorno, 9.5, 0.08, 0.35, 0xd9b45b, 1.5, 0.06, -12.65);
   const p1 = FND.prop('cartel', { texto: 'SUBASTA', semilla: 8 }); p1.position.set(-13, 0, -21); p1.rotation.y = -0.25; entorno.add(p1);
   const p2 = FND.prop('mesa', { }); p2.position.set(12, 0, -20); entorno.add(p2);
   const p3 = FND.prop('silla', { }); p3.position.set(10.4, 0, -18); p3.rotation.y = 0.7; entorno.add(p3);
@@ -46,7 +55,15 @@ const entorno = new THREE.Group(); scene.add(entorno);
   const p5 = FND.prop('ventana', { }); p5.position.set(17, 0, -24); p5.rotation.y = -0.4; entorno.add(p5);
   const p6 = FND.prop('banderines', { }); p6.position.set(0, 6.5, -26); entorno.add(p6);
   const p7 = FND.prop('farol', { h: 4.4 }); p7.position.set(-19, 0, -19); entorno.add(p7);
-  FND.particulas(scene, { n: 36, color: 0xffe9a8, size: 0.45, centro: [0, 7, -14], dims: [38, 13, 24], vel: 0.3, opacidad: 0.5, semilla: 144 });
+  const p8 = FND.prop('mesa', { }); p8.position.set(-9, 0, -28); p8.rotation.y = 0.5; entorno.add(p8);
+  const p9 = FND.prop('planta', { }); p9.position.set(8, 0, -9); entorno.add(p9);
+  const p10 = FND.prop('planta', { }); p10.position.set(-18, 0, -27); entorno.add(p10);
+  const p11 = FND.prop('libros', { }); p11.position.set(15.5, 0, -15); p11.rotation.y = -0.4; entorno.add(p11);
+  const p12 = FND.prop('ventana', { }); p12.position.set(-21, 0, -31); p12.rotation.y = 0.45; entorno.add(p12);
+  const p13 = FND.prop('farol', { h: 5 }); p13.position.set(20, 0, -29); entorno.add(p13);
+  const p14 = FND.prop('cartel', { texto: 'MAGENTA 1856', semilla: 11 }); p14.position.set(11, 0, -30); p14.rotation.y = 0.3; entorno.add(p14);
+  const p15 = FND.prop('silla', { }); p15.position.set(-11.5, 0, -27); p15.rotation.y = -0.6; entorno.add(p15);
+  FND.particulas(scene, { n: 60, color: 0xffe9a8, size: 0.45, centro: [0, 7, -14], dims: [38, 13, 24], vel: 0.3, opacidad: 0.55, semilla: 144 });
 }
 // ---------- hero: vitrina con el sello y la lupa gigante ----------
 const hero = new THREE.Group(); hero.position.set(1.5, 0, -17); scene.add(hero);
@@ -82,14 +99,14 @@ FND.sombra(scene, { x: -5.4, z: -9.5, r: 1.9, op: 0.4 });
 const VISIBLES = [0, 1, 3, 4, 5, 7];
 // ---- cámara
 const PLANOS = [
-  { p0: [17, 12, 17], p1: [13, 10, 11], l0: [0, 6, -18], l1: [0, 6, -18] },
+  { p0: [11, 9, 7], p1: [8.5, 7.5, 3], l0: [1.5, 5, -17], l1: [1.5, 5, -17] },
   { p0: [5, 4.5, 0], p1: [3.5, 4, -3], l0: [1, 3.5, -16], l1: [1, 3.5, -16] },
   { p0: [12, 8, 5], p1: [10, 7, 1], l0: [-6, 3, -22], l1: [-6, 3, -22] },
   { p0: [-8, 6, 2], p1: [-10, 5, -2], l0: [8, 3, -18], l1: [8, 3, -18] },
   { p0: [4, 3.6, -3], p1: [2.5, 3.2, -5], l0: [0, 3, -14], l1: [0, 3, -14] },
   { p0: [9, 7, 3], p1: [7, 6, -1], l0: [-2, 4, -13], l1: [-2, 4, -13] },
   { p0: [15, 11, 13], p1: [12, 9, 8], l0: [0, 6, -16], l1: [0, 6, -16] },
-  { p0: [13, 10, 11], p1: [17, 12, 17], l0: [0, 6, -18], l1: [0, 6, -18] },
+  { p0: [8.5, 7.5, 3], p1: [11, 9, 7], l0: [1.5, 5, -17], l1: [1.5, 5, -17] },
 ];
 const V3 = a => new THREE.Vector3(...a);
 function camaraEn(t) {

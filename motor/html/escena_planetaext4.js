@@ -37,15 +37,25 @@ function persona(padre, tex, x, y, z, s = 1) {
 // ---------- entorno en 3 capas + ambiente (core_fondo) ----------
 const entorno = new THREE.Group(); scene.add(entorno);
 {
-  FND.capaLejana(scene, { tema: 'montanas', color: 0xc98a5a, ancho: 360, alto: 54, y: 15, z: -125, semilla: 62 });
-  FND.suelo(scene, { color: 0xd9a860, radio: 72, x: 0, z: -25, y: -0.02, rep: 6, semilla: 63 });
+  FND.capaLejana(scene, { tema: 'montanas', color: 0xc98a5a, ancho: 360, alto: 62, y: 16, z: -100, semilla: 62 });
+  FND.suelo(scene, { color: 0xd9a860, manchas: ['#a8763e', '#8a5f30', '#c98a5a'], radio: 72, x: 0, z: -25, y: -0.02, rep: 10, semilla: 63 });
   const p1 = FND.prop('cartel', { texto: 'VALLE DE LA MUERTE', semilla: 7 }); p1.position.set(-14, 0, -21); p1.rotation.y = -0.25; entorno.add(p1);
   const p2 = FND.prop('roca', { r: 1.2, semilla: 4 }); p2.position.set(15, 0, -19); entorno.add(p2);
   const p3 = FND.prop('roca', { r: 0.7, semilla: 11 }); p3.position.set(-18, 0, -12); entorno.add(p3);
   const p4 = FND.prop('tronco', {}); p4.position.set(18, 0, -11); entorno.add(p4);
   const p5 = FND.prop('cubo', { color: 0xd2483d }); p5.position.set(-11, 0, -10); entorno.add(p5);
   const p6 = FND.prop('cerca', {}); p6.position.set(20, 0, -24); entorno.add(p6);
-  FND.particulas(scene, { n: 30, color: 0xffe9a0, size: 0.45, centro: [0, 5, -14], dims: [40, 9, 24], vel: 0.6, opacidad: 0.45, semilla: 64 });
+  // relleno del desierto: rocas, troncos secos y arbustos secos repartidos (anti-vacío QA)
+  const q1 = FND.prop('roca', { r: 0.8, semilla: 21 }); q1.position.set(10, 0, -14); entorno.add(q1);
+  const q2 = FND.prop('roca', { r: 1.0, semilla: 25 }); q2.position.set(-20, 0, -20); entorno.add(q2);
+  const q3 = FND.prop('roca', { r: 1.4, semilla: 27 }); q3.position.set(6, 0, -28); entorno.add(q3);
+  const q4 = FND.prop('roca', { r: 0.6, semilla: 31 }); q4.position.set(-8, 0, -27); entorno.add(q4);
+  const q5 = FND.prop('tronco', {}); q5.position.set(-16, 0, -24); entorno.add(q5);
+  const q6 = FND.prop('tronco', {}); q6.position.set(22, 0, -16); entorno.add(q6);
+  const q7 = FND.prop('arbusto', { r: 1.2, hojas: ['#b5854d', '#c9a86a'] }); q7.position.set(13, 0, -26); entorno.add(q7);
+  const q8 = FND.prop('arbusto', { r: 1.0, hojas: ['#c9a86a', '#a8763e'] }); q8.position.set(-22, 0, -9); entorno.add(q8);
+  const q9 = FND.prop('arbusto', { r: 1.4, hojas: ['#b5854d', '#8a5f30'] }); q9.position.set(3, 0, -8); entorno.add(q9);
+  FND.particulas(scene, { n: 70, color: 0xffe9a0, size: 0.45, centro: [0, 5, -14], dims: [40, 9, 24], vel: 0.6, opacidad: 0.45, semilla: 64 });
 }
 // ---------- prop del tema ----------
 const hero = new THREE.Group(); hero.position.set(0, 0, -17); scene.add(hero);
@@ -53,13 +63,13 @@ FND.sombra(hero, { x: 0, z: 0, r: 8.5, op: 0.32 });
 const disco = cil(hero, 7.4, 7.8, 0.55, 0xb5854d, 0, 0.28, 0, 24);
 const grietas = [];
 const rngG = rngSemilla(65);
-for (let i = 0; i < 9; i++) {
-  const a = rngG() * Math.PI * 2, rr = 1.5 + rngG() * 4.6;
-  const gr = caja(hero, 0.28 + rngG() * 0.2, 0.1, 1.6 + rngG() * 1.8, 0x5a3a1e, Math.cos(a) * rr, 0.6, Math.sin(a) * rr, a);
+for (let i = 0; i < 16; i++) {
+  const a = rngG() * Math.PI * 2, rr = 1.2 + rngG() * 5.2;
+  const gr = caja(hero, 0.34 + rngG() * 0.22, 0.14, 1.8 + rngG() * 2.2, 0x4a2c14, Math.cos(a) * rr, 0.6, Math.sin(a) * rr, a);
   grietas.push(gr);
 }
-const lagoSal = cil(hero, 2.6, 2.6, 0.16, 0xf7f3e8, -4.2, 0.62, 2.8, 20);
-const termo = new THREE.Group(); termo.position.set(5.6, 0, -1.5); termo.rotation.y = -0.4; hero.add(termo);
+const lagoSal = cil(hero, 3.4, 3.4, 0.18, 0xf7f3e8, -4.6, 0.62, 3, 20);
+const termo = new THREE.Group(); termo.position.set(6.2, 0, -1); termo.rotation.y = -0.4; termo.scale.setScalar(1.25); hero.add(termo);
 caja(termo, 1.7, 6.4, 0.5, 0xf7f1de, 0, 3.2, 0);
 cil(termo, 0.3, 0.3, 4.6, 0xd8e4ee, 0, 3.6, 0.32, 10);
 const mercurio = cil(termo, 0.17, 0.17, 1, 0xd2483d, 0, 1.6, 0.34, 8);
@@ -135,14 +145,14 @@ FND.sombra(scene, { x: -6.2, z: -9.5, r: 1.9, op: 0.4 });
 const VISIBLES = [0, 1, 2, 4, 5, 6, 7];
 // ---- cámara
 const PLANOS = [
-  { p0: [18, 13, 18], p1: [14, 11, 12], l0: [0, 4, -17], l1: [0, 4, -17] },
+  { p0: [14, 10.5, 13], p1: [11.5, 9, 9], l0: [0, 4, -17], l1: [0, 4, -17] },
+  { p0: [10, 6, 4], p1: [8.5, 5, 1], l0: [4.5, 3.5, -18], l1: [4.5, 3.5, -18] },
+  { p0: [8, 6, 4], p1: [6.5, 5, 1], l0: [0, 1.5, -17], l1: [0, 1.5, -17] },
+  { p0: [9, 7, 5], p1: [7.5, 6, 2], l0: [-3, 2, -16], l1: [-3, 2, -16] },
   { p0: [6, 5, 2], p1: [4.5, 4.4, -1], l0: [0, 4, -17], l1: [0, 4, -17] },
-  { p0: [11, 8, 6], p1: [9, 7, 2], l0: [0, 4, -17], l1: [0, 4, -17] },
-  { p0: [7, 6, 3], p1: [5.5, 5.2, 0], l0: [0, 4, -17], l1: [0, 4, -17] },
-  { p0: [4, 4, -1], p1: [3, 3.6, -3], l0: [0, 4, -17], l1: [0, 4, -17] },
-  { p0: [8, 6, 2], p1: [6.5, 5.4, -1], l0: [0, 4, -17], l1: [0, 4, -17] },
-  { p0: [15, 11, 12], p1: [12, 9.5, 7], l0: [0, 4, -17], l1: [0, 4, -17] },
-  { p0: [14, 11, 12], p1: [18, 13, 18], l0: [0, 4, -17], l1: [0, 4, -17] },
+  { p0: [7, 5.5, 2], p1: [5.5, 4.8, -1], l0: [0, 4, -17], l1: [0, 4, -17] },
+  { p0: [12, 9, 9], p1: [10, 7.5, 5], l0: [-4, 3, -13], l1: [-4, 3, -13] },
+  { p0: [11.5, 9, 9], p1: [14, 10.5, 13], l0: [0, 4, -17], l1: [0, 4, -17] },
 ];;
 const V3 = a => new THREE.Vector3(...a);
 function camaraEn(t) {

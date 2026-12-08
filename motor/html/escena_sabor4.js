@@ -15,7 +15,7 @@ const gradMap = (() => { const c = lienzo(4, 1), x = c.getContext('2d'); const g
 const TOON = (color, extra = {}) => new THREE.MeshToonMaterial({ color, gradientMap: gradMap, ...extra });
 const hemi = new THREE.HemisphereLight(0xf4ffe8, 0x3a5a34, 1.25); scene.add(hemi);
 const luz = new THREE.DirectionalLight(0xfff0b8, 1.5); luz.position.set(12, 30, 14); scene.add(luz);
-FND.cielo(scene, { arriba: '#6ab8d8', medio: '#c8eed8', abajo: '#fff0c0', nubes: 9, semilla: 71 });
+FND.cielo(scene, { arriba: '#6ab8d8', medio: '#c8eed8', abajo: '#fff0c0', nubes: 18, semilla: 71 });
 function caja(padre, w, h, d, color, x, y, z, ry = 0) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), TOON(color));
   m.position.set(x, y, z); m.rotation.y = ry; padre.add(m); return m;
@@ -38,7 +38,7 @@ function persona(padre, tex, x, y, z, s = 1) {
 const entorno = new THREE.Group(); scene.add(entorno);
 {
   FND.capaLejana(scene, { tema: 'bosque', color: 0x6aa862, ancho: 360, alto: 54, y: 14, z: -125, semilla: 72 });
-  FND.suelo(scene, { color: 0x77b25e, radio: 72, x: 0, z: -25, y: -0.02, rep: 6, semilla: 73 });
+  FND.suelo(scene, { color: 0x77b25e, radio: 72, x: 0, z: -25, y: -0.02, rep: 12, semilla: 73, manchas: ['#3e7a2e', '#a8c86a', '#5d9a41', '#8a6a44', '#86c05e'] });
   const p1 = FND.prop('cartel', { texto: 'CAFÉ', semilla: 6 }); p1.position.set(-13, 0, -21); p1.rotation.y = -0.3; entorno.add(p1);
   const p2 = FND.prop('arbol', { semilla: 4 }); p2.position.set(14, 0, -22); entorno.add(p2);
   const p3 = FND.prop('arbol', { semilla: 8 }); p3.position.set(-17, 0, -16); entorno.add(p3);
@@ -46,7 +46,35 @@ const entorno = new THREE.Group(); scene.add(entorno);
   const p5 = FND.prop('hongo', { semilla: 3 }); p5.position.set(16, 0, -8); entorno.add(p5);
   const p6 = FND.prop('flor', { semilla: 5 }); p6.position.set(-15, 0, -7); entorno.add(p6);
   const p7 = FND.prop('arbusto', { semilla: 9 }); p7.position.set(18, 0, -13); entorno.add(p7);
+  // parches de medio plano: arbustos, flores y rocas en la zona central (vista del lavado)
+  for (const [pn, px, pz, ps] of [['arbusto', -4, -13, 31], ['arbusto', 5, -19, 32], ['flor', -2, -18, 33], ['flor', 7, -12, 34], ['roca', -6, -16, 35], ['hongo', 3, -20, 36], ['flor', -8, -14, 37], ['arbusto', -1, -22, 38]]) {
+    const pp = FND.prop(pn, { semilla: ps }); pp.position.set(px, 0, pz); entorno.add(pp);
+  }
   FND.particulas(scene, { n: 38, color: 0xfff2b0, size: 0.5, centro: [0, 7, -14], dims: [38, 13, 24], vel: 0.35, opacidad: 0.5, semilla: 74 });
+  // densificar suelo: pasto y flores por todo el campo (evitando a la civeta)
+  FND.pasto(scene, { n: 260, cx: 0, cz: -18, rx: 34, rz: 18, evitar: { x: 1, z: -17, r: 6.5 }, semilla: 81 });
+  FND.floresCampo(scene, { n: 90, cx: 0, cz: -18, rx: 32, rz: 17, evitar: { x: 1, z: -17, r: 6.5 }, semilla: 82 });
+  // marco de hojas en primer plano (planos amplios)
+  FND.marcoFrente(scene, { tema: 'hojas', color: '#3a5a34', x: 0, y: 8, z: 6, ancho: 34, alto: 30, semilla: 4 });
+  // romper el cielo: nubes 3D, sol con halo y pájaros
+  const sol = new THREE.Group(); sol.position.set(-38, 26, -70); scene.add(sol);
+  bola(sol, 3.2, 0xffe98a, 0, 0, 0);
+  const haloSol = new THREE.Mesh(new THREE.SphereGeometry(4.8, 18, 14), new THREE.MeshBasicMaterial({ color: 0xfff6c0, transparent: true, opacity: 0.35, fog: false }));
+  sol.add(haloSol);
+  for (const [nx, ny, nz, nt] of [[-24, 20, -55, 5.0], [6, 24, -70, 6.0], [28, 19, -50, 4.2], [-8, 22, -42, 3.6], [40, 23, -65, 5.4]]) {
+    const nub = FND.prop('nube', { t: nt, x: nx }); nub.position.set(nx, ny, nz); scene.add(nub);
+  }
+  function pajaro(px, py, pz, s) {
+    const g = new THREE.Group(); g.position.set(px, py, pz); g.scale.setScalar(s); scene.add(g);
+    const a = caja(g, 1.0, 0.12, 0.12, 0x2e2a26, -0.45, 0, 0); a.rotation.z = 0.5;
+    const b = caja(g, 1.0, 0.12, 0.12, 0x2e2a26, 0.45, 0, 0); b.rotation.z = -0.5;
+    return g;
+  }
+  pajaro(-14, 20, -45, 1.6); pajaro(-9, 23, -55, 1.3); pajaro(18, 21, -48, 1.5);
+  // árboles 3D de fondo: siluetas con volumen en el tercio superior
+  for (const [ax, az, ah, as] of [[-28, -38, 9, 21], [24, -42, 10, 22], [-8, -48, 8, 23], [34, -34, 9, 24], [-38, -30, 8, 25], [12, -52, 11, 26]]) {
+    const ar = FND.prop('arbol', { semilla: as, h: ah }); ar.position.set(ax, 0, az); scene.add(ar);
+  }
 }
 // ---------- prop del tema: la civeta entre cafetos ----------
 function cafeto(padre, x, z, s) {
@@ -89,22 +117,42 @@ function beatBase(x, z) { const g = new THREE.Group(); g.position.set(x, 0, z); 
   cil(g, 1.02, 1.02, 0.18, 0x6b3a1e, 0, 1.9, 0, 16);
   bola(g, 0.3, 0xf7f1de, -0.5, 2.6, 0.3); bola(g, 0.24, 0xf7f1de, 0.3, 3.1, 0.2);
   caja(g, 2.6, 0.25, 2.6, 0xf2c53d, 0, 0.95, 0);
+  // suelo: platillo, granos sueltos y saco
+  cil(g, 1.5, 1.5, 0.16, 0xf7f1de, 0, 0.72, 0, 16);
+  for (const [bx, bz, br, bc] of [[-2.4, 1.6, 0.28, 0x6b3a1e], [-1.8, -2.0, 0.24, 0x7a4a26], [2.2, 1.9, 0.26, 0x6b3a1e], [2.8, -1.4, 0.24, 0x7a4a26], [-3.0, -0.6, 0.22, 0x6b3a1e], [1.4, -2.6, 0.26, 0x6b3a1e], [3.4, 0.6, 0.22, 0x7a4a26], [-0.6, 2.8, 0.24, 0x6b3a1e]]) bola(g, br, bc, bx, 0.25, bz);
+  const saco0 = caja(g, 1.6, 1.8, 1.1, 0xc4a068, 2.6, 0.9, 1.2); saco0.rotation.z = 0.06;
+  const fl0 = FND.prop('flor', { semilla: 41 }); fl0.position.set(-3.2, 0, 2.2); g.add(fl0);
 }
 { // 2: un cafeto cargado de cerezas rojas
   const g = beatBase(9, -22);
   cafeto(g, 0, 0, 1.3);
+  // suelo: cerezas y granos caídos, roca y flores
+  for (const [bx, bz, br, bc] of [[-2.6, 1.8, 0.26, 0xd8322a], [-2.0, -2.2, 0.24, 0x6b3a1e], [2.4, 2.0, 0.26, 0xd8322a], [2.8, -1.6, 0.22, 0xe86a2a], [-3.2, -0.4, 0.24, 0x6b3a1e], [1.6, -2.8, 0.26, 0xd8322a], [3.4, 0.8, 0.22, 0x6b3a1e], [-0.8, 3.0, 0.24, 0xd8322a], [0.4, 3.4, 0.22, 0xe86a2a]]) bola(g, br, bc, bx, 0.24, bz);
+  const roca1 = FND.prop('roca', { semilla: 42 }); roca1.position.set(-3.4, 0, 2.6); g.add(roca1);
+  const fl1 = FND.prop('flor', { semilla: 43 }); fl1.position.set(3.2, 0, -2.8); g.add(fl1);
+  const fl1b = FND.prop('flor', { semilla: 44 }); fl1b.position.set(-3.0, 0, -3.0); g.add(fl1b);
 }
 { // 3: los granos que salen enteros
   const g = beatBase(-11, -20);
   bola(g, 0.45, 0x6b3a1e, -0.8, 1.4, 0); bola(g, 0.45, 0x7a4a26, 0, 1.3, 0.5); bola(g, 0.45, 0x6b3a1e, 0.8, 1.4, -0.2);
   bola(g, 0.45, 0x7a4a26, -0.4, 2.1, 0.3); bola(g, 0.45, 0x6b3a1e, 0.5, 2.0, 0.1);
   caja(g, 3.0, 0.3, 2.2, 0xd8cfc0, 0, 0.75, 0);
+  // suelo: granos regados en abanico, saco y flores
+  for (const [bx, bz, br, bc] of [[-2.6, 1.8, 0.3, 0x6b3a1e], [-2.0, -2.2, 0.26, 0x7a4a26], [2.4, 2.0, 0.3, 0x7a4a26], [2.8, -1.6, 0.26, 0x6b3a1e], [-3.4, -0.6, 0.26, 0x6b3a1e], [1.6, -2.8, 0.28, 0x7a4a26], [3.4, 0.6, 0.26, 0x6b3a1e], [-0.8, 3.0, 0.28, 0x7a4a26], [0.6, 3.4, 0.26, 0x6b3a1e], [-1.4, 3.2, 0.24, 0x7a4a26]]) bola(g, br, bc, bx, 0.26, bz);
+  const saco2 = caja(g, 1.7, 1.9, 1.2, 0xc4a068, 3.0, 0.95, -1.6); saco2.rotation.z = -0.05;
+  const fl2 = FND.prop('flor', { semilla: 45 }); fl2.position.set(-3.4, 0, 2.4); g.add(fl2);
 }
 { // 4: el lavado: un cubo con agua y granos
   const g = beatBase(11, -14);
   const cubo = FND.prop('cubo', { }); cubo.position.set(0, 0, 0); g.add(cubo);
   bola(g, 0.35, 0x6b3a1e, -1.2, 1.2, 0.6); bola(g, 0.35, 0x7a4a26, 1.2, 1.1, 0.4);
   bola(g, 0.28, 0xbfe8ff, 0.8, 3.0, 0.2); bola(g, 0.22, 0xbfe8ff, -0.7, 3.4, 0.1);
+  // suelo: charco, segundo cubo, granos y toalla
+  cil(g, 2.2, 2.2, 0.1, 0x9fd4e8, -1.8, 0.08, 1.6, 18);
+  const cubo2 = FND.prop('cubo', { semilla: 46 }); cubo2.position.set(2.6, 0, -1.8); g.add(cubo2);
+  for (const [bx, bz, br, bc] of [[-2.8, -1.8, 0.26, 0x6b3a1e], [2.2, 1.8, 0.24, 0x7a4a26], [3.2, 0.8, 0.26, 0x6b3a1e], [-0.6, -2.8, 0.24, 0x7a4a26], [-3.2, 0.8, 0.22, 0x6b3a1e], [0.8, 2.8, 0.24, 0x7a4a26]]) bola(g, br, bc, bx, 0.24, bz);
+  caja(g, 1.8, 0.18, 1.0, 0xf7f1de, -2.4, 0.12, -2.2, 0.4);
+  const fl3 = FND.prop('flor', { semilla: 47 }); fl3.position.set(3.4, 0, 2.2); g.add(fl3);
 }
 { // 5: la taza servida: suave y con chocolate
   const g = beatBase(-6, -24);
@@ -112,6 +160,12 @@ function beatBase(x, z) { const g = new THREE.Group(); g.position.set(x, 0, z); 
   cil(g, 1.12, 1.12, 0.2, 0x6b3a1e, 0, 2.05, 0, 16);
   caja(g, 0.8, 0.8, 0.25, 0x8a4a26, 1.9, 1.3, 0, 0.3);
   bola(g, 0.28, 0xf7f1de, -0.4, 2.8, 0.2); bola(g, 0.22, 0xf7f1de, 0.4, 3.3, 0.1);
+  // suelo: platillo, granos en abanico, saco y tacita pequeña
+  cil(g, 1.6, 1.6, 0.16, 0xffffff, 0, 0.72, 0, 16);
+  for (const [bx, bz, br, bc] of [[-2.4, 1.8, 0.28, 0x6b3a1e], [-2.0, -2.0, 0.26, 0x7a4a26], [2.4, 2.0, 0.28, 0x7a4a26], [2.8, -1.4, 0.26, 0x6b3a1e], [-3.2, -0.6, 0.24, 0x6b3a1e], [1.6, -2.6, 0.26, 0x7a4a26], [-0.8, 3.0, 0.26, 0x6b3a1e], [0.6, 3.2, 0.24, 0x7a4a26]]) bola(g, br, bc, bx, 0.26, bz);
+  const saco4 = caja(g, 1.6, 1.8, 1.1, 0xc4a068, -2.8, 0.9, -1.8); saco4.rotation.z = 0.05;
+  cil(g, 0.7, 0.55, 0.6, 0xffffff, 2.6, 1.1, 1.4, 14);
+  const fl4 = FND.prop('flor', { semilla: 48 }); fl4.position.set(3.2, 0, -2.4); g.add(fl4);
 }
 { // 6: el saco escaso y valioso
   const g = beatBase(13, -24);

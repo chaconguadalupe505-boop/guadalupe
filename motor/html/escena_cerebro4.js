@@ -15,7 +15,7 @@ const gradMap = (() => { const c = lienzo(4, 1), x = c.getContext('2d'); const g
 const TOON = (color, extra = {}) => new THREE.MeshToonMaterial({ color, gradientMap: gradMap, ...extra });
 const hemi = new THREE.HemisphereLight(0xf2eaff, 0x4a4460, 1.25); scene.add(hemi);
 const luz = new THREE.DirectionalLight(0xffe8c0, 1.4); luz.position.set(12, 30, 14); scene.add(luz);
-FND.cielo(scene, { arriba: '#8a7fd0', medio: '#cfc4ee', abajo: '#ffe9c4', nubes: 7, semilla: 41 });
+FND.cielo(scene, { arriba: '#8a7fd0', medio: '#cfc4ee', abajo: '#ffe9c4', nubes: 24, noche: true, semilla: 41 });
 function caja(padre, w, h, d, color, x, y, z, ry = 0) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), TOON(color));
   m.position.set(x, y, z); m.rotation.y = ry; padre.add(m); return m;
@@ -38,7 +38,8 @@ function persona(padre, tex, x, y, z, s = 1) {
 const entorno = new THREE.Group(); scene.add(entorno);
 {
   FND.capaLejana(scene, { tema: 'colinas', color: 0xa79bd8, ancho: 360, alto: 50, y: 13, z: -125, semilla: 42 });
-  FND.suelo(scene, { color: 0xb08a5e, radio: 72, x: 0, z: -25, y: -0.02, rep: 6, semilla: 43 });
+  FND.capaLejana(scene, { tema: 'bosque', color: 0x8a7cc0, ancho: 320, alto: 44, y: 16, z: -85, semilla: 45 });
+  FND.suelo(scene, { color: 0xb08a5e, manchas: ['#7a5230', '#c9a06a', '#5d4028', '#d9b98a'], radio: 72, x: 0, z: -25, y: -0.02, rep: 10, semilla: 43 });
   const p1 = FND.prop('cartel', { texto: 'OTRA VEZ', semilla: 8 }); p1.position.set(-13, 0, -21); p1.rotation.y = -0.3; entorno.add(p1);
   const p2 = FND.prop('mesa', { }); p2.position.set(12, 0, -13); entorno.add(p2);
   const p3 = FND.prop('silla', { }); p3.position.set(10.4, 0, -11.4); p3.rotation.y = 0.7; entorno.add(p3);
@@ -47,8 +48,52 @@ const entorno = new THREE.Group(); scene.add(entorno);
   const p6 = FND.prop('farol', { h: 4.4 }); p6.position.set(16, 0, -20); entorno.add(p6);
   const p7 = FND.prop('planta', { semilla: 5 }); p7.position.set(-16, 0, -10); entorno.add(p7);
   const p8 = FND.prop('flor', { semilla: 9 }); p8.position.set(17, 0, -6); entorno.add(p8);
-  FND.particulas(scene, { n: 36, color: 0xd9ccff, size: 0.5, centro: [0, 7, -14], dims: [38, 13, 24], vel: 0.3, opacidad: 0.5, semilla: 44 });
+  const p9 = FND.prop('arbol', { h: 9, semilla: 12 }); p9.position.set(-25, 0, -33); entorno.add(p9);
+  const p10 = FND.prop('arbol', { h: 8, semilla: 13 }); p10.position.set(27, 0, -35); entorno.add(p10);
+  const p11 = FND.prop('arbol', { h: 7, semilla: 14 }); p11.position.set(-32, 0, -18); entorno.add(p11);
+  const p12 = FND.prop('arbusto', { r: 1.8, flores: 0xe77fb1, semilla: 15 }); p12.position.set(-20, 0, -6); entorno.add(p12);
+  const p13 = FND.prop('arbusto', { r: 1.6, semilla: 16 }); p13.position.set(21, 0, -5); entorno.add(p13);
+  const p14 = FND.prop('arbusto', { r: 1.4, semilla: 17 }); p14.position.set(-4, 0, -38); entorno.add(p14);
+  const p15 = FND.prop('roca', { r: 1.5, semilla: 18 }); p15.position.set(-9, 0, -5); entorno.add(p15);
+  const p16 = FND.prop('roca', { r: 1.1, semilla: 19 }); p16.position.set(10, 0, -4); entorno.add(p16);
+  const p17 = FND.prop('roca', { r: 1.3, semilla: 20 }); p17.position.set(-24, 0, -26); entorno.add(p17);
+  const p18 = FND.prop('hongo', { r: 0.9, semilla: 21 }); p18.position.set(-19, 0, -15); entorno.add(p18);
+  const p19 = FND.prop('hongo', { r: 0.8, semilla: 22 }); p19.position.set(19, 0, -27); entorno.add(p19);
+  const p20 = FND.prop('tronco', { largo: 3.4, semilla: 23 }); p20.position.set(-5, 0, -31); p20.rotation.y = 0.5; entorno.add(p20);
+  const p21 = FND.prop('cerca', { n: 6, semilla: 24 }); p21.position.set(0, 0, -37); p21.rotation.y = 0.15; entorno.add(p21);
+  const p22 = FND.prop('banderines', { }); p22.position.set(0, 6.5, -27); entorno.add(p22);
+  const p23 = FND.prop('farol', { h: 5, semilla: 25 }); p23.position.set(-19, 0, -25); entorno.add(p23);
+  const p24 = FND.prop('ventana', { semilla: 26 }); p24.position.set(19, 0, -29); p24.rotation.y = -0.4; entorno.add(p24);
+  const p25 = FND.prop('planta', { semilla: 27 }); p25.position.set(-21, 0, -12); entorno.add(p25);
+  const p26 = FND.prop('caja', { t: 1.4, semilla: 28 }); p26.position.set(-13, 0, -8); p26.rotation.y = 0.4; entorno.add(p26);
+  const p27 = FND.prop('caja', { t: 1.2, semilla: 29 }); p27.position.set(15, 0, -8); p27.rotation.y = -0.3; entorno.add(p27);
+  const p28 = FND.prop('libros', { n: 4, semilla: 6 }); p28.position.set(-9, 0, -28); entorno.add(p28);
+  FND.marcoFrente(scene, { tema: 'hojas', color: '#3a5a34', x: 0, y: 8, z: 6, ancho: 34, alto: 30, semilla: 4 });
+  FND.pasto(scene, { n: 170, cx: 0, cz: -16, rx: 34, rz: 20, colores: [0x6a8a3a, 0x8a9a4a, 0x5d9a41, 0xa88a4a], evitar: { x: 1.5, z: -17, r: 9 }, semilla: 51 });
+  FND.floresCampo(scene, { n: 48, cx: 0, cz: -16, rx: 30, rz: 18, evitar: { x: 1.5, z: -17, r: 9 }, semilla: 53 });
+  FND.particulas(scene, { n: 60, color: 0xd9ccff, size: 0.5, centro: [0, 7, -14], dims: [38, 13, 24], vel: 0.3, opacidad: 0.6, semilla: 44 });
 }
+// ---------- cielo 3D: nubes grandes a varias alturas, luna con halo, pájaros ----------
+// (el degradado del cielo salía liso: estas piezas ponen contenido en el tercio superior de cada plano)
+const cielo3d = new THREE.Group(); scene.add(cielo3d);
+for (const [nx, ny, nz, nt] of [
+  [-55, 42, -130, 9], [-30, 30, -90, 7], [-8, 38, -120, 10], [15, 28, -80, 6],
+  [38, 40, -125, 9], [60, 30, -95, 7], [-70, 26, -75, 6], [70, 44, -140, 11],
+  [-45, 20, -55, 5], [25, 18, -50, 5], [0, 48, -150, 11], [-18, 22, -65, 6],
+  [48, 22, -60, 5], [-35, 50, -145, 8],
+]) {
+  const n = FND.prop('nube', { t: nt, x: nx, semilla: 60 + Math.abs(nx) });
+  n.position.set(nx, ny, nz); cielo3d.add(n);
+}
+const lunaCielo = FND.prop('luna', { r: 5 }); lunaCielo.position.set(-28, 50, -145); cielo3d.add(lunaCielo);
+function pajaro(px, py, pz, ry = 0, s = 1) {
+  const g = new THREE.Group(); g.position.set(px, py, pz); g.rotation.y = ry; g.scale.setScalar(s);
+  const a1 = caja(g, 0.95, 0.12, 0.12, 0x3a3348, -0.42, 0, 0); a1.rotation.z = 0.55;
+  const a2 = caja(g, 0.95, 0.12, 0.12, 0x3a3348, 0.42, 0, 0); a2.rotation.z = -0.55;
+  cielo3d.add(g); return g;
+}
+pajaro(-18, 34, -85, 0.4, 1.2); pajaro(-14, 36, -88, 0.4, 1.1); pajaro(-22, 32, -82, 0.4, 1.0); pajaro(-10, 33, -90, 0.4, 1.15);
+pajaro(28, 30, -70, -0.5, 1.1); pajaro(8, 42, -115, 0.2, 1.3); pajaro(-48, 28, -60, 0.6, 1.0); pajaro(45, 38, -100, -0.4, 1.2);
 // ---------- prop del tema: la habitación que se duplica ----------
 function reloj(padre, x, colorMarco) {
   const g = new THREE.Group(); g.position.set(x, 0, 0); padre.add(g);
@@ -87,8 +132,8 @@ function beatBase(x, z) { const g = new THREE.Group(); g.position.set(x, 0, z); 
   caja(g, 2.2, 4.2, 0.25, 0x7a4fd0, 0, 2.1, 0);
   bola(g, 1.1, 0xffe9a0, 0, 2.2, -0.8);
 }
-{ // 2: cartel YA VISTO
-  const g = beatBase(9, -22);
+{ // 2: cartel YA VISTO (a (1,-24): detrás del eco en (9,-22) el reloj duplicado lo tapaba)
+  const g = beatBase(1, -24);
   const c = FND.prop('cartel', { texto: 'YA VISTO', semilla: 3 }); g.add(c);
 }
 { // 3: el cerebro con su cruce de cables
@@ -133,16 +178,17 @@ const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
 const pers = persona(scene, TEX_P[0], -4.6, 0, -9);
 FND.sombra(scene, { x: -4.6, z: -9, r: 1.9, op: 0.4 });
 const VISIBLES = [0, 1, 2, 3, 5, 6, 7];
-// ---- cámara
+const BEAT_ESC = [1.5, 1.6, 1.7, 1.5, 1.6, 1.5, 1.6, 1.5]; // sujetos de beat más grandes y cercanos
+// ---- cámara: 8 planos distintos, cada uno apuntando a su sujeto de beat; el 8 es eco amplio del 1
 const PLANOS = [
-  { p0: [18, 13, 18], p1: [14, 11, 12], l0: [0, 6, -18], l1: [0, 6, -18] },
-  { p0: [5, 5, 2], p1: [3.5, 4.2, -2], l0: [-3, 2.5, -11], l1: [-3, 2.5, -11] },
-  { p0: [12, 9, 5], p1: [10, 8, 1], l0: [2, 5, -24], l1: [2, 5, -24] },
-  { p0: [7, 6.5, 4], p1: [5.5, 5.8, 0], l0: [0, 3.5, -15], l1: [0, 3.5, -15] },
-  { p0: [3, 4, -1], p1: [2, 3.6, -3], l0: [1, 3, -14], l1: [1, 3, -14] },
-  { p0: [9, 6, 3], p1: [7.5, 5.4, -1], l0: [-1, 3, -13], l1: [-1, 3, -13] },
-  { p0: [16, 12, 13], p1: [13, 10, 8], l0: [0, 6, -16], l1: [0, 6, -16] },
-  { p0: [14, 11, 12], p1: [18, 13, 18], l0: [0, 6, -18], l1: [0, 6, -18] },
+  { p0: [1, 5.5, 3], p1: [-1, 4.5, 0], l0: [-8, 2.8, -12], l1: [-8, 2.8, -12] },
+  { p0: [-11, 6, -8], p1: [-9, 5, -11], l0: [1, 2.8, -24], l1: [1, 2.8, -24] },
+  { p0: [-1, 6, -6], p1: [-3.5, 5, -9], l0: [-11, 3, -20], l1: [-11, 3, -20] },
+  { p0: [1, 5, 1], p1: [3.5, 4.2, -2], l0: [11, 2.4, -14], l1: [11, 2.4, -14] },
+  { p0: [4, 6, -10], p1: [2, 5, -13], l0: [-6, 3.2, -24], l1: [-6, 3.2, -24] },
+  { p0: [4, 6, -9], p1: [6, 5, -12], l0: [13, 3, -24], l1: [13, 3, -24] },
+  { p0: [-3, 6, -1], p1: [-5, 5, -4], l0: [-13, 2.8, -14], l1: [-13, 2.8, -14] },
+  { p0: [15, 9, 7], p1: [13, 8, 3], l0: [4, 2.5, -12], l1: [4, 2.5, -12] },
 ];
 const V3 = a => new THREE.Vector3(...a);
 function camaraEn(t) {
@@ -164,7 +210,7 @@ function posar(t) {
   pers.visible = VISIBLES.includes(b);
   beatGrupos.forEach((g, i) => {
     g.visible = (i === b);
-    if (g.visible) { g.scale.setScalar(0.7 + 0.3 * kBeat); g.position.y = Math.sin(t * 2 + i) * 0.08; }
+    if (g.visible) { g.scale.setScalar(BEAT_ESC[i] * (0.7 + 0.3 * kBeat)); g.position.y = Math.sin(t * 2 + i) * 0.08; }
   });
   hero.userData.manecillaA.rotation.z = -t * 0.9;
   hero.userData.manecillaB.rotation.z = -t * 0.9;

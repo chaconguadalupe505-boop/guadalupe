@@ -42,7 +42,7 @@ async function main() {
     "--disable-background-timer-throttling", "--disable-backgrounding-occluded-windows",
     "--disable-renderer-backgrounding", "--disable-frame-rate-limit",
     "--remote-debugging-port=" + CDP,
-    "--user-data-dir=" + path.join(os.tmpdir(), "cartoon-profile-gha"),
+    "--user-data-dir=" + (process.env.CHROME_PROFILE || path.join(os.tmpdir(), "cartoon-profile-gha")),
     "--window-size=" + ancho + "," + alto,
     "about:blank",
   ], { stdio: "ignore" });
