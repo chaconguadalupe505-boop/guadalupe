@@ -47,6 +47,29 @@ const entorno = new THREE.Group(); scene.add(entorno);
   const p6 = FND.prop('caja', {}); p6.position.set(-11, 0, -9); entorno.add(p6);
   const p7 = FND.prop('farol', { h: 4.6 }); p7.position.set(16, 0, -17); entorno.add(p7);
   FND.particulas(scene, { n: 36, color: 0xfff2b0, size: 0.45, centro: [0, 8, -14], dims: [38, 15, 24], vel: 0.3, opacidad: 0.5, semilla: 114 });
+  // REWORK: cielo roto (sol + nubes 3D con fog:false) y suelo roto (pasto, flores,
+  // losas de color y props repartidos): antes el muro beige del Panteón y el
+  // suelo liso llenaban los planos 4-6.
+  const solC = new THREE.Group(); solC.position.set(26, 30, -90); scene.add(solC);
+  const discoS = new THREE.Mesh(new THREE.CircleGeometry(5, 26), new THREE.MeshBasicMaterial({ color: 0xffd83d, fog: false })); solC.add(discoS);
+  const haloS = new THREE.Mesh(new THREE.CircleGeometry(8.5, 26), new THREE.MeshBasicMaterial({ color: 0xffe98a, transparent: true, opacity: 0.35, fog: false })); haloS.position.z = -1; solC.add(haloS);
+  for (const [nx, ny, nz, nt] of [[-28, 22, -70, 4.5], [2, 25, -85, 5.5], [26, 21, -60, 4]]) {
+    const nb = FND.prop('nube', { t: nt, x: nx }); nb.position.set(nx, ny, nz); nb.scale.setScalar(1.6); entorno.add(nb);
+  }
+  FND.pasto(scene, { n: 150, cx: 0, cz: -16, rx: 29, rz: 14, evitar: { x: 0, z: -20, r: 9 }, semilla: 121, colores: [0x5da244, 0x77b255, 0x4e8f3a, 0xa88a4a] });
+  FND.floresCampo(scene, { n: 36, cx: 0, cz: -15, rx: 26, rz: 12, evitar: { x: 0, z: -20, r: 8 }, semilla: 122 });
+  FND.marcoFrente(scene, { tema: 'hojas', color: '#3a5a34', x: 0, y: 8, z: 6, ancho: 34, alto: 30, semilla: 4 });
+  // losas de color en el suelo (rompen la uniformidad del tercio inferior)
+  for (const [lx, lz, lr, lc] of [[-14, -8, 3.4, 0xa04a30], [12, -6, 3.0, 0x8a7a5c], [-18, -18, 3.8, 0x6a7a3a], [16, -22, 3.2, 0xc96f4a], [-4, -30, 3.6, 0x7a6a52], [6, -32, 2.8, 0x9a8a6a]]) {
+    cil(entorno, lr, lr, 0.12, lc, lx, 0.06, lz, 18);
+  }
+  // props repartidos por el medio plano
+  for (const [px, pz, pr, ps] of [[-20, -8, 1.0, 31], [20, -6, 0.8, 32], [-22, -26, 1.2, 33], [21, -28, 0.9, 34]]) {
+    const rk = FND.prop('roca', { r: pr, semilla: ps }); rk.position.set(px, 0, pz); entorno.add(rk);
+  }
+  const pl1 = FND.prop('planta', { semilla: 41 }); pl1.position.set(-19, 0, -14); pl1.scale.setScalar(1.8); entorno.add(pl1);
+  const pl2 = FND.prop('planta', { semilla: 42 }); pl2.position.set(19, 0, -12); pl2.scale.setScalar(1.6); entorno.add(pl2);
+  const band = FND.prop('banderines', { semilla: 8 }); band.position.set(-12, 0, -19); band.scale.setScalar(1.6); entorno.add(band);
 }
 // ---------- prop del tema: el Panteón y la grieta que se sella ----------
 const hero = new THREE.Group(); hero.position.set(0, 0, -20); scene.add(hero);
@@ -68,6 +91,15 @@ caja(hero, 9.4, 0.6, 2.4, 0xb09a72, 0, 4.95, 6.4);
 const fronton = caja(hero, 6.4, 2.0, 0.5, 0xcbb694, 0, 6.2, 6.4); fronton.rotation.z = 0; fronton.scale.set(1, 1, 1);
 const fronton2 = caja(hero, 4.4, 1.4, 0.5, 0xd8c8a8, 0, 7.0, 6.4);
 caja(hero, 2.6, 3.6, 0.5, 0x4a4038, 0, 1.8, 5.2);
+// REWORK: detalle en el muro beige del Panteón (antes un plano liso enorme):
+// estandarte rojo con franja dorada colgando del pórtico y ánforas a los lados.
+caja(hero, 6.2, 1.0, 0.14, 0xd2483d, 0, 4.15, 7.0);
+caja(hero, 6.2, 0.22, 0.15, 0xf2c53d, 0, 3.7, 7.0);
+bola(hero, 0.22, 0xf2c53d, -2.2, 4.15, 7.1); bola(hero, 0.22, 0xf2c53d, 0, 4.15, 7.1); bola(hero, 0.22, 0xf2c53d, 2.2, 4.15, 7.1);
+cil(hero, 0.4, 0.55, 1.2, 0xc96f4a, -4.6, 0.6, 7.0, 12); bola(hero, 0.42, 0xc96f4a, -4.6, 1.35, 7.0).scale.y = 0.6;
+cil(hero, 0.4, 0.55, 1.2, 0xc96f4a, 4.6, 0.6, 7.0, 12); bola(hero, 0.42, 0xc96f4a, 4.6, 1.35, 7.0).scale.y = 0.6;
+// soles dorados sobre el frontón (su cara frontal está en z=6.65)
+bola(hero, 0.24, 0xf2c53d, -1.3, 7.0, 6.7); bola(hero, 0.24, 0xf2c53d, 0, 7.0, 6.7); bola(hero, 0.24, 0xf2c53d, 1.3, 7.0, 6.7);
 // la piedra con la grieta que se cierra sola (delante, a la derecha)
 const grietaG = new THREE.Group(); grietaG.position.set(7.6, 0, 3.5); hero.add(grietaG);
 FND.sombra(grietaG, { x: 0, z: 0, r: 2.2, op: 0.35 });
@@ -101,25 +133,42 @@ function beatBase(x, z) { const g = new THREE.Group(); g.position.set(x, 0, z); 
   const gota = bola(g, 0.42, 0x6fc3e8, 0, 2.6, 0); gota.scale.set(0.8, 1.15, 0.8);
   bola(g, 0.3, 0x6fc3e8, -0.7, 2.1, 0.3).scale.set(0.8, 1.15, 0.8);
 }
-{ // 3 · la grieta sellada con su línea brillante
-  const g = beatBase(-0.1, -25);
-  caja(g, 2.2, 2.0, 1.5, 0xc6b89e, 0, 1.0, 0);
-  const s = caja(g, 0.28, 1.9, 1.55, 0xfff2b0, 0, 1.0, 0); s.material = new THREE.MeshBasicMaterial({ color: 0xfff2b0 });
-  bola(g, 0.22, 0xfff2b0, 0.5, 2.2, 0.5);
-  bola(g, 0.16, 0xfff2b0, -0.6, 1.7, -0.4);
+{ // 3 · la grieta sellada con su línea brillante — REWORK: delante del pórtico
+  // (antes en z=-25, tapado por el Panteón), más grande y multicolor
+  const g = beatBase(-2, -12);
+  caja(g, 5.4, 0.35, 3.2, 0xa04a30, 0, 0.18, 0);
+  caja(g, 1.9, 3.0, 1.8, 0xbdb098, -1.05, 1.65, 0);
+  caja(g, 1.9, 3.0, 1.8, 0xc6b89e, 1.05, 1.65, 0);
+  const s = caja(g, 0.32, 2.9, 1.85, 0xfff2b0, 0, 1.65, 0); s.material = new THREE.MeshBasicMaterial({ color: 0xfff2b0 });
+  caja(g, 4.6, 0.5, 1.9, 0xb09a72, 0, 3.4, 0);
+  bola(g, 0.22, 0xfff2b0, 0.5, 3.9, 0.5);
+  bola(g, 0.16, 0xfff2b0, -0.6, 3.7, -0.4);
+  cil(g, 0.35, 0.5, 1.1, 0xc96f4a, -3.1, 0.55, 0.8, 12);
+  const p = FND.prop('pala', {}); p.position.set(3.0, 0, 0.6); p.rotation.z = 0.4; g.add(p);
 }
-{ // 4 · el óculo abierto al cielo
-  const g = beatBase(4.2, -22);
-  const aro = cil(g, 1.0, 1.0, 0.35, 0xb09a72, 0, 2.0, 0, 20);
-  const luzG = cil(g, 0.55, 1.0, 1.9, 0xfff2b0, 0, 0.95, 0, 12); luzG.material = new THREE.MeshBasicMaterial({ color: 0xfff2b0, transparent: true, opacity: 0.35 });
-  bola(g, 0.5, 0xf7d154, 0, 2.9, -0.8);
+{ // 4 · el óculo abierto al cielo — REWORK: delante del pórtico, más grande
+  const g = beatBase(5, -11);
+  cil(g, 2.6, 2.8, 0.35, 0xb09a72, 0, 0.18, 0, 18);
+  const aro = cil(g, 1.6, 1.6, 0.4, 0x8a7a5c, 0, 2.6, 0, 20);
+  const cieloD = cil(g, 1.35, 1.35, 0.12, 0x6fc3e8, 0, 2.78, 0, 20); cieloD.material = new THREE.MeshBasicMaterial({ color: 0x9fd8f2 });
+  const luzG = cil(g, 0.85, 1.5, 2.4, 0xfff2b0, 0, 1.3, 0, 12); luzG.material = new THREE.MeshBasicMaterial({ color: 0xfff2b0, transparent: true, opacity: 0.35 });
+  bola(g, 0.7, 0xf7d154, 0, 3.7, -0.6);
+  bola(g, 0.2, 0xfff2b0, 0.9, 3.3, 0.4); bola(g, 0.16, 0xfff2b0, -0.9, 3.1, 0.3);
+  cil(g, 0.3, 0.38, 1.3, 0xe8dcc4, -2.2, 0.65, 0.9, 10);
+  cil(g, 0.3, 0.38, 1.3, 0xe8dcc4, 2.2, 0.65, 0.9, 10);
+  caja(g, 0.9, 0.5, 0.9, 0xd2483d, 2.4, 0.25, -0.8);
 }
-{ // 5 · la columna que sigue en pie
-  const g = beatBase(8.5, -25);
-  cil(g, 0.55, 0.68, 3.0, 0xe8dcc4, 0, 1.85, 0, 14);
-  caja(g, 1.5, 0.35, 1.5, 0xb09a72, 0, 3.5, 0);
-  caja(g, 1.5, 0.35, 1.5, 0xb09a72, 0, 0.18, 0);
-  cil(g, 0.4, 0.5, 0.8, 0xd8c8a8, 1.2, 0.4, 0.6, 10).rotation.z = 1.2;
+{ // 5 · la columna que sigue en pie — REWORK: delante del pórtico, más grande
+  const g = beatBase(10, -12);
+  cil(g, 3.0, 3.2, 0.35, 0xa04a30, 0, 0.18, 0, 18);
+  cil(g, 0.7, 0.85, 4.2, 0xe8dcc4, 0, 2.45, 0, 14);
+  caja(g, 1.9, 0.45, 1.9, 0xb09a72, 0, 4.75, 0);
+  caja(g, 1.9, 0.45, 1.9, 0xb09a72, 0, 0.55, 0);
+  bola(g, 0.3, 0xf2c53d, 0, 5.3, 0);
+  const d1 = cil(g, 0.5, 0.6, 0.9, 0xd8c8a8, -2.4, 0.45, 0.9, 10); d1.rotation.z = 1.35;
+  const d2 = cil(g, 0.45, 0.55, 0.8, 0xcbb694, 2.5, 0.4, -0.7, 10); d2.rotation.z = 1.2; d2.rotation.x = 0.3;
+  caja(g, 1.3, 0.9, 0.12, 0xd2483d, -2.6, 1.4, 1.4);
+  const pl = FND.prop('planta', { semilla: 43 }); pl.position.set(2.6, 0.35, 1.2); g.add(pl);
 }
 { // 6 · la lupa del científico moderno
   const g = beatBase(12.8, -22);
@@ -136,10 +185,11 @@ function beatBase(x, z) { const g = new THREE.Group(); g.position.set(x, 0, z); 
   caja(g, 0.6, 0.6, 0.12, 0x6fc3e8, -0.6, 1.1, 0.95);
   const s = caja(g, 0.16, 1.4, 0.1, 0xfff2b0, 0.75, 0.85, 0.96); s.material = new THREE.MeshBasicMaterial({ color: 0xfff2b0 });
 }
-// personaje chibi cabeza grande: el constructor romano con casco
-const CFG_P = { piel: '#d89868', iris: '#26221e', pelo: '#2e2018', estiloPelo: 'corto', ropa: '#b03a3a', vestido: '#c9a86a', acento: '#f2c53d', camisa: '#efe0c8' };
+// personaje chibi cabeza grande: el constructor romano con casco (túnica roja,
+// faja dorada y casco 3D) — habitante de la civilización que levanta el Panteón
+const CFG_P = { piel: '#d89868', iris: '#26221e', pelo: '#3a2415', estiloPelo: 'corto', ropa: '#b03a3a', vestido: '#c9a86a', acento: '#f2c53d', camisa: '#efe0c8' };
 const CARAS_P = ['normal', 'feliz', 'sorpresa', 'feliz', 'normal', 'feliz', 'sorpresa', 'feliz'];
-const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
+const TEX_P = CARAS_P.map(c => texAnim({ ...CFG_P, cara: c }));
 const pers = persona(scene, TEX_P[0], -6.4, 0, -11);
 FND.sombra(scene, { x: -6.4, z: -11, r: 1.9, op: 0.4 });
 // casco romano que sigue la cabeza del personaje
@@ -147,15 +197,15 @@ const casco = new THREE.Group(); casco.position.set(-6.4, 4.35, -11); scene.add(
 bola(casco, 0.78, 0xc9a86a, 0, 0, 0).scale.set(1.05, 0.72, 1.05);
 caja(casco, 1.7, 0.16, 1.2, 0xb09a72, 0, -0.25, 0.25);
 const cresta = caja(casco, 0.18, 0.55, 1.1, 0xd2483d, 0, 0.55, 0);
-const VISIBLES = [0, 1, 2, 3, 5, 6, 7];
+const VISIBLES = [0, 1, 2, 3, 4, 5, 6, 7];
 // ---- cámara
 const PLANOS = [
   { p0: [18, 13, 17], p1: [14, 11, 12], l0: [0, 6, -20], l1: [0, 6, -20] },
   { p0: [6, 5.5, 2], p1: [4, 4.6, -2], l0: [-3, 3, -12], l1: [-3, 3, -12] },
   { p0: [11, 9, 7], p1: [8, 7.5, 2], l0: [2, 5, -22], l1: [2, 5, -22] },
-  { p0: [7, 7, 4], p1: [5, 6, 0], l0: [1, 4, -17], l1: [1, 4, -17] },
-  { p0: [4, 4.5, 0], p1: [3, 3.8, -3], l0: [1, 3, -15], l1: [1, 3, -15] },
-  { p0: [8, 6.5, 3], p1: [6, 5.5, -1], l0: [0, 4, -14], l1: [0, 4, -14] },
+  { p0: [5, 6.5, 7], p1: [3.5, 5.5, 3], l0: [-2, 2.5, -12], l1: [-2, 2.5, -12] },
+  { p0: [10, 6.5, 6], p1: [8, 5.5, 2], l0: [4, 3, -11], l1: [4, 3, -11] },
+  { p0: [14, 7, 6], p1: [12, 6, 2], l0: [9, 3, -12], l1: [9, 3, -12] },
   { p0: [15, 11, 13], p1: [12, 9.5, 8], l0: [0, 6, -18], l1: [0, 6, -18] },
   { p0: [14, 11, 12], p1: [18, 13, 17], l0: [0, 6, -20], l1: [0, 6, -20] },
 ];
@@ -174,11 +224,10 @@ function posar(t) {
   const b = BEAT(t);
   const t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
   const kBeat = suave(clamp01((t - STARTS[b]) / Math.max(0.001, t1 - STARTS[b])));
-  pers.material.map = TEX_P[b];
-  pers.position.y = PIE + Math.sin(t * 1.5) * 0.04;
+  animarChar(pers, TEX_P, t, b, PIE);
   pers.visible = VISIBLES.includes(b);
   casco.visible = pers.visible;
-  casco.position.y = 4.35 + Math.sin(t * 1.5) * 0.04;
+  casco.position.y = 4.35 + Math.sin(t * 2.4) * 0.05;
   beatGrupos.forEach((g, i) => {
     g.visible = (i === b);
     if (g.visible) { g.scale.setScalar(0.7 + 0.3 * kBeat); g.position.y = Math.sin(t * 2 + i) * 0.08; }

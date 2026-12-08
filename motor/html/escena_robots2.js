@@ -50,6 +50,23 @@ const entorno = new THREE.Group(); scene.add(entorno);
   const p6 = FND.prop('caja', {}); p6.position.set(-16, 0, -20); entorno.add(p6);
   FND.particulas(scene, { n: 46, color: 0xffffff, size: 0.35, centro: [0, 16, -30], dims: [60, 22, 40], vel: 0.12, opacidad: 0.8, semilla: 74 });
   FND.particulas(scene, { n: 30, color: 0xe8a878, size: 0.45, centro: [0, 3, -14], dims: [40, 6, 24], vel: 0.4, opacidad: 0.45, semilla: 75 });
+  // REWORK: el cielo naranja liso (uni_cielo 0.93-0.95 en planos 2 y 6) se rompe
+  // con sol pálido + nubes 3D; el suelo rojo liso, con rocas y manchas de color.
+  const solR = new THREE.Group(); solR.position.set(-26, 30, -90); scene.add(solR);
+  const discoR = new THREE.Mesh(new THREE.CircleGeometry(5, 26), new THREE.MeshBasicMaterial({ color: 0xfff3d0, fog: false })); solR.add(discoR);
+  const haloR = new THREE.Mesh(new THREE.CircleGeometry(8.5, 26), new THREE.MeshBasicMaterial({ color: 0xffe9c4, transparent: true, opacity: 0.35, fog: false })); haloR.position.z = -1; solR.add(haloR);
+  for (const [nx, ny, nz, nt] of [[-28, 22, -70, 4.5], [2, 25, -85, 5.5], [26, 21, -60, 4]]) {
+    const nb = FND.prop('nube', { t: nt, x: nx }); nb.position.set(nx, ny, nz); nb.scale.setScalar(1.6); entorno.add(nb);
+  }
+  FND.marcoFrente(scene, { tema: 'ramas', color: '#8a5a30', x: 0, y: 9, z: 7, semilla: 5 });
+  // manchas de color en el suelo marciano
+  for (const [lx, lz, lr, lc] of [[-12, -14, 3.4, 0x8a3a20], [6, -8, 3.0, 0xe8a878], [-16, -24, 3.8, 0x6a2a18], [16, -20, 3.2, 0xa84a28], [0, -30, 3.6, 0xd96f2e], [-2, -4, 2.8, 0x8a3a20]]) {
+    cil(entorno, lr, lr, 0.12, lc, lx, 0.06, lz, 18);
+  }
+  // rocas repartidas por el medio plano (colores y tamaños distintos)
+  for (const [px, pz, pr, ps, pc] of [[-20, -8, 1.2, 51, 0x8a3a20], [18, -6, 0.9, 52, 0xd96f2e], [-22, -20, 1.5, 53, 0xc8b088], [22, -16, 1.1, 54, 0x6a2a18], [-4, -30, 1.3, 55, 0xa84a28], [14, -30, 0.8, 56, 0xe8a878]]) {
+    const rk = FND.prop('roca', { r: pr, semilla: ps, color: pc }); rk.position.set(px, 0, pz); entorno.add(rk);
+  }
 }
 // ---------- hero: el robot Curiosity ----------
 const hero = new THREE.Group(); hero.position.set(1.5, 0, -17); scene.add(hero);
@@ -85,11 +102,15 @@ function grupoBeat(x, z) { const g = new THREE.Group(); g.position.set(x, 0, z);
   bola(g, 0.4, 0xf2c53d, 0, 2.6, 0); cil(g, 0.06, 0.06, 1.1, 0xf2c53d, 0.38, 3.1, 0, 6);
   bola(g, 0.4, 0xd2483d, 1.4, 3.4, 0); cil(g, 0.06, 0.06, 1.1, 0xd2483d, 1.78, 3.9, 0, 6);
 }
-{ // 2: el cráter del aterrizaje
-  const g = grupoBeat(11, -24);
-  cil(g, 1.9, 2.3, 0.5, 0xa84a28, 0, 0.25, 0, 16);
-  cil(g, 1.3, 1.7, 0.55, 0x8a3a20, 0, 0.4, 0, 16);
-  caja(g, 0.12, 2.2, 0.12, 0xd8d0c0, 0, 1.1, 0); caja(g, 1.3, 0.8, 0.05, 0xd2483d, 0.65, 1.9, 0);
+{ // 2: el cráter del aterrizaje — REWORK: delante del rover (antes z=-24,
+  // tapado y lejos), más grande, con bandera, rocas y huellas de ruedas
+  const g = grupoBeat(11, -11);
+  cil(g, 3.0, 3.6, 0.6, 0xa84a28, 0, 0.3, 0, 16);
+  cil(g, 2.2, 2.8, 0.65, 0x6a2a18, 0, 0.35, 0, 16);
+  cil(g, 1.2, 1.6, 0.2, 0x4a2012, 0, 0.7, 0, 14);
+  caja(g, 0.12, 3.0, 0.12, 0xd8d0c0, 0, 1.5, 0); caja(g, 1.6, 1.0, 0.05, 0xd2483d, 0.8, 2.5, 0);
+  bola(g, 0.5, 0xc8b088, -2.6, 0.5, 1.2); bola(g, 0.35, 0xe8a878, 2.4, 0.4, -1.4); bola(g, 0.28, 0xf2c53d, 1.8, 0.3, 1.6);
+  for (let i = 0; i < 4; i++) { const h = cil(g, 0.5, 0.5, 0.1, 0x6a2a18, -4.2 + i * 1.1, 0.08, 2.6, 10); }
 }
 { // 3: rocas antiguas para taladrar
   const g = grupoBeat(-13, -12);
@@ -109,10 +130,19 @@ function grupoBeat(x, z) { const g = new THREE.Group(); g.position.set(x, 0, z);
     bola(g, 0.42, 0xf2c53d, p[0], p[1], 0); cil(g, 0.06, 0.06, 1.0, 0xf2c53d, p[0] + 0.4, p[1] + 0.45, 0, 6);
   });
 }
-{ // 6: soledad roja, sin público
-  const g = grupoBeat(9, -27);
-  const r1 = FND.prop('roca', { r: 1.3, semilla: 17 }); g.add(r1);
-  bola(g, 1.1, 0xffe9c4, 0.5, 4.4, -1);
+{ // 6: soledad roja, sin público — REWORK: el rover canta solo en primer plano
+  // (antes: una roca y una bola pálida lejos, con el cielo vacío dominando)
+  const g = grupoBeat(-8, -11);
+  cil(g, 2.6, 2.8, 0.3, 0xd96f2e, 0, 0.15, 0, 18);
+  // notas grandes de colores flotando sobre la plataforma
+  [[0, 2.4, 0xf2c53d], [1.4, 3.2, 0xd2483d], [-1.4, 3.3, 0x3d7bd9], [0.5, 4.3, 0xf2a03d], [-0.6, 4.6, 0xe77fb1]].forEach(p => {
+    bola(g, 0.65, p[2], p[0], p[1], 0); cil(g, 0.08, 0.08, 1.5, p[2], p[0] + 0.6, p[1] + 0.7, 0, 6);
+  });
+  bola(g, 0.35, 0xfff3d0, 2.2, 2.6, 0.5); bola(g, 0.28, 0xfff3d0, -2.3, 3.8, -0.4);
+  // altavoz azul con luces doradas: la música sale de aquí
+  caja(g, 1.8, 2.2, 1.2, 0x2a3a6a, -3.6, 1.1, 0.4);
+  bola(g, 0.18, 0xf2c53d, -3.6, 1.6, 1.05); bola(g, 0.18, 0xf2c53d, -3.6, 1.1, 1.05); bola(g, 0.18, 0xf2c53d, -3.6, 0.6, 1.05);
+  const r1 = FND.prop('roca', { r: 1.0, semilla: 61, color: 0x8a3a20 }); r1.position.set(2.8, 0, 1.0); g.add(r1);
 }
 { // 7: huellas que nadie borrará
   const g = grupoBeat(-14, -19);
@@ -124,21 +154,22 @@ function grupoBeat(x, z) { const g = new THREE.Group(); g.position.set(x, 0, z);
   const d = cil(g, 1.0, 0.3, 0.5, 0xf7f1de, 0, 3.6, 0, 14); d.rotation.x = 0.7;
   bola(g, 0.45, 0x3d7bd9, 0, 5.2, 0.8);
 }
-// personaje chibi cabeza grande: la ingeniera que lo sigue desde la Tierra
-const CFG_P = { piel: '#c98a5e', iris: '#2e2a26', pelo: '#4a2e1a', estiloPelo: 'coleta', ropa: '#d96f2e', vestido: '#f7f1de', acento: '#3d7bd9', camisa: '#ffffff' };
+// personaje chibi cabeza grande: la ingeniera de misión que sigue al rover
+// desde la Tierra (coleta, gafas, chaleco naranja sobre camisa blanca, azul NASA)
+const CFG_P = { piel: '#c98a5e', iris: '#2e2a26', pelo: '#4a2e1a', estiloPelo: 'coleta', ropa: '#3d5a80', vestido: false, chaleco: '#d96f2e', acento: '#3d7bd9', camisa: '#ffffff', gafas: '#2e2a26' };
 const CARAS_P = ['sorpresa', 'feliz', 'normal', 'sorpresa', 'feliz', 'preocupada', 'feliz', 'feliz'];
-const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
+const TEX_P = CARAS_P.map(c => texAnim({ ...CFG_P, cara: c }));
 const pers = persona(scene, TEX_P[0], -5.4, 0, -9);
 FND.sombra(scene, { x: -5.4, z: -9, r: 1.9, op: 0.4 });
-const VISIBLES = [0, 1, 3, 4, 6, 7];
+const VISIBLES = [0, 1, 3, 4, 5, 6, 7];
 // ---- cámara
 const PLANOS = [
   { p0: [17, 12, 17], p1: [13, 10, 11], l0: [0, 5, -18], l1: [0, 5, -18] },
-  { p0: [6, 5, 1], p1: [4.5, 4.5, -2], l0: [-2, 2.5, -11], l1: [-2, 2.5, -11] },
+  { p0: [16, 9, 11], p1: [13, 7.5, 7], l0: [6, 2.5, -14], l1: [6, 2.5, -14] },
   { p0: [11, 8, 5], p1: [9, 7, 1], l0: [3, 4, -22], l1: [3, 4, -22] },
   { p0: [7, 6.5, 3], p1: [5.5, 5.8, -1], l0: [0, 4, -14], l1: [0, 4, -14] },
   { p0: [4, 4, -2], p1: [3, 3.6, -4], l0: [0, 3, -13], l1: [0, 3, -13] },
-  { p0: [8, 6, 2], p1: [6.5, 5.4, -1], l0: [-1, 3, -12], l1: [-1, 3, -12] },
+  { p0: [-12, 8, 10], p1: [-10, 7, 6], l0: [-4, 2.5, -12], l1: [-4, 2.5, -12] },
   { p0: [14, 10, 11], p1: [11, 8.5, 6], l0: [0, 5, -15], l1: [0, 5, -15] },
   { p0: [13, 10, 11], p1: [17, 12, 17], l0: [0, 5, -18], l1: [0, 5, -18] },
 ];
@@ -157,8 +188,7 @@ function posar(t) {
   const b = BEAT(t);
   const t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
   const kBeat = suave(clamp01((t - STARTS[b]) / Math.max(0.001, t1 - STARTS[b])));
-  pers.material.map = TEX_P[b];
-  pers.position.y = PIE + Math.sin(t * 1.5) * 0.04;
+  animarChar(pers, TEX_P, t, b, PIE);
   pers.visible = VISIBLES.includes(b);
   beatGrupos.forEach((g, i) => {
     g.visible = (i === b);
