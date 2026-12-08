@@ -15,7 +15,7 @@ const gradMap = (() => { const c = lienzo(4, 1), x = c.getContext('2d'); const g
 const TOON = (color, extra = {}) => new THREE.MeshToonMaterial({ color, gradientMap: gradMap, ...extra });
 const hemi = new THREE.HemisphereLight(0xf2ffe8, 0x4a6a3a, 1.3); scene.add(hemi);
 const luz = new THREE.DirectionalLight(0xfff2b8, 1.45); luz.position.set(12, 30, 14); scene.add(luz);
-FND.cielo(scene, { arriba: '#6ab5d9', medio: '#b8e2f2', abajo: '#e8f7d8', nubes: 8, semilla: 111 });
+FND.cielo(scene, { arriba: '#6ab5d9', medio: '#b8e2f2', abajo: '#e8f7d8', nubes: 22, semilla: 111 });
 function caja(padre, w, h, d, color, x, y, z, ry = 0) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), TOON(color));
   m.position.set(x, y, z); m.rotation.y = ry; padre.add(m); return m;
@@ -48,6 +48,44 @@ const entorno = new THREE.Group(); scene.add(entorno);
   const p7 = FND.prop('hongo', { semilla: 9 }); p7.position.set(-13, 0, -11); entorno.add(p7);
   const p8 = FND.prop('tronco', { semilla: 7 }); p8.position.set(14, 0, -12); entorno.add(p8);
   const p9 = FND.prop('arbusto', { semilla: 11 }); p9.position.set(-18, 0, -24); entorno.add(p9);
+  // capa lejana viva: árboles altos cuyas copas entran en el tercio superior
+  const t1 = FND.prop('arbol', { h: 14, semilla: 31 }); t1.position.set(-25, 0, -30); entorno.add(t1);
+  const t2 = FND.prop('arbol', { h: 15, semilla: 32 }); t2.position.set(25, 0, -34); entorno.add(t2);
+  const t3 = FND.prop('arbol', { h: 12, semilla: 33 }); t3.position.set(-31, 0, -13); entorno.add(t3);
+  const t4 = FND.prop('arbol', { h: 13, semilla: 34, frutos: 0xd2483d }); t4.position.set(30, 0, -15); entorno.add(t4);
+  const t5 = FND.prop('arbol', { h: 11, semilla: 35 }); t5.position.set(4, 0, -40); entorno.add(t5);
+  const b1 = FND.prop('arbusto', { semilla: 36, flores: 0xf2c53d }); b1.position.set(-21, 0, -6); entorno.add(b1);
+  const b2 = FND.prop('arbusto', { semilla: 37, flores: 0xe77fb1 }); b2.position.set(21, 0, -7); entorno.add(b2);
+  const b3 = FND.prop('arbusto', { semilla: 38 }); b3.position.set(0, 0, -33); entorno.add(b3);
+  // nubes 3D repartidas por el cielo
+  const n1 = FND.prop('nube', { semilla: 41 }); n1.position.set(-17, 17, -46); n1.scale.setScalar(1.7); entorno.add(n1);
+  const n2 = FND.prop('nube', { semilla: 42 }); n2.position.set(15, 20, -56); n2.scale.setScalar(2.0); entorno.add(n2);
+  const n3 = FND.prop('nube', { semilla: 43 }); n3.position.set(1, 15, -36); n3.scale.setScalar(1.3); entorno.add(n3);
+  const n4 = FND.prop('nube', { semilla: 44 }); n4.position.set(-27, 19, -58); n4.scale.setScalar(1.5); entorno.add(n4);
+  // pájaros lejanos (siluetas en V) cruzando el cielo
+  const pajaro = (x, y, z, s) => {
+    const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(s); entorno.add(g);
+    const a = caja(g, 1.5, 0.09, 0.34, 0x2e3a46, -0.7, 0, 0); a.rotation.z = 0.55;
+    const b = caja(g, 1.5, 0.09, 0.34, 0x2e3a46, 0.7, 0, 0); b.rotation.z = -0.55;
+  };
+  pajaro(-9, 16, -34, 1); pajaro(-6.5, 17.5, -36, 0.8); pajaro(11, 15, -30, 0.9); pajaro(14, 16.5, -33, 0.7); pajaro(0, 19, -44, 1.1);
+  // suelo vivo: pasto, flores, hojas caídas y el sendero de tierra al hormiguero
+  FND.pasto(scene, { n: 240, cx: 0, cz: -15, rx: 34, rz: 18, semilla: 121 });
+  FND.floresCampo(scene, { n: 80, cx: 0, cz: -15, rx: 32, rz: 17, semilla: 122 });
+  for (let i = 0; i < 16; i++) {
+    const hx = -26 + (i * 37 % 52), hz = -4 - (i * 13 % 26);
+    const h = bola(entorno, 0.55 + (i % 3) * 0.18, [0x77b255, 0xa8b84a, 0xd8b84a, 0x57b84a][i % 4], hx, 0.06, hz);
+    h.scale.set(1.3, 0.16, 1);
+  }
+  for (let i = 0; i < 11; i++) {
+    const k = i / 10, px = 1.5 + k * 5 + Math.sin(k * 5) * 1.2, pz = 5 - k * 22;
+    const d = cil(entorno, 1.35 + (i % 2) * 0.35, 1.35 + (i % 2) * 0.35, 0.07, i % 2 ? 0xc9b083 : 0xbb9d6e, px, 0.035, pz, 14);
+    d.scale.z = 0.8;
+  }
+  const r1 = FND.prop('roca', { r: 0.9, semilla: 45 }); r1.position.set(-9, 0, -3); entorno.add(r1);
+  const r2 = FND.prop('roca', { r: 0.6, semilla: 46 }); r2.position.set(13, 0, -4); entorno.add(r2);
+  const h9 = FND.prop('hongo', { semilla: 47 }); h9.position.set(18, 0, -18); entorno.add(h9);
+  const h10 = FND.prop('hongo', { semilla: 48 }); h10.position.set(-19, 0, -19); entorno.add(h10);
   FND.particulas(scene, { n: 40, color: 0xfff2b0, size: 0.42, centro: [0, 6, -14], dims: [38, 12, 24], vel: 0.3, opacidad: 0.55, semilla: 114 });
 }
 // ---------- hero: la hormiga gigante con su hoja-sombrilla y el hormiguero en corte ----------
@@ -138,10 +176,20 @@ function grupoBeat(x, z) { const g = new THREE.Group(); g.position.set(x, 0, z);
   bola(g, 0.3, 0xd98a4e, -1.7, 0.35, 0.6); bola(g, 0.26, 0xd98a4e, 1.8, 0.3, 0.5);
 }
 { // 6: limpiando el huerto: escoba y hojas malas fuera
-  const g = grupoBeat(12.5, -15);
-  const p = FND.prop('pala', {}); p.position.set(-1, 0, 0.3); p.rotation.z = 0.6; g.add(p);
-  const hj = bola(g, 0.6, 0x8a7a3a, 1.1, 0.4, 0.4); hj.scale.y = 0.5;
-  bola(g, 0.45, 0x6a5a2e, 1.7, 0.3, -0.2); bola(g, 0.35, 0xf7f2e2, -0.2, 1.6, 0);
+  const g = grupoBeat(10, -14);
+  const p = FND.prop('pala', {}); p.position.set(-1.6, 0, 0.3); p.rotation.z = 0.6; p.scale.setScalar(1.5); g.add(p);
+  // pila grande de hojas malas barridas
+  const hj = bola(g, 1.15, 0x8a7a3a, 1.3, 0.5, 0.4); hj.scale.y = 0.55;
+  const hj2 = bola(g, 0.85, 0xa88a3e, 0.5, 0.4, -0.5); hj2.scale.y = 0.5;
+  const hj3 = bola(g, 0.7, 0x6a5a2e, 2.1, 0.35, -0.3); hj3.scale.y = 0.5;
+  bola(g, 0.5, 0xd8b84a, 1.2, 1.15, 0.3); bola(g, 0.42, 0xb89a44, 0.2, 0.85, 0.6);
+  // canasta de limpieza y un hongo bueno que se queda
+  caja(g, 1.7, 0.95, 1.2, 0xa87c4c, -0.4, 0.48, 1.3);
+  bola(g, 0.38, 0xf7f2e2, -0.7, 1.15, 1.3); bola(g, 0.34, 0xf7f2e2, 0.05, 1.1, 1.2);
+  const hg = FND.prop('hongo', { semilla: 23 }); hg.position.set(2.6, 0, 1.2); hg.scale.setScalar(1.2); g.add(hg);
+  // la hormiga obrera que ayuda empujando una hoja
+  bola(g, 0.5, 0xa85a2e, -2.9, 0.55, -0.6); bola(g, 0.4, 0xb96a36, -2.2, 0.58, -0.6); bola(g, 0.42, 0xa85a2e, -1.6, 0.7, -0.6);
+  const hj4 = bola(g, 0.8, 0x57b84a, -1.5, 1.6, -0.6); hj4.scale.set(1.2, 0.3, 1);
 }
 { // 7: la ciudad subterránea: torres y túneles del hormiguero
   const g = grupoBeat(-11, -17);
@@ -155,10 +203,10 @@ function grupoBeat(x, z) { const g = new THREE.Group(); g.position.set(x, 0, z);
   const hj = bola(g, 1.05, 0x6ac45e, 1.0, 2.1, 0); hj.scale.set(1.25, 0.3, 1);
   const c = FND.prop('cartel', { texto: '¡GRANJA!', semilla: 4 }); c.position.set(-2.2, 0, 0.3); c.scale.setScalar(0.85); g.add(c);
 }
-// personaje chibi cabeza grande: la niña científica con lupa
-const CFG_P = { piel: '#a86a42', iris: '#2e2015', pelo: '#1e1a16', estiloPelo: 'mono', ropa: '#f2ede2', vestido: '#57b84a', acento: '#f2a03d', camisa: '#fff6dd' };
+// personaje chibi cabeza grande: la niña ENTOMÓLOGA exploradora, sombrero ancho y lupa en mano
+const CFG_P = { piel: '#a86a42', iris: '#2e2015', pelo: '#3a2a20', estiloPelo: 'sombreroAncho', sombrero: '#a87c4c', ropa: '#8a9a5e', camisa: '#f7f1de', acento: '#f2a03d', vestido: false, prop: 'lupa', brazos: 'lupa' };
 const CARAS_P = ['sorpresa', 'feliz', 'normal', 'feliz', 'normal', 'preocupada', 'sorpresa', 'feliz'];
-const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
+const TEX_P = CARAS_P.map(c => texAnim({ ...CFG_P, cara: c }));
 const pers = persona(scene, TEX_P[0], 6.5, 0, -11, 0.95);
 FND.sombra(scene, { x: 6.5, z: -11, r: 1.85, op: 0.4 });
 const VISIBLES = [0, 1, 2, 4, 6, 7];
@@ -188,8 +236,7 @@ function posar(t) {
   const b = BEAT(t);
   const t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
   const kBeat = suave(clamp01((t - STARTS[b]) / Math.max(0.001, t1 - STARTS[b])));
-  pers.material.map = TEX_P[b];
-  pers.position.y = PIE * 0.95 + Math.sin(t * 1.5) * 0.04;
+  animarChar(pers, TEX_P, t, b, PIE * 0.95);
   pers.visible = VISIBLES.includes(b);
   beatGrupos.forEach((g, i) => {
     g.visible = (i === b);
