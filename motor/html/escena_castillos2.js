@@ -1,5 +1,5 @@
 // ================= CASTILLOS EN 60 · EL CASTILLO DE DRÁCULA =================
-// El castillo de Bran hero sobre una roca entre pinos y niebla suave, con luna llena amable; una niña turista lo explora con cámara y linterna. Tono de cuento.
+// El castillo de Bran hero sobre una roca entre pinos y niebla suave, con luna llena amable; un caballero niño lo explora con linterna. Tono de cuento.
 // 8 planos distintos, el 8 repite el encuadre del 1 (bucle).
 const Q = new URLSearchParams(location.search);
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -82,6 +82,22 @@ for (let i = 0; i < 4; i++) {
   const pino = FND.prop('arbol', { h: 5.5 + (i % 2), semilla: 70 + i });
   pino.position.set(-11 + i * 7.5, 0, -11 - (i % 2) * 3); scene.add(pino);
 }
+// sendero de piedras y flores silvestres frente al castillo (detalle del suelo)
+for (let i = 0; i < 6; i++) {
+  const s = caja(scene, 1.7, 0.16, 1.15, i % 2 ? 0xb8b0a0 : 0xa89e8c, 1.6 - i * 0.55, 0.08, -6.5 - i * 1.35);
+  s.rotation.y = (i % 3 - 1) * 0.25;
+}
+const COLF = [0xd2483d, 0xf2c53d, 0xb45ae0, 0xf7f1de, 0xf28ab2];
+for (let i = 0; i < 7; i++) {
+  const fx = -3.5 + (i % 4) * 1.9, fz = -7.5 - Math.floor(i / 4) * 3.2;
+  cil(scene, 0.05, 0.05, 0.55, 0x3f6a38, fx, 0.28, fz, 6);
+  bola(scene, 0.2, COLF[i % COLF.length], fx, 0.62, fz);
+}
+for (const [mx, mz] of [[4.5, -8.5], [-4.2, -11.5]]) {
+  cil(scene, 0.16, 0.22, 0.5, 0xf7f1de, mx, 0.25, mz, 8);
+  const cap = bola(scene, 0.42, 0xd2483d, mx, 0.55, mz); cap.scale.y = 0.6;
+}
+const arb = FND.prop('arbusto', { r: 1.3, color: 0x4a7a41, semilla: 91 }); arb.position.set(5.5, 0, -9.5); scene.add(arb);
 // elementos por beat: uno distinto que ilustra cada frase
 const beatGrupos = [];
 function beatBase(x, z) { const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g); FND.sombra(g, { x: 0, z: 0, r: 1.7, op: 0.35 }); beatGrupos.push(g); return g; }
@@ -93,10 +109,10 @@ function beatBase(x, z) { const g = new THREE.Group(); g.position.set(x, 0, z); 
 { const g = beatBase(6, -24); caja(g, 1.7, 1.1, 0.7, 0x2e2a26, 0, 1.5, 0); const lente = cil(g, 0.38, 0.42, 0.6, 0x4a4a55, 0, 1.5, 0.6, 12); lente.rotation.x = Math.PI / 2; bola(g, 0.16, 0x9ec9e8, 0, 1.5, 0.95); cil(g, 0.09, 0.09, 1.1, 0x8a6a44, -0.5, 0.55, 0, 8); cil(g, 0.09, 0.09, 1.1, 0x8a6a44, 0.5, 0.55, 0, 8); }
 { const g = beatBase(-14, -22); const l = FND.prop('luna', { }); g.add(l); }
 { const g = beatBase(13, -21); const p = FND.prop('puerta', { ancho: 2.4, alto: 4.2 }); g.add(p); }
-// personaje chibi cabeza grande: la niña turista con linterna
-const CFG_P = { piel: '#f6c89f', iris: '#3a5a8a', pelo: '#6a3a1a', estiloPelo: 'largo', ropa: '#7a4a9e', vestido: '#7a4a9e', acento: '#f2c53d', camisa: '#f7f1de' };
+// personaje chibi cabeza grande: el caballero niño con linterna
+const CFG_P = { piel: '#e8b088', iris: '#3a5a8a', pelo: '#2e2018', estiloPelo: 'corto', ropa: '#7a8a9a', chaleco: '#5a6a7a', camisa: '#f7f1de', acento: '#d2483d', vestido: false };
 const CARAS_P = ['sorpresa', 'normal', 'feliz', 'normal', 'preocupada', 'feliz', 'normal', 'sorpresa'];
-const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
+const TEX_P = CARAS_P.map(c => texAnim({ ...CFG_P, cara: c }));
 const pers = persona(scene, TEX_P[0], -5.4, 0, -8);
 FND.sombra(scene, { x: -5.4, z: -8, r: 1.9, op: 0.4 });
 const linterna = new THREE.Group(); linterna.position.set(-3.9, 1.5, -7.6); scene.add(linterna);
@@ -111,7 +127,7 @@ const PLANOS = [
   { p0: [6, 6, 1], p1: [4.5, 5, -2], l0: [-1, 5, -14], l1: [-1, 5, -14] },
   { p0: [10, 9, 5], p1: [8, 7.5, 1], l0: [2, 7, -22], l1: [2, 7, -22] },
   { p0: [7, 7, 2], p1: [5.5, 6, -1], l0: [0, 5, -15], l1: [0, 5, -15] },
-  { p0: [4.5, 4.5, -2], p1: [3, 4, -5], l0: [-2, 3, -12], l1: [-2, 3, -12] },
+  { p0: [9, 7, 4], p1: [7, 6, 1], l0: [-1, 5, -16], l1: [-1, 5, -16] },
   { p0: [8, 6, 2], p1: [6, 5, -1], l0: [0, 4, -13], l1: [0, 4, -13] },
   { p0: [13, 10, 10], p1: [10, 8.5, 5], l0: [0, 9, -19], l1: [0, 9, -19] },
   { p0: [11, 10, 7], p1: [15, 12, 13], l0: [0, 8, -19], l1: [0, 8, -19] },
@@ -131,8 +147,7 @@ function posar(t) {
   const b = BEAT(t);
   const t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
   const kBeat = suave(clamp01((t - STARTS[b]) / Math.max(0.001, t1 - STARTS[b])));
-  pers.material.map = TEX_P[b];
-  pers.position.y = PIE + Math.sin(t * 1.5) * 0.04;
+  animarChar(pers, TEX_P, t, b, PIE);
   pers.visible = VISIBLES.includes(b);
   linterna.visible = pers.visible;
   linterna.position.y = 1.5 + Math.sin(t * 1.5) * 0.05;

@@ -46,6 +46,17 @@ const entorno = new THREE.Group(); scene.add(entorno);
   const p5 = FND.prop('arbusto', { r: 2.4, color: 0xe86a7a, semilla: 12 }); p5.position.set(-19, 0, -26); entorno.add(p5);
   const p6 = FND.prop('arbusto', { r: 1.9, color: 0xf2a03d, semilla: 15 }); p6.position.set(20, 0, -12); entorno.add(p6);
   const p7 = FND.prop('hongo', { semilla: 8 }); p7.position.set(8, 0, -11); p7.scale.setScalar(1.6); entorno.add(p7);
+  // detalle del fondo marino en primer plano: corales, conchas y estrella de mar
+  const cor1 = FND.prop('arbusto', { r: 1.4, color: 0xe86a7a, semilla: 31 }); cor1.position.set(-3.5, 0, -9.5); entorno.add(cor1);
+  const cor2 = FND.prop('arbusto', { r: 1.1, color: 0xf2a03d, semilla: 32 }); cor2.position.set(4.5, 0, -12); entorno.add(cor2);
+  const cor3 = FND.prop('arbusto', { r: 1.2, color: 0xb45ae0, semilla: 33 }); cor3.position.set(0.5, 0, -14.5); entorno.add(cor3);
+  for (const [sx, sz, sc] of [[-1.5, -10.5, 0xf7f1de], [2.5, -9, 0xf2a0b8], [6, -14, 0xf7f1de], [-5.5, -13, 0xf2c53d]]) {
+    const con = bola(entorno, 0.42, sc, sx, 0.12, sz); con.scale.y = 0.45;
+  }
+  const est = new THREE.Group(); est.position.set(2.5, 0.1, -11); est.rotation.y = 0.5; entorno.add(est);
+  for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; const br = caja(est, 0.9, 0.16, 0.32, 0xf27a1d, Math.cos(a) * 0.5, 0, Math.sin(a) * 0.5); br.rotation.y = -a; }
+  bola(est, 0.3, 0xf27a1d, 0, 0.05, 0).scale.y = 0.5;
+  const rocaF = FND.prop('roca', { r: 0.9, color: 0x46687a, semilla: 41 }); rocaF.position.set(-6.5, 0, -11); entorno.add(rocaF);
   FND.particulas(scene, { n: 60, color: 0xbfe8ff, size: 0.5, centro: [0, 10, -17], dims: [40, 18, 26], vel: 0.45, opacidad: 0.55, semilla: 84 });
 }
 // rayos de sol que bajan por el agua
@@ -101,13 +112,13 @@ function beatBase(x, y, z) { const g = new THREE.Group(); g.position.set(x, y, z
 { const g = beatBase(-8, 8, -12); const c1 = bola(g, 0.85, 0xd2483d, -0.45, 0.35, 0); const c2 = bola(g, 0.85, 0xd2483d, 0.45, 0.35, 0); const punta = cil(g, 0.05, 0.75, 1.3, 0xd2483d, 0, -0.55, 0, 4); punta.rotation.x = Math.PI; }
 { const g = beatBase(8, 8.5, -13); const cu = bola(g, 1.0, 0x9a938a, 0, 0, 0); cu.scale.set(1.15, 0.95, 0.9); bola(g, 0.62, 0x9a938a, 1.15, 0.25, 0.5); bola(g, 0.62, 0x9a938a, 1.15, 0.25, -0.5); const tr = cil(g, 0.16, 0.24, 1.3, 0x8a8478, 1.7, -0.5, 0, 8); tr.rotation.z = 1.1; }
 { const g = beatBase(-10, 9, -16); for (let i = 0; i < 3; i++) { bola(g, 0.55 - i * 0.13, 0x7fc4dd, i * 1.5, Math.sin(i * 1.2) * 0.5, 0); } bola(g, 0.2, 0x7fc4dd, 4.2, 0.4, 0); }
-{ const g = beatBase(10, 6, -16); for (let i = 0; i < 8; i++) { const k = bola(g, 0.2, 0xf2a0b8, (i % 4 - 1.5) * 0.7, Math.floor(i / 4) * 0.6, (i % 3 - 1) * 0.5); } }
+{ const g = beatBase(8, 6, -15); for (let i = 0; i < 8; i++) { const k = bola(g, 0.34, 0xf2a0b8, (i % 4 - 1.5) * 1.0, Math.floor(i / 4) * 0.9, (i % 3 - 1) * 0.7); } }
 { const g = beatBase(-6, 5, -10); bola(g, 2.0, 0x4a86b8, 1.2, 0, 0).scale.set(1.4, 0.8, 0.8); bola(g, 0.16, 0xf2a03d, -2.6, 0.4, 0); }
 { const g = beatBase(6, 9.5, -11); bola(g, 1.15, 0xf7f1de, 0, 0, 0); bola(g, 0.62, 0x3a76a8, 0, 0, 0.8); bola(g, 0.3, 0x1c1c22, 0, 0, 1.3); bola(g, 0.1, 0xffffff, 0.18, 0.2, 1.45); }
 // personaje chibi cabeza grande: el buzo diminuto junto a la ballena
-const CFG_P = { piel: '#a86a3a', iris: '#1c2a3a', pelo: '#1c1c22', estiloPelo: 'gorra', ropa: '#f2a03d', vestido: '#f2a03d', acento: '#2e2a26', camisa: '#3d7bd9' };
+const CFG_P = { piel: '#a86a3a', iris: '#1c2a3a', pelo: '#1c1c22', estiloPelo: 'gorra', gorra: '#f2a03d', ropa: '#2c4a6e', chaleco: '#f2a03d', camisa: '#3d7bd9', acento: '#f2c53d', vestido: false, gafas: true };
 const CARAS_P = ['sorpresa', 'normal', 'sorpresa', 'normal', 'feliz', 'normal', 'sorpresa', 'feliz'];
-const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
+const TEX_P = CARAS_P.map(c => texAnim({ ...CFG_P, cara: c }));
 const pers = persona(scene, TEX_P[0], 6.5, 4.5, -13, 0.55);
 const VISIBLES = [0, 1, 2, 3, 5, 6, 7];
 // ---- cámara
@@ -117,7 +128,7 @@ const PLANOS = [
   { p0: [11, 10, 4], p1: [9, 8.5, 0], l0: [5, 7.5, -19], l1: [5, 7.5, -19] },
   { p0: [6, 6.5, -4], p1: [4, 5.5, -7], l0: [6, 5, -14], l1: [6, 5, -14] },
   { p0: [13, 9, 8], p1: [10, 8, 4], l0: [-2, 8, -20], l1: [-2, 8, -20] },
-  { p0: [8, 7.5, 0], p1: [6, 6.5, -3], l0: [0, 6.5, -18], l1: [0, 6.5, -18] },
+  { p0: [8, 7, 0], p1: [6, 6, -3], l0: [0, 5.8, -18], l1: [0, 5.8, -18] },
   { p0: [15, 11, 10], p1: [12, 9.5, 5], l0: [0, 7.5, -19], l1: [0, 7.5, -19] },
   { p0: [13, 10, 6], p1: [17, 12, 12], l0: [0, 7, -19], l1: [0, 7, -19] },
 ];
@@ -136,8 +147,7 @@ function posar(t) {
   const b = BEAT(t);
   const t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
   const kBeat = suave(clamp01((t - STARTS[b]) / Math.max(0.001, t1 - STARTS[b])));
-  pers.material.map = TEX_P[b];
-  pers.position.y = 4.5 + PIE * 0.55 + Math.sin(t * 1.3) * 0.25;
+  animarChar(pers, TEX_P, t, b, 4.5 + PIE * 0.55);
   pers.position.x = 6.5 + Math.sin(t * 0.4) * 0.5;
   pers.visible = VISIBLES.includes(b);
   beatGrupos.forEach((g, i) => {

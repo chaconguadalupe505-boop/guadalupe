@@ -60,6 +60,31 @@ let piezaCae;
   caja(hero, 13, 15, 0.4, 0x1d2b26, 0, 8.5, -2.6);
   caja(hero, 3.2, 0.8, 0.8, 0xf2c53d, -4.5, 1.1, -2.5);
   caja(hero, 3.2, 0.8, 0.8, 0xd2483d, 4.5, 1.1, -2.5);
+  // pozo de juego en la pantalla: bloques de colores ya encajados
+  const COLP = [0x3d7bd9, 0xf2a03d, 0x57b84a, 0xd2483d, 0xb45ae0, 0xf2c53d, 0x3ec6c6];
+  const POZO = [
+    'XXXX.XXXX',
+    '.XXX.XX.X',
+    'XXXXXXXXX',
+    'XX.XXXXXX',
+    'XXXXXXXX.',
+    'XXXXXXXXX',
+    'XXXXXXXXX',
+  ];
+  for (let r = 0; r < POZO.length; r++) {
+    for (let c = 0; c < 9; c++) {
+      if (POZO[r][c] !== 'X') continue;
+      caja(hero, 1.12, 1.12, 0.5, COLP[(r + c) % COLP.length], -5 + c * 1.25, 2.4 + r * 1.25, -2.05);
+    }
+  }
+  // marcador: barras de puntos y pieza siguiente en lo alto de la pantalla
+  caja(hero, 4.6, 0.7, 0.4, 0xf2c53d, -2.6, 12.6, -2.1);
+  caja(hero, 3.4, 0.7, 0.4, 0x3ec6c6, -3.2, 11.5, -2.1);
+  caja(hero, 2.2, 0.7, 0.4, 0xf28ab2, -3.8, 10.4, -2.1);
+  caja(hero, 1.15, 1.15, 0.5, 0x3d7bd9, 3.4, 12.4, -2.05);
+  caja(hero, 1.15, 1.15, 0.5, 0x3d7bd9, 4.55, 12.4, -2.05);
+  caja(hero, 1.15, 1.15, 0.5, 0x3d7bd9, 3.4, 13.55, -2.05);
+  caja(hero, 1.15, 1.15, 0.5, 0x3d7bd9, 4.55, 13.55, -2.05);
   // torre de bloques: filas de piezas de cuatro que ya encajaron
   const COLS = [0x3d7bd9, 0xf2a03d, 0x57b84a, 0xd2483d, 0xb45ae0, 0xf2c53d, 0x3ec6c6];
   for (let f = 0; f < 5; f++) {
@@ -101,9 +126,9 @@ const beatGrupos = [];
   }
 }
 // personaje chibi cabeza grande: niño con gorra y mando
-const CFG_P = { piel: '#c98a5a', iris: '#241a12', pelo: '#1d1d22', estiloPelo: 'gorra', ropa: '#57b84a', acento: '#f2c53d', camisa: '#2c2c38' };
+const CFG_P = { piel: '#c98a5a', iris: '#241a12', pelo: '#1d1d22', estiloPelo: 'gorra', gorra: '#d2483d', ropa: '#3d7bd9', acento: '#f2c53d', camisa: '#2c2c38' };
 const CARAS_P = ['sorpresa', 'normal', 'feliz', 'normal', 'sorpresa', 'feliz', 'feliz', 'feliz'];
-const TEX_P = CARAS_P.map(c => texCfg({ ...CFG_P, cara: c }));
+const TEX_P = CARAS_P.map(c => texAnim({ ...CFG_P, cara: c }));
 const pers = persona(scene, TEX_P[0], -5.6, 0, -9);
 FND.sombra(scene, { x: -5.6, z: -9, r: 1.9, op: 0.4 });
 const VISIBLES = [0, 1, 2, 3, 4, 5, 6, 7];
@@ -111,7 +136,7 @@ const VISIBLES = [0, 1, 2, 3, 4, 5, 6, 7];
 const PLANOS = [
   { p0: [18, 14, 16], p1: [14, 12, 10], l0: [1, 7, -19], l1: [1, 7, -19] },
   { p0: [7, 5.5, 1], p1: [5.5, 4.8, -2], l0: [-5.6, 2.6, -9], l1: [-5.6, 2.6, -9] },
-  { p0: [10, 9, -4], p1: [8, 8, -7], l0: [1, 4, -19], l1: [1, 4, -19] },
+  { p0: [10, 9, -4], p1: [8, 8, -7], l0: [-1, 4, -19], l1: [-1, 4, -19] },
   { p0: [-9, 8, -2], p1: [-7, 7, -5], l0: [1, 8, -19], l1: [1, 8, -19] },
   { p0: [5, 4.5, -3], p1: [4, 4, -5], l0: [-5.6, 2.4, -9], l1: [-5.6, 2.4, -9] },
   { p0: [-12, 7, 2], p1: [-10, 6.2, -1], l0: [1, 5, -19], l1: [1, 5, -19] },
@@ -133,15 +158,14 @@ function posar(t) {
   const b = BEAT(t);
   const t1 = (b + 1 < STARTS.length ? STARTS[b + 1] : DUR);
   const kBeat = suave(clamp01((t - STARTS[b]) / Math.max(0.001, t1 - STARTS[b])));
-  pers.material.map = TEX_P[b];
-  pers.position.y = PIE + Math.abs(Math.sin(t * 3)) * 0.07;
+  animarChar(pers, TEX_P, t, b, PIE);
   pers.visible = VISIBLES.includes(b);
   beatGrupos.forEach((g, i) => {
     g.visible = (i === b);
     if (g.visible) { g.scale.setScalar(0.7 + 0.3 * kBeat); g.position.y = Math.sin(t * 2 + i) * 0.08; }
   });
   // la torre crece fila a fila con el avance del video
-  filasTorre.forEach((f, i) => { const p = clamp01(t / DUR * 1.3 - i * 0.14); f.visible = p > 0.03; const s = Math.max(0.05, p); f.scale.set(1, s, 1); });
+  filasTorre.forEach((f, i) => { const p = clamp01(t / DUR * 1.7 - i * 0.12); f.visible = p > 0.03; const s = Math.max(0.05, p); f.scale.set(1, s, 1); });
   // la pieza cae desde lo alto de la pantalla y encaja, en bucle por beat
   const ciclo = ((t - STARTS[b]) % 2.4) / 2.4;
   piezaCae.position.set(-1 + Math.sin(t * 1.3) * 0.8, 15.5 - suave(clamp01(ciclo)) * 5.6, 0);
