@@ -1,0 +1,27 @@
+{
+ "archivo": "robots3.mp4",
+ "canal": "Robots en 60",
+ "estilo_musica": "piano",
+ "titulo": "El robot cirujano que opera dentro de ti",
+ "frases": [
+  "Este robot tiene cuatro brazos y opera dentro de tu cuerpo, pero quien manda no es él: es un cirujano sentado a unos metros.",
+  "El cirujano mueve dos mandos con los dedos, como si jugara a un videojuego, y los brazos del robot copian cada gesto.",
+  "La pieza clave es la muñeca: sus instrumentos giran más que tu muñeca y cosen en rincones donde una mano no cabe.",
+  "Sus ojos son una cámara doble que muestra el interior en tres dimensiones, ampliado hasta diez veces, como mirar por una lupa gigante.",
+  "Si la mano del cirujano tiembla, el robot filtra ese temblor y el instrumento se queda quieto como una roca.",
+  "Todo entra por cortes tan pequeños como una uña, de unos ocho milímetros, y el paciente suele irse a casa al día siguiente.",
+  "Y ojo: el robot no decide nada solo, ni un solo corte; sin el cirujano en los mandos, sus cuatro brazos no se mueven.",
+  "Ya opera corazones y próstatas en miles de hospitales. ¿Y si un día el cirujano estuviera en otro continente? Eso viene en el siguiente."
+ ],
+ "subs": [
+  "Cuatro brazos operan dentro de ti,\\Npero manda el cirujano.",
+  "Dos mandos con los dedos,\\Ncomo un videojuego.",
+  "Su muñeca gira más\\Nque la tuya.",
+  "Ve tu interior ampliado\\Nhasta diez veces.",
+  "Filtra el temblor\\Nde la mano humana.",
+  "Cortes tan pequeños\\Ncomo una uña.",
+  "El robot no decide\\Nni un solo corte.",
+  "¿Y si el cirujano estuviera\\Nen otro continente?"
+ ],
+ "id": "robots3"
+}

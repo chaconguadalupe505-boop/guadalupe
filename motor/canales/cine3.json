@@ -1,0 +1,27 @@
+{
+ "archivo": "cine3.mp4",
+ "canal": "Cine en 60",
+ "estilo_musica": "piano",
+ "titulo": "Victoria: la película sin un solo corte",
+ "frases": [
+  "Imagina grabar una película entera sin cortar ni una sola vez: si alguien se equivoca al final, hay que empezar todo de nuevo.",
+  "Eso hizo Victoria, filmada en Berlín durante una sola madrugada, siguiendo a una chica que sale de una fiesta y entra en un crimen.",
+  "La cámara no se apaga nunca: entra en bares, sube a autos, cruza calles y persigue a los actores sin perderlos de vista.",
+  "El guion tenía apenas doce páginas, así que casi todos los diálogos nacieron improvisados, como una conversación real que se va torciendo.",
+  "Solo hicieron tres intentos completos, y el tercero salió bien justo cuando el cielo de Berlín empezaba a amanecer sobre la ciudad.",
+  "Fueron veintidós lugares distintos en una sola toma de ciento cuarenta minutos, sin montaje que escondiera ningún error cometido en el camino.",
+  "Si un actor tropezaba o la cámara fallaba en el minuto cien, no había arreglo posible: todo el trabajo se perdía entero.",
+  "Por eso Victoria parece un sueño peligroso real. ¿Y la película grabada en un solo plano dentro de un museo? En el siguiente."
+ ],
+ "subs": [
+  "Sin un solo corte:\\Nsi fallas, empiezas.",
+  "Una madrugada\\Nentera en Berlín.",
+  "La cámara nunca\\Nse apaga ni corta.",
+  "Doce páginas:\\Ndiálogos improvisados.",
+  "Tres intentos:\\Nel tercero salió.",
+  "Veintidós lugares,\\Nciento cuarenta minutos.",
+  "Un error al final\\Nlo arruina todo.",
+  "Un sueño peligroso\\Nen tiempo real."
+ ],
+ "id": "cine3"
+}

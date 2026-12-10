@@ -1,0 +1,27 @@
+{
+ "archivo": "clima3.mp4",
+ "canal": "Clima Extremo 60",
+ "estilo_musica": "mar",
+ "titulo": "Cómo nace un huracán paso a paso",
+ "frases": [
+  "Un huracán no nace de golpe empieza como agua caliente del océano evaporándose bajo un sol que no da tregua.",
+  "Cuando el mar supera unos veintiséis grados, el aire húmedo sube en espiral y deja un vacío que atrae más aire.",
+  "Ese aire nuevo también se calienta, también sube rápido, y la columna empieza a girar cada vez más fuerte sobre sí misma.",
+  "La rotación de la Tierra curva ese giro, como si el planeta le diera un empujón de lado a la tormenta.",
+  "En el centro se forma el ojo, un círculo sorprendentemente tranquilo, rodeado por la pared de nubes más violenta de todas.",
+  "Cuando los vientos pasan de ciento diecinueve kilómetros por hora, la tormenta ya tiene nombre propio: ya es un huracán.",
+  "Mientras siga sobre agua caliente, el sistema se alimenta solo y puede crecer hasta cubrir países enteros con sus nubes.",
+  "Al tocar tierra pierde su combustible y se desarma, pero deja lluvias enormes. ¿Y el huracán más fuerte jamás medido? En el siguiente."
+ ],
+ "subs": [
+  "Empieza con agua\\Ncaliente del océano.",
+  "Veintiséis grados:\\Nel aire sube en espiral.",
+  "La columna gira\\Ncada vez más rápido.",
+  "La Tierra curva\\Nel giro de la tormenta.",
+  "El ojo: calma en medio\\Nde la violencia.",
+  "Ciento diecinueve por hora:\\Nya es huracán.",
+  "Sobre agua caliente\\Nse alimenta solo.",
+  "En tierra se desarma,\\Npero llueve muchísimo."
+ ],
+ "id": "clima3"
+}

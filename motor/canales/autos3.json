@@ -1,0 +1,27 @@
+{
+ "archivo": "autos3.mp4",
+ "canal": "Autos en 60",
+ "estilo_musica": "alegre",
+ "titulo": "El motor eléctrico por dentro",
+ "frases": [
+  "Este auto no quema ni una gota de gasolina, y aun así arranca de golpe: dentro lleva un motor eléctrico que gira casi en silencio.",
+  "Todo empieza en la batería, un bloque plano bajo el piso con miles de celdas que guardan la energía como un tanque silencioso.",
+  "De ahí, la corriente pasa por el inversor, que la transforma y la entrega al motor en pulsos perfectamente ordenados.",
+  "El estator, un anillo fijo de bobinas de cobre, crea un campo magnético que cambia de dirección miles de veces por cada minuto.",
+  "En el centro, el rotor lleva imanes potentes que persiguen ese campo, y al girar mueven directamente las ruedas del auto.",
+  "Por eso el empuje es instantáneo: no esperas a que el motor se revolucione, pisas el pedal y la fuerza llega ya.",
+  "Al frenar ocurre lo contrario: el motor se vuelve generador, devuelve energía a la batería y alarga un poco tu camino.",
+  "Con apenas unas veinte piezas móviles frente a miles en uno de gasolina, este motor es simple, silencioso y casi no se rompe."
+ ],
+ "subs": [
+  "Sin gasolina:\\Narranca de golpe.",
+  "La batería guarda\\Nla energía en silencio.",
+  "El inversor ordena\\Nla corriente en pulsos.",
+  "El estator crea\\Nun campo magnético.",
+  "El rotor persigue\\Nel campo y gira.",
+  "Empuje instantáneo:\\Npisas y ya está.",
+  "Al frenar, el motor\\Ndevuelve energía.",
+  "Veinte piezas móviles:\\Nsimple y silencioso."
+ ],
+ "id": "autos3"
+}

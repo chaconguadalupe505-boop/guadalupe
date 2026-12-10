@@ -1,0 +1,27 @@
+{
+ "archivo": "laboratorio3.mp4",
+ "canal": "Laboratorio en 60",
+ "estilo_musica": "cosmos",
+ "titulo": "El acelerador de partículas por dentro",
+ "frases": [
+  "Bajo la frontera entre Suiza y Francia hay un anillo de veintisiete kilómetros que hace chocar pedacitos de átomo casi a la velocidad de la luz.",
+  "Es el gran acelerador del laboratorio conocido como CERN, enterrado a unos cien metros bajo tierra para trabajar sin molestar a nadie.",
+  "Dentro del tubo viajan protones en dos sentidos contrarios, guiados por miles de imanes gigantes que los mantienen en la curva.",
+  "Esos imanes se enfrían hasta doscientos setenta y un grados bajo cero, más frío que el espacio profundo entre las estrellas.",
+  "Cuando los protones ya van casi a la velocidad de la luz, los científicos los hacen chocar de frente en puntos muy concretos.",
+  "Alrededor de cada choque hay un detector enorme, con capas como una cebolla, que fotografía las partículas que salen disparadas.",
+  "Con esos choques apareció en dos mil doce el bosón de Higgs, la pieza que faltaba para explicar por qué las cosas tienen masa.",
+  "Y el anillo sigue girando hoy, buscando partículas nuevas. ¿Y qué pasaría si se apagara de golpe? Eso viene en el siguiente."
+ ],
+ "subs": [
+  "Un anillo de veintisiete\\Nkilómetros bajo tierra.",
+  "El gran acelerador\\Ndel laboratorio CERN.",
+  "Protones guiados\\Npor miles de imanes.",
+  "Más frío que el espacio:\\Ndoscientos setenta y un bajo cero.",
+  "Choques de frente\\Ncasi a la velocidad de la luz.",
+  "Detectores en capas\\Nfotografían el choque.",
+  "Así apareció\\Nel bosón de Higgs.",
+  "¿Y si se apagara\\Nde golpe?"
+ ],
+ "id": "laboratorio3"
+}

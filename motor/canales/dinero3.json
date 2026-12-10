@@ -1,0 +1,27 @@
+{
+ "archivo": "dinero3.mp4",
+ "canal": "Dinero en 60",
+ "estilo_musica": "piano",
+ "titulo": "El cajero automático y el PIN de cuatro dígitos",
+ "frases": [
+  "Metes tu tarjeta, marcas cuatro dígitos y una máquina te entrega dinero sin que haya ningún humano trabajando dentro de ella.",
+  "El primer cajero automático apareció en Londres en mil novecientos sesenta y siete, inspirado en las máquinas expendedoras de chocolate de las estaciones.",
+  "Su inventor, John Shepherd-Barron, quería sacar dinero a cualquier hora, incluso con el banco cerrado durante toda la noche y el fin de semana.",
+  "Al principio el PIN iba a tener seis dígitos, pero su esposa dijo que solo podía recordar cuatro, y así se quedó.",
+  "Cuatro dígitos dan diez mil combinaciones posibles: suficientes si la máquina bloquea la tarjeta tras varios fallos.",
+  "Hoy el chip de la tarjeta conversa con el cajero en clave, comprueba tu PIN y autoriza la entrega en segundos.",
+  "Dentro, unos rodillos cuentan los billetes uno a uno y sensores revisan que ninguno salga pegado o roto.",
+  "Hay millones de cajeros en el mundo, todos hijos de aquel PIN de cuatro dígitos. ¿Y si el dinero fuera solo digital?"
+ ],
+ "subs": [
+  "Cuatro dígitos y la máquina\\NTe entrega tu dinero.",
+  "El primer cajero: Londres,\\NMil novecientos sesenta y siete.",
+  "Inspirado en las máquinas\\NDe chocolate.",
+  "Seis dígitos eran muchos:\\NSu esposa recordó cuatro.",
+  "Cuatro dígitos = diez mil\\NCombinaciones posibles.",
+  "El chip conversa en clave\\NCon el cajero.",
+  "Rodillos y sensores cuentan\\NLos billetes uno a uno.",
+  "Millones de cajeros hijos\\NDel PIN de cuatro dígitos."
+ ],
+ "id": "dinero3"
+}

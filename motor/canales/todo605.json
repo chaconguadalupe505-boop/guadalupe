@@ -1,0 +1,27 @@
+{
+ "archivo": "todo605.mp4",
+ "canal": "Todo en 60",
+ "estilo_musica": "alegre",
+ "titulo": "Por qué el cielo es azul",
+ "frases": [
+  "Estás bajo un cielo azul enorme, pero ese color no está pintado ahí arriba: lo fabrica la luz al bajar.",
+  "La luz del Sol parece blanca, pero en realidad viaja mezclada con todos los colores del arcoíris juntos.",
+  "Al entrar en la atmósfera, choca con millones de moléculas diminutas de aire que la empujan para todos lados.",
+  "El azul es el color que más se dispersa con esos choques, como bolas de billar rebotando por todo el cielo.",
+  "Por eso, mires donde mires, siempre te llega luz azul rebotada, y tu cerebro concluye que el cielo es azul.",
+  "El violeta se dispersa aún más, pero el Sol manda menos violeta y tus ojos lo captan peor que el azul.",
+  "Al atardecer, la luz cruza más aire, el azul se pierde en el camino y quedan los rojos y los naranjas.",
+  "El cielo es un truco de la luz, no una pintura. ¿Y por qué el mar también se ve azul? En el siguiente."
+ ],
+ "subs": [
+  "El azul no está pintado:\\Nlo fabrica la luz.",
+  "La luz blanca trae todos\\Nlos colores mezclados.",
+  "Choca con millones de moléculas\\Ndiminutas de aire.",
+  "El azul es el que más\\Nse dispersa rebotando.",
+  "Te llega azul de todos lados:\\npor eso se ve azul.",
+  "El violeta se dispersa más,\\Npero tus ojos lo ven peor.",
+  "Al atardecer quedan\\Nlos rojos y naranjas.",
+  "Un truco de la luz.\\N¿Y el mar azul?"
+ ],
+ "id": "todo605"
+}

@@ -1,0 +1,27 @@
+{
+ "archivo": "inventos3.mp4",
+ "canal": "Inventos en 60",
+ "estilo_musica": "marimba",
+ "titulo": "La imprenta de Gutenberg por dentro",
+ "frases": [
+  "Antes de esta máquina, copiar un solo libro a mano podía tardar años. Gutenberg la desarmó en piezas y cambió el mundo.",
+  "La primera pieza es el tipo móvil: una letrita de metal fundida en un molde, con la letra al revés y en relieve.",
+  "Miles de esas letras se ordenaban a mano en una caja, línea por línea, hasta formar la página completa del libro.",
+  "Encima se untaba una tinta espesa y aceitosa, pensada para pegarse al metal sin correrse como hacía la tinta de pluma.",
+  "Luego bajaba el tornillo gigante de la prensa, heredado de las prensas de vino, y apretaba el papel contra las letras.",
+  "Al levantar la plancha aparecía una página perfecta, y el proceso se repetía cientos de veces en un solo día.",
+  "Su Biblia de mil cuatrocientos cincuenta y cinco sumó unas mil doscientas páginas y unos ciento ochenta ejemplares casi idénticos.",
+  "En cincuenta años Europa pasó de unos pocos miles de libros a millones. ¿Y si la siguiente máquina imprimiera casas?"
+ ],
+ "subs": [
+  "Copiar un libro a mano\\Npodía tardar años.",
+  "El tipo móvil: una letra\\Nde metal en relieve.",
+  "Miles de letras ordenadas\\Nlínea por línea.",
+  "Tinta espesa y aceitosa\\Nque se pega al metal.",
+  "El tornillo gigante aprieta\\Nel papel contra las letras.",
+  "Una página perfecta, cientos\\Nde veces al día.",
+  "Su Biblia: mil doscientas\\Npáginas, ciento ochenta copias.",
+  "De miles de libros a millones\\Nen cincuenta años."
+ ],
+ "id": "inventos3"
+}

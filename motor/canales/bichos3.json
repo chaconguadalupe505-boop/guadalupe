@@ -1,0 +1,27 @@
+{
+ "archivo": "bichos3.mp4",
+ "canal": "Bichos en 60",
+ "estilo_musica": "marimba",
+ "titulo": "La abeja que baila para dar direcciones",
+ "frases": [
+  "Una abeja vuelve a la colmena cargada de néctar y, en vez de descansar, empieza a bailar frente a sus hermanas.",
+  "No es un baile de alegría: es un mapa. Con su cuerpo dibuja una figura de ocho sobre el panal, una y otra vez.",
+  "La parte recta del ocho apunta en una dirección, y ese ángulo indica hacia dónde volar respecto al sol.",
+  "Además, mientras corre por la parte recta, menea el abdomen, y cuánto dura ese meneo dice qué tan lejos están las flores.",
+  "Las demás abejas la tocan con las antenas, captan el olor de las flores en su cuerpo y memorizan las instrucciones completas.",
+  "Con ese mapa bailado salen volando y encuentran el campo de flores aunque esté a kilómetros de distancia de la colmena.",
+  "Al volver cargadas, las nuevas abejas repiten el baile, y así la noticia se reparte por toda la colonia en minutos.",
+  "Un mapa sin papel, solo con baile y sol. ¿Y las hormigas que hacen puentes con su cuerpo? Esas vienen en el siguiente."
+ ],
+ "subs": [
+  "Vuelve con néctar\\Ny empieza a bailar.",
+  "No es alegría:\\Nes un mapa bailado.",
+  "Dibuja un ocho; el ángulo\\Nmarca la dirección al sol.",
+  "El meneo dice\\Nqué tan lejos están.",
+  "Sus hermanas captan\\Nel olor y las instrucciones.",
+  "Salen y encuentran flores\\Na kilómetros de distancia.",
+  "Las que vuelven repiten\\Nel baile para todas.",
+  "¿Y las hormigas puente\\Ncon su cuerpo?"
+ ],
+ "id": "bichos3"
+}

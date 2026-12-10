@@ -1,0 +1,27 @@
+{
+ "archivo": "dinos3.mp4",
+ "canal": "Dinosaurios en 60",
+ "estilo_musica": "folk",
+ "titulo": "Cómo se fosiliza un dinosaurio paso a paso",
+ "frases": [
+  "Un dinosaurio muerto casi nunca se vuelve fósil: necesita mucha suerte, lodo rápido y millones de años de paciencia.",
+  "Primero, los carroñeros y las bacterias se comen casi todo, dejando solo los huesos más duros sobre el suelo.",
+  "Si una inundación lo cubre pronto con arena y lodo, el hueso queda sellado lejos del aire que lo destruye.",
+  "Encima caen más capas de sedimento, año tras año, aplastando el conjunto hasta convertirlo en roca sólida y dura.",
+  "El agua que se filtra lleva minerales que entran en cada poro del hueso, reemplazándolo poco a poco por piedra.",
+  "Así, el hueso original desaparece con el tiempo, pero su forma exacta queda copiada en mineral, como una escultura hecha por la Tierra.",
+  "Millones de años después, el viento y la lluvia desgastan la roca y dejan el fósil asomando en una ladera.",
+  "Entonces llega el paleontólogo con su pincel y lo rescata. ¿Y el dinosaurio encontrado con plumas de colores? En el siguiente."
+ ],
+ "subs": [
+  "Fosilizarse necesita\\Nsuerte y millones de años.",
+  "Carroñeros dejan\\Nsolo los huesos duros.",
+  "Lodo rápido sella\\Nel hueso del aire.",
+  "Capas y capas\\Nlo vuelven roca.",
+  "Minerales reemplazan\\Nel hueso por piedra.",
+  "La forma queda copiada\\Nen piedra exacta.",
+  "La erosión lo deja\\Nasomando en la ladera.",
+  "El pincel lo rescata.\\N¿Y las plumas de colores?"
+ ],
+ "id": "dinos3"
+}
