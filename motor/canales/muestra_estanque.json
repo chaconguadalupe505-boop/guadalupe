@@ -1,0 +1,27 @@
+{
+ "archivo": "muestra_lazymotion.mp4",
+ "canal": "Planeta Curioso 60",
+ "estilo_musica": "selva",
+ "titulo": "El estanque que se alimenta solo",
+ "frases": [
+  "En China existe un estanque donde nadie alimenta a los peces, y aun así los peces nunca dejan de crecer. ¿Cómo es posible?",
+  "Todo empieza en la granja del borde: los desechos de cerdos y gallinas caen al agua como si fueran basura inútil.",
+  "Pero en el agua ese desecho es oro: alimenta a millones de algas microscópicas que tiñen el estanque de verde en días.",
+  "Entonces llega la carpa plateada, que se pasa el día filtrando el agua y comiéndose esas algas sin parar ni un minuto.",
+  "La carpa herbívora devora las plantas de la orilla, y la carpa de lodo revuelve el fondo buscando cada resto que cae.",
+  "Los excrementos de todos los peces se hunden y forman un lodo negro y espeso, un tesoro enterrado bajo el agua.",
+  "El granjero saca ese lodo y lo unta en las moreras del dique: sus hojas crecen enormes y alimentan a miles de gusanos de seda.",
+  "Y los desechos de los gusanos vuelven al agua para los peces: el círculo se cierra y lleva girando más de mil años."
+ ],
+ "subs": [
+  "Un estanque donde nadie\\Nalimenta a los peces.",
+  "Los desechos de la granja\\Ncaen al agua.",
+  "Ese desecho alimenta\\Na millones de algas.",
+  "La carpa plateada se come\\Nlas algas sin parar.",
+  "Otras carpas limpian plantas\\Ny revuelven el fondo.",
+  "Todo se hunde y se vuelve\\Nlodo negro y rico.",
+  "El lodo abona las moreras\\Nde los gusanos de seda.",
+  "El círculo se cierra: lleva\\Ngirando más de mil años."
+ ],
+ "id": "muestra_estanque"
+}
