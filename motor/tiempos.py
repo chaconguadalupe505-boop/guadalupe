@@ -20,10 +20,13 @@ def dur_of(path):
 def main():
     vid = sys.argv[1]
     d = f"{BASE}/audio/{vid}"
+    cfg = json.load(open(f"{BASE}/canales/{vid}.json", encoding="utf-8"))
     durs = [round(dur_of(f"{d}/f{i}.mp3"), 3) for i in range(1, 9)]
     starts = [0.3]
     for i in range(7):
-        starts.append(round(starts[-1] + durs[i] + 0.22, 3))
+        # nuevo estándar: silencio dramático (~0,55 s extra) antes del dato clave
+        gap = 0.78 if cfg.get("silencio_antes") == i + 1 else 0.22
+        starts.append(round(starts[-1] + durs[i] + gap, 3))
     dur = round(starts[-1] + durs[-1] + 0.6, 3)
     tj = {"starts": starts, "durs": durs, "dur": dur}
     json.dump(tj, open(f"{d}/tiempos.json", "w"), indent=1)
