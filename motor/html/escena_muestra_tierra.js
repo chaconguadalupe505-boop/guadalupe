@@ -191,8 +191,8 @@ const builders = [
       punta.position.set(2.4, 0, 0); punta.rotation.z = -Math.PI / 2; fl.add(punta);
       fl.userData.y0 = fy; g.userData.flechas.push(fl);
     }
-    const txt = planoTexto('¡TODO SIGUE\nMOVIÉNDOSE!', 5.3, { size: 210, color: '#ffd23f' });
-    txt.position.set(0.3, 8.2, -3); g.add(txt); g.userData.txt = txt;
+    const txt = planoTexto('¡TODO SIGUE\nMOVIÉNDOSE!', 4.6, { size: 210, color: '#ffd23f' });
+    txt.position.set(1.0, 8.2, -3); g.add(txt); g.userData.txt = txt;
   },
   (g) => { // b3 ATMÓSFERA: remolinos, nubes rápidas, contador de viento
     g.userData.remolinos = [];
@@ -210,8 +210,8 @@ const builders = [
       n.position.set(-18 + i * 8, 10.5 + (i % 3) * 1.8, -8 - i * 1.5);
       n.userData = { x0: n.position.x, v: 7 + i * 1.6 }; g.add(n); g.userData.nubes.push(n);
     }
-    const txt = planoTexto('VIENTO\nIMPOSIBLE', 5.3, { size: 220, color: '#ffffff' });
-    txt.position.set(0, 8.5, -4); g.add(txt); g.userData.txt = txt;
+    const txt = planoTexto('VIENTO\nIMPOSIBLE', 4.6, { size: 220, color: '#ffffff' });
+    txt.position.set(-0.7, 8.5, -4); g.add(txt); g.userData.txt = txt;
     // anemómetro girando
     const ane = new THREE.Group(); ane.position.set(3.0, 4.4, 1); ane.scale.setScalar(0.8); g.add(ane);
     cil(ane, 0.09, 0.09, 4.6, 0x37424e, 0, -2.3, 0);
@@ -240,8 +240,8 @@ const builders = [
     const vela = caja(barco, 0.14, 3.0, 2.2, 0xf7f1de, 0.55, 3.6, 0); vela.rotation.y = 0.5;
     bola(barco, 0.3, 0xd2483d, -0.3, 5.75, 0);
     g.userData.barco = barco; g.userData.ola = ola;
-    const txt = planoTexto('TSUNAMI\nPLANETARIO', 5.3, { size: 220, color: '#bfe9ff' });
-    txt.position.set(0.3, 8.9, -5); g.add(txt); g.userData.txt = txt;
+    const txt = planoTexto('TSUNAMI\nPLANETARIO', 4.6, { size: 220, color: '#bfe9ff' });
+    txt.position.set(-0.5, 8.9, -5); g.add(txt); g.userData.txt = txt;
   },
   (g) => { // b5 DÍA/NOCHE: mitad sol, mitad luna, reloj de meses
     const panelDia = caja(g, 17, 17, 0.4, 0xffd98a, -8.6, 8.5, -9);
@@ -249,7 +249,7 @@ const builders = [
     const panelNoche = caja(g, 17, 17, 0.4, 0x16233d, 8.6, 8.5, -9);
     panelNoche.material.transparent = true; panelNoche.material.opacity = 0.72;
     bola(g, 1.9, 0xffd23f, -3.5, 10.6, -7.5);
-    const luna = FND.prop('luna', {}); luna.scale.setScalar(0.55); luna.position.set(3.4, 10.2, -7.5); g.add(luna);
+    const luna = FND.prop('luna', {}); luna.scale.setScalar(0.4); luna.position.set(3.4, 10.2, -7.5); g.add(luna);
     const rngS = rngSemilla(98);
     for (let i = 0; i < 26; i++) bola(g, 0.13, 0xffffff, 2.5 + rngS() * 13, 6 + rngS() * 9.5, -7.8);
     // reloj de meses: disco con aguja que barre 6 meses
@@ -289,11 +289,11 @@ const builders = [
     const txt = planoTexto('LOS OCÉANOS\nA LOS POLOS', 6.0, { size: 215, color: '#ffd23f' });
     txt.position.set(0, 11.2, -5); g.add(txt); g.userData.txt = txt;
     const et1 = planoTexto('OCÉANO', 2.7, { size: 200, color: '#ffffff', bg: 'rgba(30,90,160,0.92)' });
-    et1.position.set(1.85, 9.5, -4); g.add(et1);
+    et1.position.set(1.85, 9.5, -0.5); g.add(et1);
     const et2 = planoTexto('TIERRA SECA', 3.2, { size: 200, color: '#5a3d12', bg: 'rgba(247,225,170,0.95)' });
-    et2.position.set(1.95, 6.1, -4); g.add(et2);
+    et2.position.set(1.95, 6.1, -0.5); g.add(et2);
     const et3 = planoTexto('OCÉANO', 2.7, { size: 200, color: '#ffffff', bg: 'rgba(30,90,160,0.92)' });
-    et3.position.set(-1.85, 3.9, -4); g.add(et3);
+    et3.position.set(-1.85, 3.9, -0.5); g.add(et3);
     g.userData.etiquetas = [et1, et2, et3];
   },
   (g) => { // b7 EL DAÑO: escombros, árbol caído, contador de segundos
@@ -312,8 +312,8 @@ const builders = [
     for (const [wx, wz] of [[-1.3, 0.95], [1.3, 0.95], [-1.3, -0.95], [1.3, -0.95]]) {
       const r = cil(auto2, 0.5, 0.5, 0.26, 0x2e2a26, wx, 0.5, wz, 14); r.rotation.x = Math.PI / 2;
     }
-    const txt = planoTexto('5 SEGUNDOS\nBASTARON', 5.3, { size: 220, color: '#ffffff', bg: 'rgba(40,44,52,0.9)' });
-    txt.position.set(0.3, 8.7, -4.5); g.add(txt); g.userData.txt = txt;
+    const txt = planoTexto('5 SEGUNDOS\nBASTARON', 4.6, { size: 220, color: '#ffffff', bg: 'rgba(40,44,52,0.9)' });
+    txt.position.set(1.0, 8.7, -4.5); g.add(txt); g.userData.txt = txt;
     g.userData.polvo = [];
     for (let i = 0; i < 10; i++) {
       const p = bola(g, 0.35 + rngD() * 0.5, 0xcfc4ae, -9 + rngD() * 18, 0.8 + rngD() * 2.6, -2 + rngD() * 4);
@@ -337,12 +337,12 @@ for (let i = 0; i < 8; i++) {
 // ---- cámara: 8 tomas distintas, zooms que empujan (push/pull) + punch-in al corte
 const PLANOS = [
   { p0: [0, 6.4, 2.5], p1: [0, 5.8, -2.5], l0: [0.4, 3.9, -14], l1: [0.4, 3.6, -14] },
-  { p0: [-6.5, 4.2, -4], p1: [-4.8, 3.7, -7], l0: [0.5, 3.0, -14], l1: [0.5, 2.9, -14] },
-  { p0: [5.8, 6.2, -3], p1: [4.0, 5.2, -6.5], l0: [-0.5, 4.0, -15], l1: [-0.5, 3.7, -15] },
-  { p0: [7.2, 5.0, -1], p1: [5.2, 4.5, -5], l0: [-1.2, 3.4, -15], l1: [-1.2, 3.2, -15] },
+  { p0: [-5.2, 4.2, -4], p1: [-4.0, 3.7, -7], l0: [0.5, 3.0, -14], l1: [0.5, 2.9, -14] },
+  { p0: [4.8, 6.2, -3], p1: [3.4, 5.2, -6.5], l0: [-0.5, 4.0, -15], l1: [-0.5, 3.7, -15] },
+  { p0: [5.8, 5.0, -1], p1: [4.4, 4.5, -5], l0: [-1.2, 3.4, -15], l1: [-1.2, 3.2, -15] },
   { p0: [0, 7.6, 1], p1: [0, 7.0, -3.5], l0: [0, 4.6, -15], l1: [0, 4.4, -15] },
   { p0: [0, 5.8, 0.5], p1: [0, 6.4, -4], l0: [0, 5.6, -16], l1: [0, 5.9, -16] },
-  { p0: [-6.8, 3.6, -2], p1: [-5.2, 3.2, -5.5], l0: [0.5, 2.9, -14], l1: [0.5, 2.7, -14] },
+  { p0: [-5.4, 3.6, -2], p1: [-4.2, 3.2, -5.5], l0: [0.5, 2.9, -14], l1: [0.5, 2.7, -14] },
   { p0: [0, 6.4, 2.5], p1: [0, 5.8, -2.5], l0: [0.4, 3.9, -14], l1: [0.4, 3.6, -14] },
 ];
 const V3 = a => new THREE.Vector3(...a);
