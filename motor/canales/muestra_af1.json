@@ -1,0 +1,27 @@
+{
+ "archivo": "muestra_oddframe.mp4",
+ "canal": "Aviones en 60",
+ "estilo_musica": "cosmos",
+ "titulo": "Por qué el Air Force One casi nunca aterriza",
+ "frases": [
+  "Este avión casi nunca necesita aterrizar: mientras reciba combustible en el aire y comida a bordo, podría seguir volando durante días.",
+  "Míralo por dentro: bajo el morro esconde una compuerta secreta, una boca metálica que solo se abre en pleno vuelo.",
+  "Un avión cisterna se coloca encima, extiende su pértiga y la conecta con esa boca, volando ambos a novecientos kilómetros por hora.",
+  "El combustible entra a chorros, miles de litros por minuto, y los tanques se llenan otra vez sin tocar el suelo.",
+  "Su piel esconde un blindaje invisible: si una explosión nuclear soltara su pulso electromagnético, los circuitos del avión seguirían vivos.",
+  "En el centro de mando, decenas de teléfonos y radios cifradas conectan al presidente con cualquier base del planeta en segundos.",
+  "Y si lo atacan, lanza bengalas y contramedidas que confunden a los misiles mientras escapa a casi mil kilómetros por hora.",
+  "Con quirófano propio, cocina para cien personas y setenta y seis asientos, el único límite real es el cansancio de la tripulación."
+ ],
+ "subs": [
+  "Podría seguir volando\\Ndurante días enteros.",
+  "Bajo el morro esconde\\Nuna compuerta secreta.",
+  "El cisterna conecta su pértiga\\Na novecientos por hora.",
+  "Miles de litros por minuto\\Nsin tocar el suelo.",
+  "Blindaje contra el pulso\\Nelectromagnético nuclear.",
+  "El presidente, conectado con\\Ncualquier base en segundos.",
+  "Bengalas y contramedidas\\Ncontra los misiles.",
+  "El único límite: el cansancio\\Nde la tripulación."
+ ],
+ "id": "muestra_af1"
+}
