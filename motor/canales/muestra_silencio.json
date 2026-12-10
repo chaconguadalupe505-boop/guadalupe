@@ -1,0 +1,27 @@
+{
+ "archivo": "muestra_motion.mp4",
+ "canal": "El Dato Prohibido",
+ "estilo_musica": "misterio",
+ "titulo": "La habitación donde el silencio enloquece",
+ "frases": [
+  "Existe una habitación tan silenciosa que nadie ha aguantado dentro más de cuarenta y cinco minutos. Y no es una cárcel: es un laboratorio.",
+  "Sus paredes absorben el noventa y nueve por ciento del sonido: el silencio marca menos veinte decibeles, más callado que un desierto de noche.",
+  "Al primer minuto, tu cerebro busca ruido y no encuentra nada, así que amplifica lo único que queda: tu propio cuerpo.",
+  "Escuchas tu corazón golpeando, la sangre corriendo junto a tus oídos y el crujido de tus pulmones cada vez que respiras.",
+  "A los diez minutos, el cerebro se aburre tanto que inventa sonidos: zumbidos, susurros y pasos que no existen en realidad.",
+  "A los veinte, pierdes el equilibrio, porque los oídos también te ayudan a estar de pie, y en ese silencio tienes que sentarte.",
+  "El récord ronda los cuarenta y cinco minutos: todos salen antes, pidiendo ruido como quien pide aire al salir de bucear.",
+  "Ese es el dato prohibido: el silencio total no da paz, da miedo. ¿Y el lugar más ruidoso del planeta? En el siguiente."
+ ],
+ "subs": [
+  "Nadie aguanta más de\\Ncuarenta y cinco minutos.",
+  "Menos veinte decibeles:\\Nsilencio casi absoluto.",
+  "Tu cerebro amplifica\\Ntu propio cuerpo.",
+  "Escuchas tu corazón\\Ny tu sangre correr.",
+  "El cerebro inventa sonidos\\Nque no existen.",
+  "Pierdes el equilibrio\\Ny tienes que sentarte.",
+  "Todos salen antes,\\Npidiendo ruido.",
+  "El silencio total da miedo.\\N¿Y el lugar más ruidoso?"
+ ],
+ "id": "muestra_silencio"
+}
