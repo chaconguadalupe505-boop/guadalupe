@@ -51,6 +51,8 @@ TEMAS = {
     "muestra_estanque": dict(lead="flauta",  pad="folk",  amb="olas",   beat=0.47, bpb=4, ton=74, esc=[0, 2, 4, 7, 9], prog=[(43, [59, 62, 67]), (48, [60, 64, 67]), (45, [57, 60, 64]), (43, [59, 62, 67])], den=0.7),
     "muestra_af1":      dict(lead="synth",   pad="cosmos", amb=None,    beat=0.46, bpb=4, ton=72, esc=[0, 2, 4, 5, 7, 9, 11], prog=[(48, [60, 64, 67]), (43, [59, 62, 67]), (46, [58, 62, 65]), (45, [57, 60, 64])], den=0.75),
     "muestra_silencio": dict(lead="piano",   pad="frio",  amb=None,     beat=0.56, bpb=3, ton=64, esc=[0, 2, 3, 5, 7, 8, 10], prog=[(40, [59, 64, 67]), (36, [60, 64, 67]), (38, [57, 60, 64]), (40, [59, 64, 67])], den=0.35),
+    # Muestra nuevo estándar (2026-12-10): tensión épica con viento
+    "muestra_tierra":   dict(lead="synth",   pad="dron",  amb="viento", beat=0.47, bpb=4, ton=67, esc=[0, 2, 3, 5, 7, 8, 10], prog=[(38, [57, 62, 65]), (36, [55, 60, 64]), (41, [57, 60, 65]), (43, [59, 62, 65])], den=0.62),
     # Tanda 60 n.3 (2026-12-10): tema propio por video
     "zonaf5": dict(lead="synth", pad="cosmos", amb=None, beat=0.5, bpb=4, ton=69, esc=[0, 2, 4, 5, 7, 9, 11], prog=[(40, [59, 64, 67]), (36, [60, 64, 67]), (38, [57, 60, 64]), (40, [59, 64, 67])], den=0.7),
     "pasaria5": dict(lead="marimba", pad="dron", amb='viento', beat=0.49, bpb=4, ton=70, esc=[0, 2, 3, 5, 7, 8, 10], prog=[(48, [60, 64, 67]), (43, [59, 62, 67]), (45, [57, 60, 64]), (41, [57, 60, 65])], den=0.5),
