@@ -46,6 +46,11 @@ TEMAS = {
     "r18": dict(lead="bell",  pad="cosmos", amb=None,     beat=0.50, bpb=4, ton=74, esc=[0, 2, 4, 5, 7, 9, 11], prog=[(38, [57, 62, 66]), (43, [59, 62, 67]), (45, [57, 60, 64]), (43, [59, 62, 67])], den=0.65),
     "r19": dict(lead="cuerda", pad="folk",  amb=None,     beat=0.44, bpb=4, ton=72, esc=[0, 2, 4, 5, 7, 9, 11], prog=[(48, [60, 64, 67]), (45, [57, 60, 64]), (41, [57, 60, 65]), (43, [59, 62, 67])], den=0.85),
     "r20": dict(lead="piano", pad="suave",  amb=None,     beat=0.48, bpb=4, ton=69, esc=[0, 2, 4, 5, 7, 9, 11], prog=[(41, [57, 60, 65]), (46, [58, 62, 65]), (43, [59, 62, 67]), (48, [60, 64, 67])], den=0.7),
+    # Muestras de estilos (2026-12-09): tema propio por muestra
+    "muestra_arena":    dict(lead="marimba", pad="dron",  amb="viento", beat=0.50, bpb=4, ton=69, esc=[0, 2, 3, 5, 7, 8, 10], prog=[(45, [57, 60, 64]), (43, [55, 59, 64]), (41, [57, 60, 65]), (43, [59, 62, 65])], den=0.5),
+    "muestra_estanque": dict(lead="flauta",  pad="folk",  amb="olas",   beat=0.47, bpb=4, ton=74, esc=[0, 2, 4, 7, 9], prog=[(43, [59, 62, 67]), (48, [60, 64, 67]), (45, [57, 60, 64]), (43, [59, 62, 67])], den=0.7),
+    "muestra_af1":      dict(lead="synth",   pad="cosmos", amb=None,    beat=0.46, bpb=4, ton=72, esc=[0, 2, 4, 5, 7, 9, 11], prog=[(48, [60, 64, 67]), (43, [59, 62, 67]), (46, [58, 62, 65]), (45, [57, 60, 64])], den=0.75),
+    "muestra_silencio": dict(lead="piano",   pad="frio",  amb=None,     beat=0.56, bpb=3, ton=64, esc=[0, 2, 3, 5, 7, 8, 10], prog=[(40, [59, 64, 67]), (36, [60, 64, 67]), (38, [57, 60, 64]), (40, [59, 64, 67])], den=0.35),
 }
 ESTILO_FALLBACK = dict(lead="bell", pad="suave", amb=None, beat=0.48, bpb=4,
                        ton=72, esc=[0, 2, 4, 5, 7, 9, 11],
