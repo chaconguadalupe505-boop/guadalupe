@@ -1,0 +1,29 @@
+{
+ "archivo": "crimen4.mp4",
+ "canal": "Crimen Real 60",
+ "estilo_musica": "misterio",
+ "titulo": "El día que robaron la Mona Lisa",
+ "frases": [
+  "El cuadro más famoso del mundo salió del museo caminando bajo el brazo de un empleado, y nadie se dio cuenta hasta el día siguiente.",
+  "Era el veintiuno de agosto de mil novecientos once, en el museo del Louvre de París, cerrado al público porque era lunes.",
+  "Vincenzo Peruggia, un carpintero italiano que había trabajado en el museo, se escondió toda la noche dentro de un armario de escobas.",
+  "Al amanecer descolgó la Mona Lisa, le quitó el marco y la caja protectora, y salió con la tabla escondida bajo su bata blanca.",
+  "La guardó dos años en su pequeño departamento de París, a pocos pasos del museo, mientras la policía buscaba por todo el planeta.",
+  "En mil novecientos trece intentó venderla en Florencia, convencido de que devolvía un tesoro italiano a su patria, y ahí lo atraparon.",
+  "El robo la hizo mundialmente famosa: antes era un cuadro más del Louvre, y las multitudes empezaron a llegar solo para ver su hueco vacío.",
+  "La lección: a veces un crimen crea una leyenda. ¿Y el robo de arte que sigue sin resolverse hoy? En el siguiente."
+ ],
+ "subs": [
+  "Salió bajo el brazo\\nde un empleado.",
+  "Louvre, lunes,\\nmuseo cerrado.",
+  "Se escondió en un\\narmario de escobas.",
+  "La tabla oculta\\nbajo su bata blanca.",
+  "Dos años escondida\\nen París.",
+  "La vendió en Florencia\\ny lo atraparon.",
+  "El robo la hizo\\nmundialmente famosa.",
+  "¿Y el robo aún\\nsin resolver?"
+ ],
+ "id": "crimen4",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

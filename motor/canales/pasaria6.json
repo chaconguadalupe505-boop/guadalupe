@@ -1,0 +1,29 @@
+{
+ "archivo": "pasaria6.mp4",
+ "canal": "¿Qué Pasaría Si…?",
+ "estilo_musica": "tension",
+ "titulo": "¿Qué pasaría si la Luna desapareciera esta noche?",
+ "frases": [
+  "Si la Luna desapareciera esta noche, lo primero no sería el cielo vacío: sería el mar, perdiendo de golpe a su motor principal.",
+  "Las mareas se harían mucho más pequeñas, porque el Sol solo mantendría cerca de un tercio de la fuerza que hoy mueve los océanos.",
+  "Las noches quedarían casi a oscuras, y animales que se guían por la luz lunar, como las tortugas recién nacidas, perderían su brújula.",
+  "Algunos corales que desovan siguiendo el ciclo de la Luna también se desordenarían, y con ellos, buena parte de la vida del arrecife.",
+  "Sin su freno, la Tierra giraría un poco más rápido con el tiempo, y los días se acortarían muy lentamente, siglo tras siglo.",
+  "Pero lo más serio vendría después: la Luna estabiliza la inclinación de nuestro planeta, como una mano firme sujetando un trompo.",
+  "Sin ella, esa inclinación podría vagar durante millones de años, y las estaciones se volverían extremas e impredecibles en todo el mundo.",
+  "La lección: ese faro blanco también es un ancla. ¿Y si en vez de desaparecer, la Luna se acercara?"
+ ],
+ "subs": [
+  "El mar perdería\\Na su motor principal.",
+  "Las mareas quedarían\\Nmucho más pequeñas.",
+  "Noches a oscuras:\\Nlas tortugas, sin brújula.",
+  "Los corales perderían\\Nsu calendario lunar.",
+  "Los días se acortarían\\Nmuy lentamente.",
+  "La Luna estabiliza\\Nla inclinación terrestre.",
+  "Sin ella, las estaciones\\Nserían extremas.",
+  "¿Y si la Luna\\Nse acercara?"
+ ],
+ "id": "pasaria6",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

@@ -1,0 +1,29 @@
+{
+ "archivo": "volcanes4.mp4",
+ "canal": "Volcanes en 60",
+ "estilo_musica": "tension",
+ "titulo": "El volcán que enfrió todo el planeta",
+ "frases": [
+  "Un solo volcán enfrió el planeta entero y le robó el verano a medio mundo: nevó en junio y las cosechas se perdieron en varios continentes.",
+  "Fue el Tambora, en Indonesia, que explotó en mil ochocientos quince en una de las erupciones más grandes de la historia.",
+  "Su columna de ceniza subió decenas de kilómetros, y los gases de azufre llegaron a la estratosfera, sobre las nubes.",
+  "Allí formaron un velo invisible que rodeó la Tierra y reflejó parte de la luz solar al espacio, mes tras mes.",
+  "Con menos sol llegando al suelo, la temperatura del planeta bajó y el año siguiente, mil ochocientos dieciséis, fue el famoso año sin verano.",
+  "Hubo heladas en pleno verano, lluvias eternas y hambre en Europa y Norteamérica, porque el trigo no pudo madurar.",
+  "Y en una casa de Suiza, atrapada por aquel clima horrible, Mary Shelley escribió Frankenstein, la novela de monstruos más famosa del mundo.",
+  "Un volcán lejano cambió el clima, la comida y hasta la literatura. ¿Sabías que una erupción podía enfriar todo el planeta?"
+ ],
+ "subs": [
+  "Un volcán enfrió el planeta\\Ny robó el verano.",
+  "El Tambora explotó\\Nen mil ochocientos quince.",
+  "Los gases de azufre llegaron\\Nhasta la estratosfera.",
+  "Un velo reflejó la luz\\Ndel Sol al espacio.",
+  "Mil ochocientos dieciséis:\\Nel año sin verano.",
+  "Heladas, lluvias eternas\\Ny cosechas perdidas.",
+  "Mary Shelley escribió\\NFrankenstein en ese clima.",
+  "¿Un volcán puede enfriar\\Ntodo el planeta?"
+ ],
+ "id": "volcanes4",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

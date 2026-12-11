@@ -1,0 +1,29 @@
+{
+ "archivo": "universo6.mp4",
+ "canal": "El Universo en 60 Segundos",
+ "estilo_musica": "cosmos",
+ "titulo": "La sonda Parker, la nave que toca el Sol",
+ "frases": [
+  "Hay una nave que vuela a casi setecientos mil kilómetros por hora: es el objeto humano más rápido de la historia.",
+  "Se llama sonda Parker, despegó en dos mil dieciocho y su misión es rozar la corona, la atmósfera exterior del Sol.",
+  "En su acercamiento récord pasó a unos seis millones de kilómetros de la superficie solar, más cerca que ninguna nave.",
+  "Su escudo de carbono, de unos once centímetros, soporta más de mil trescientos grados mientras los instrumentos quedan casi frescos.",
+  "Para llegar, usó la gravedad de Venus una y otra vez, como un tirachinas cósmico que la fue empujando hacia el Sol.",
+  "Y el gran misterio: la corona está a millones de grados, mucho más caliente que la superficie, y nadie sabe bien por qué.",
+  "La sonda mide el viento solar desde dentro, para predecir tormentas que pueden afectar satélites y redes eléctricas en la Tierra.",
+  "Lleva el nombre de Eugene Parker, el científico que predijo ese viento. ¿Te atreverías a viajar en ella?"
+ ],
+ "subs": [
+  "Casi 700 000 km/h:\\Nla nave más rápida.",
+  "La sonda Parker\\Nroza la corona solar.",
+  "A 6 millones de km\\Nde la superficie.",
+  "Escudo de carbono\\Ncontra 1 300 grados.",
+  "Venus la empujó\\Ncomo un tirachinas.",
+  "La corona: millones\\Nde grados. ¿Por qué?",
+  "Mide el viento solar\\Ndesde dentro.",
+  "¿Viajarías\\Nen la Parker?"
+ ],
+ "id": "universo6",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

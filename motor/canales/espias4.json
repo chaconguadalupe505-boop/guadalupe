@@ -1,0 +1,29 @@
+{
+ "archivo": "espias4.mp4",
+ "canal": "Espías en 60",
+ "estilo_musica": "misterio",
+ "titulo": "Mata Hari: la bailarina espía",
+ "frases": [
+  "La bailarina más famosa de París terminó fusilada como espía: su nombre era Mata Hari y su historia sigue llena de misterio.",
+  "En realidad se llamaba Margaretha Zelle, era holandesa y triunfó en Europa con bailes exóticos que llenaban teatros y escandalizaban a la sociedad.",
+  "Cuando estalló la Primera Guerra Mundial, su fama y sus viajes la pusieron en contacto con oficiales y diplomáticos de varios países enemigos.",
+  "Los franceses la reclutaron para espiar, pero también aceptó dinero de agentes alemanes, y ese doble juego la convirtió en sospechosa perfecta.",
+  "Los mensajes alemanes interceptados hablaban de una agente secreta, y los investigadores franceses concluyeron que esa agente era ella, sin dudarlo.",
+  "La juzgaron en París en mil novecientos diecisiete, en un juicio rápido y con pruebas muy débiles, mientras Francia buscaba culpables de la guerra.",
+  "Fue ejecutada ese mismo año, aunque muchos historiadores creen que nunca entregó secretos importantes y que su fama la condenó más que sus actos.",
+  "Mata Hari pasó de estrella de teatro a leyenda del espionaje en pocos años. ¿Crees que fue una espía peligrosa o una víctima?"
+ ],
+ "subs": [
+  "La bailarina de París\\Nfusilada como espía.",
+  "Margaretha Zelle, holandesa,\\Nestrella de bailes exóticos.",
+  "La guerra la acercó a\\Noficiales de países enemigos.",
+  "Francia la reclutó… y aceptó\\Ndinero alemán.",
+  "Mensajes interceptados\\Nla señalaron como agente.",
+  "Juicio rápido en París,\\Ncon pruebas muy débiles.",
+  "Quizá su fama la condenó\\Nmás que sus actos.",
+  "¿Espía peligrosa\\No víctima de la guerra?"
+ ],
+ "id": "espias4",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

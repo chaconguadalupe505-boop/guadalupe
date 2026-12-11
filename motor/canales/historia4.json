@@ -1,0 +1,29 @@
+{
+ "archivo": "historia4.mp4",
+ "canal": "Historia en 60 Segundos",
+ "estilo_musica": "campana",
+ "titulo": "Las pirámides las hicieron trabajadores pagados",
+ "frases": [
+  "Las pirámides de Egipto no las levantaron esclavos, sino trabajadores pagados, con pan, cerveza y hasta carne en su ración diaria.",
+  "Eran campesinos egipcios que, cuando el río Nilo inundaba sus campos, iban a trabajar por turnos en la obra del faraón.",
+  "Junto a la gran pirámide apareció su ciudad: dormitorios, panaderías enormes y hasta un hospital para curar sus huesos rotos.",
+  "Los arqueólogos hallaron sus tumbas pegadas a la pirámide, un honor que jamás se le daría a un esclavo sin nombre.",
+  "Trabajaban en equipos con nombres orgullosos, como los Amigos de Keops, y movían bloques de piedra de varias toneladas.",
+  "Se calcula que entre veinte mil y treinta mil personas levantaron la gran pirámide, bloque a bloque, durante unos veinte años.",
+  "Y el pago era serio: cada día recibían pan y cerveza, y los capataces comían carne de res, un lujo para la época.",
+  "La lección: la maravilla más famosa del mundo fue obra de obreros con sueldo. ¿Y cómo subían los bloques tan alto?"
+ ],
+ "subs": [
+  "No fueron esclavos:\\Nfueron obreros pagados.",
+  "Campesinos por turnos,\\ncuando el Nilo inundaba.",
+  "Su ciudad tenía panaderías\\ny hasta hospital.",
+  "Sus tumbas están pegadas\\na la pirámide.",
+  "Equipos con nombre:\\nlos Amigos de Keops.",
+  "Veinte o treinta mil personas,\\ndurante veinte años.",
+  "El pago: pan, cerveza\\ny hasta carne.",
+  "Obreros con sueldo.\\n¿Y cómo subían los bloques?"
+ ],
+ "id": "historia4",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

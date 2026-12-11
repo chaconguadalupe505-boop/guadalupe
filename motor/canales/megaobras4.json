@@ -1,0 +1,29 @@
+{
+ "archivo": "megaobras4.mp4",
+ "canal": "Megaobras en 60",
+ "estilo_musica": "campana",
+ "titulo": "El puente sobre el mar más largo del mundo",
+ "frases": [
+  "Este puente sobre el mar mide cincuenta y cinco kilómetros: cruzarlo es como atravesar una ciudad flotando sobre las olas.",
+  "Une Hong Kong con Macao y la ciudad de Zhuhai, en China, y se inauguró en dos mil dieciocho tras unos nueve años de construcción.",
+  "No es un solo puente: es un sistema de puentes, islas artificiales y un túnel submarino que cruzan la boca del río Perla.",
+  "Sus pilares gigantes se hunden en el fondo del mar y sostienen una autopista de seis carriles, contra tifones y terremotos.",
+  "En los tramos principales, torres altas y cables de acero ayudan a cargar el tablero, como en los grandes puentes colgantes del mundo.",
+  "Y aquí viene lo increíble: en mitad del recorrido, la autopista se sumerge en un túnel de casi siete kilómetros bajo el agua.",
+  "El túnel existe para que los barcos enormes puedan pasar y para no estorbar a los aviones del aeropuerto cercano de Hong Kong.",
+  "Es una carretera que cruza el mar por encima y por debajo. ¿Te atreverías a manejar cincuenta y cinco kilómetros sobre el océano?"
+ ],
+ "subs": [
+  "Cincuenta y cinco kilómetros\\Nsobre el mar.",
+  "Hong Kong, Macao y Zhuhai,\\Ninaugurado en dos mil dieciocho.",
+  "Puentes, islas artificiales\\Ny un túnel submarino.",
+  "Pilares gigantes contra\\Ntifones y terremotos.",
+  "Torres y cables de acero\\Nsostienen el tablero.",
+  "¡La autopista se sumerge\\Ncasi siete kilómetros!",
+  "El túnel deja pasar barcos\\Ny no estorba aviones.",
+  "¿Manejarías cincuenta y cinco\\Nkilómetros sobre el océano?"
+ ],
+ "id": "megaobras4",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

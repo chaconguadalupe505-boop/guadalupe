@@ -1,0 +1,29 @@
+{
+ "archivo": "zonaf6.mp4",
+ "canal": "Zona Futura",
+ "estilo_musica": "cosmos",
+ "titulo": "Paneles solares en el espacio que envían energía a la Tierra",
+ "frases": [
+  "Un panel solar en el espacio recibe el Sol casi todo el día, sin nubes, sin noche y sin atmósfera que le robe fuerza.",
+  "La idea es poner una planta gigante en órbita, a unos treinta y seis mil kilómetros, girando al mismo ritmo que la Tierra.",
+  "Allí arriba, unos espejos enormes concentran la luz sobre paneles solares, que la convierten en electricidad sin parar, hora tras hora.",
+  "Pero no hay cable hasta tu casa: la energía bajaría como un rayo de microondas invisible, apuntado con precisión a una antena especial.",
+  "En tierra, esa antena, llamada rectena, transformaría las microondas otra vez en electricidad, lista para entrar a la red de tu ciudad.",
+  "Y ya no es solo teoría: en dos mil veintitrés, un prototipo del Instituto de Tecnología de California envió energía desde el espacio y se detectó en tierra.",
+  "El problema es el precio: lanzar una planta así costaría una fortuna, y cada conversión pierde parte de la energía por el camino.",
+  "Si abarata, el Sol nunca se pondrá para tu enchufe. ¿Y tú, confiarías en un rayo invisible bajando del cielo?"
+ ],
+ "subs": [
+  "Sol casi todo el día,\\Nsin nubes ni noche.",
+  "En órbita, a treinta y seis\\Nmil kilómetros de altura.",
+  "Espejos y paneles que\\Nnunca dejan de trabajar.",
+  "La energía baja como\\Nmicroondas invisibles.",
+  "Una rectena la convierte\\Notra vez en electricidad.",
+  "En dos mil veintitrés ya\\Nse logró enviar energía.",
+  "El gran problema:\\Nel precio de lanzarla.",
+  "¿Confiarías en un rayo\\Ninvisible del cielo?"
+ ],
+ "id": "zonaf6",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

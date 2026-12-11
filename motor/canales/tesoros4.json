@@ -1,0 +1,29 @@
+{
+ "archivo": "tesoros4.mp4",
+ "canal": "Tesoros Perdidos en 60",
+ "estilo_musica": "misterio",
+ "titulo": "La Flor de la Mar: el barco hundido más rico",
+ "frases": [
+  "El barco hundido más rico de la historia llevaba tanto oro que, según cuentan, ni siquiera podía navegar bien de lo cargado que iba.",
+  "Se llamaba Flor de la Mar, una carraca portuguesa que en mil quinientos once cargó el botín de la conquista de Malaca, en Asia.",
+  "Su capitán, Alfonso de Albuquerque, llenó las bodegas con oro, joyas, perlas y tesoros de palacios enteros saqueados en la ciudad.",
+  "El barco partió de regreso cargado hasta el límite, pero una tormenta lo empujó contra los arrecifes cerca de la isla de Sumatra.",
+  "Albuquerque sobrevivió agarrado a los restos, pero el tesoro se hundió con el barco y casi toda la tripulación se perdió en el mar.",
+  "Los portugueses volvieron a buscarlo y solo encontraron pedazos del casco: el oro ya estaba bajo la arena y el lodo del fondo.",
+  "Más de quinientos años después, nadie lo ha encontrado, y su valor se estima en miles de millones: sigue dormido bajo el océano.",
+  "La lección: el mayor tesoro del mar sigue sin dueño. ¿Y el galeón español cargado de esmeraldas? En el siguiente."
+ ],
+ "subs": [
+  "Tanto oro que\\ncasi no navegaba.",
+  "Flor de la Mar,\\nmil quinientos once.",
+  "Bodegas llenas de\\noro, joyas y perlas.",
+  "La tormenta lo estrelló\\ncontra los arrecifes.",
+  "El capitán vivió,\\nel tesoro se hundió.",
+  "Solo hallaron\\npedazos del casco.",
+  "Quinientos años\\ny nadie lo encuentra.",
+  "¿Y el galeón de\\nlas esmeraldas?"
+ ],
+ "id": "tesoros4",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

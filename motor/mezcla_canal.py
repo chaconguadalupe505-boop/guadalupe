@@ -69,15 +69,39 @@ def main():
     # 3) mezcla con ducking (parámetros del pipeline original)
     raw = f"{d}/mezcla_v2_raw.wav"
     duck = f"{d}/musica_duck_v2.wav"
-    r = run(["ffmpeg", "-y", "-v", "error",
-             "-i", voz, "-i", f"{d}/musica.wav",
-             "-filter_complex",
-             "[1:a]aresample=48000,volume=%.5f[mus];"
-             "[mus][0:a]sidechaincompress=threshold=0.025:ratio=8:attack=15:release=280[duck0];"
-             "[duck0]asplit=2[duck][duckout];"
-             "[0:a][duck]amix=inputs=2:normalize=0[mix]" % g,
-             "-map", "[mix]", "-t", str(dur), "-ar", "48000", "-ac", "1", raw,
-             "-map", "[duckout]", "-t", str(dur), "-ar", "48000", "-ac", "1", duck])
+    nuevo = bool(cfg.get("nuevo_estandar"))
+    if nuevo:
+        # diseño de sonido: pista SFX sincronizada + bajada de música en el
+        # silencio dramático (antes del dato clave)
+        import sfx_gen
+        sfx = f"{d}/sfx.wav"
+        sfx_gen.generar(sfx, starts, durs, dur,
+                        silencio_antes=cfg.get("silencio_antes", 5))
+        sil_i = cfg.get("silencio_antes", 5)
+        dip_ini = starts[sil_i] - 0.62
+        dip_fin = starts[sil_i] + 0.05
+        r = run(["ffmpeg", "-y", "-v", "error",
+                 "-i", voz, "-i", f"{d}/musica.wav", "-i", sfx,
+                 "-filter_complex",
+                 "[1:a]aresample=48000,volume=%.5f,"
+                 "volume='if(between(t,%.3f,%.3f),0.10,1)':eval=frame[mus];"
+                 "[mus][0:a]sidechaincompress=threshold=0.025:ratio=8:attack=15:release=280[duck0];"
+                 "[duck0]asplit=2[duck][duckout];"
+                 "[2:a]aresample=48000,volume=0.85[sfxv];"
+                 "[0:a][duck][sfxv]amix=inputs=3:normalize=0[mix]"
+                 % (g, dip_ini, dip_fin),
+                 "-map", "[mix]", "-t", str(dur), "-ar", "48000", "-ac", "1", raw,
+                 "-map", "[duckout]", "-t", str(dur), "-ar", "48000", "-ac", "1", duck])
+    else:
+        r = run(["ffmpeg", "-y", "-v", "error",
+                 "-i", voz, "-i", f"{d}/musica.wav",
+                 "-filter_complex",
+                 "[1:a]aresample=48000,volume=%.5f[mus];"
+                 "[mus][0:a]sidechaincompress=threshold=0.025:ratio=8:attack=15:release=280[duck0];"
+                 "[duck0]asplit=2[duck][duckout];"
+                 "[0:a][duck]amix=inputs=2:normalize=0[mix]" % g,
+                 "-map", "[mix]", "-t", str(dur), "-ar", "48000", "-ac", "1", raw,
+                 "-map", "[duckout]", "-t", str(dur), "-ar", "48000", "-ac", "1", duck])
     if r.returncode != 0:
         raise RuntimeError("mezcla: " + r.stderr[-400:])
 
@@ -116,11 +140,45 @@ def main():
             m2 = loudnorm_measure(fin_wav)
 
     # 5) subtítulos .ass
-    ev = []
-    for i in range(8):
-        ini = starts[i]
-        fin_t = dur - 0.5 if i == 7 else starts[i] + durs[i] - 0.05
-        ev.append(f"Dialogue: 0,{ts(ini)},{ts(fin_t)},Frase,,0,0,0,,{cfg['subs'][i]}")
+    if nuevo:
+        # cinéticos palabra por palabra (karaoke \kf): grupos de ~4 palabras,
+        # la palabra que suena se pinta amarilla; tiempos por longitud
+        ev = []
+        for i in range(8):
+            palabras = cfg["frases"][i].split()
+            pesos = [len(p) + 2 for p in palabras]
+            total = sum(pesos)
+            t_pal = []
+            acum = 0.0
+            for p, w in zip(palabras, pesos):
+                t_pal.append((starts[i] + durs[i] * acum / total,
+                              durs[i] * w / total))
+                acum += w
+            grupos, actual = [], []
+            for p, (tp, dp) in zip(palabras, t_pal):
+                if actual and (len(actual) >= 4 or
+                               sum(len(x[0]) for x in actual) + len(p) > 24):
+                    grupos.append(actual); actual = []
+                actual.append((p, tp, dp))
+            if actual:
+                grupos.append(actual)
+            for gr in grupos:
+                ini = gr[0][1]
+                fin_t = gr[-1][1] + gr[-1][2] + 0.06
+                txt = " ".join("{\\kf%d}%s" % (max(8, int(dp * 100)), p)
+                               for p, _, dp in gr)
+                ev.append(f"Dialogue: 0,{ts(ini)},{ts(fin_t)},Cinetico,,0,0,0,,"
+                          "{\\fad(60,40)}" + txt)
+        estilo = ("Style: Cinetico,DejaVu Sans,68,&H0000E5FF,&H00FFFFFF,"
+                  "&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,7,2,2,50,50,175,1")
+    else:
+        ev = []
+        for i in range(8):
+            ini = starts[i]
+            fin_t = dur - 0.5 if i == 7 else starts[i] + durs[i] - 0.05
+            ev.append(f"Dialogue: 0,{ts(ini)},{ts(fin_t)},Frase,,0,0,0,,{cfg['subs'][i]}")
+        estilo = ("Style: Frase,DejaVu Sans,54,&H00FFFFFF,&H00FFFFFF,"
+                  "&H00000000,&H78000000,-1,0,0,0,100,100,0,0,3,16,0,2,60,60,150,1")
     ass = f"""[Script Info]
 Title: {cfg['canal']} {vid} - subtitulos
 ScriptType: v4.00+
@@ -130,7 +188,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Frase,DejaVu Sans,54,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,3,16,0,2,60,60,150,1
+{estilo}
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

@@ -1,0 +1,29 @@
+{
+ "archivo": "musica4.mp4",
+ "canal": "Música en 60",
+ "estilo_musica": "campana",
+ "titulo": "La nota que rompe copas de cristal",
+ "frases": [
+  "Una sola nota, cantada en el tono exacto, puede hacer estallar una copa de cristal sin que nadie la toque siquiera con un dedo.",
+  "El secreto es la resonancia: cada copa tiene una nota propia, su frecuencia natural, como si llevara una campana escondida adentro.",
+  "Si golpeas la copa suavemente con una uña, suena esa nota: es el tono en el que el cristal vibra más a gusto.",
+  "Cuando una voz canta justo esa misma nota, cada vibración empuja a la anterior y el cristal se balancea cada vez más fuerte.",
+  "La copa se deforma tan rápido que ni se ve: sus paredes se abren y se cierran cientos de veces por cada segundo.",
+  "Si la nota se mantiene pura y potente, la vibración supera lo que el cristal aguanta, y la copa estalla en pedazos.",
+  "No sirve cualquier copa: debe ser fina, de cristal de verdad y sin grietas, y la voz necesita volumen y mucha precisión.",
+  "La lección: el sonido también es una fuerza. ¿Y la nota más grave que puede cantar una persona? En el siguiente."
+ ],
+ "subs": [
+  "Una nota exacta\\nrompe el cristal.",
+  "Cada copa tiene\\nsu nota propia.",
+  "Al golpearla suena\\nsu frecuencia natural.",
+  "La voz empuja\\ncada vibración.",
+  "Se deforma cientos\\nde veces por segundo.",
+  "Y la copa\\nestalla en pedazos.",
+  "Cristal fino y voz\\npura y potente.",
+  "¿Y la nota más\\ngrave humana?"
+ ],
+ "id": "musica4",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

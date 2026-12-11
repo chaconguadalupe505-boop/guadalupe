@@ -1,0 +1,29 @@
+{
+ "archivo": "planetaext6.mp4",
+ "canal": "Planeta Extremo",
+ "estilo_musica": "folk",
+ "titulo": "El desierto de Atacama, donde casi nunca llueve",
+ "frases": [
+  "Hay un desierto donde algunas zonas pasan años enteros sin ver una sola gota de lluvia: el Atacama, en el norte de Chile.",
+  "Es el lugar no polar más seco del planeta: en algunas zonas caen apenas unos quince milímetros de agua en todo un año.",
+  "¿Por qué tan seco? La cordillera de los Andes bloquea las nubes de un lado, y la corriente fría de Humboldt las enfría del otro.",
+  "Aun así, cada mañana entra la camanchaca, una niebla costera que avanza despacio y moja las lomas como un río de nubes.",
+  "La gente aprendió a cosechar esa niebla con atrapanieblas: mallas gigantes donde las gotitas se juntan y bajan a un estanque.",
+  "Esa agua sostiene pueblos, cultivos y hasta zorros y plantas que viven donde, en teoría, no debería vivir casi nada.",
+  "Y cuando por fin llueve, ocurre el milagro: el desierto florece, y miles de flores tiñen de colores un suelo que parecía muerto.",
+  "Atacama nos enseña que hasta lo imposible florece con paciencia. ¿Y cuál es el lugar más frío habitado del planeta?"
+ ],
+ "subs": [
+  "Años enteros sin\\Nuna gota de lluvia.",
+  "Apenas quince milímetros\\Nde agua al año.",
+  "Los Andes y Humboldt\\Nbloquean las nubes.",
+  "La camanchaca: un río\\Nde nubes cada mañana.",
+  "Atrapanieblas que cosechan\\Nel agua de la niebla.",
+  "Esa agua sostiene\\Npueblos y animales.",
+  "Cuando llueve, el desierto\\Nse llena de flores.",
+  "¿Y el lugar más frío\\Ndel planeta?"
+ ],
+ "id": "planetaext6",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

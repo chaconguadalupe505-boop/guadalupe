@@ -1,0 +1,29 @@
+{
+ "archivo": "inventos4.mp4",
+ "canal": "Inventos en 60",
+ "estilo_musica": "marimba",
+ "titulo": "El marcapasos nació de un cable equivocado",
+ "frases": [
+  "El marcapasos que hoy salva millones de corazones nació de un error: un ingeniero puso la pieza equivocada en su circuito.",
+  "En mil novecientos cincuenta y seis, Wilson Greatbatch construía un aparato para grabar los latidos del corazón, nada más.",
+  "Pero tomó una resistencia de un millón de ohmios en vez de una de diez mil, y el circuito empezó a pulsar solo.",
+  "Ese pulso eléctrico, regular como un tambor, era justo lo que un corazón enfermo necesitaba para no perder el ritmo.",
+  "Cuatro años después, su invento ya latía dentro del pecho de un paciente, sellado en una cajita con batería.",
+  "El aparato envía impulsos diminutos por un cable fino hasta el corazón, y solo actúa cuando el ritmo se cae.",
+  "Hoy un marcapasos cabe en la palma de la mano, su batería dura más de diez años y millones de personas viven gracias a él.",
+  "La lección: un cable equivocado puede cambiar el mundo, si alguien sabe escuchar el error. ¿Qué otro invento nació de un fallo?"
+ ],
+ "subs": [
+  "Nació de un error:\\nuna pieza equivocada.",
+  "Greatbatch grababa latidos\\nen mil novecientos cincuenta y seis.",
+  "Un millón de ohmios\\nen vez de diez mil.",
+  "El circuito pulsaba solo,\\ncomo un tambor.",
+  "Cuatro años después latía\\ndentro de un paciente.",
+  "Impulsos diminutos por un cable,\\nsolo si el ritmo cae.",
+  "Cabe en la mano y su batería\\ndura más de diez años.",
+  "Escucha el error.\\n¿Otro invento nacido de un fallo?"
+ ],
+ "id": "inventos4",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

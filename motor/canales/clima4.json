@@ -1,0 +1,29 @@
+{
+ "archivo": "clima4.mp4",
+ "canal": "Clima Extremo 60",
+ "estilo_musica": "tension",
+ "titulo": "Cómo nace un tornado paso a paso",
+ "frases": [
+  "Un tornado puede girar a más de trescientos kilómetros por hora, y sin embargo nace de algo tan simple como aire caliente subiendo.",
+  "Todo empieza cuando el aire cálido y húmedo del suelo se encuentra con aire frío y seco que baja desde lo alto.",
+  "El aire caliente sube con fuerza y forma una tormenta gigante, una supercelda, que crece como una torre hasta tocar el cielo.",
+  "Arriba, el viento cambia de dirección y de velocidad con la altura, y ese giro invisible empieza a tumbarse y a rodar.",
+  "La corriente que sube levanta ese rodillo de aire y lo pone de pie: la tormenta entera empieza a girar sobre sí misma.",
+  "En el centro, una columna de aire que baja envuelve el giro y lo estira hacia el suelo, cada vez más fino y rápido.",
+  "Cuando ese embudo toca la tierra, ya es un tornado: levanta polvo, techos y hasta autos como si fueran juguetes.",
+  "La lección: el monstruo nace de un simple choque de aires. ¿Y el tornado más ancho jamás registrado? En el siguiente."
+ ],
+ "subs": [
+  "Más de trescientos\\nkilómetros por hora.",
+  "Aire caliente contra\\naire frío y seco.",
+  "Nace una tormenta\\ngigante: supercelda.",
+  "El viento gira\\ncon la altura.",
+  "La tormenta entera\\ngira sobre sí misma.",
+  "Un embudo baja\\ny se estira.",
+  "Toca la tierra:\\nya es tornado.",
+  "¿Y el tornado\\nmás ancho?"
+ ],
+ "id": "clima4",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

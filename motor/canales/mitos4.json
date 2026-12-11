@@ -1,0 +1,29 @@
+{
+ "archivo": "mitos4.mp4",
+ "canal": "Mitos y Leyendas 60",
+ "estilo_musica": "suave",
+ "titulo": "El laberinto del minotauro existió de verdad",
+ "frases": [
+  "El laberinto del minotauro, ese monstruo mitad hombre y mitad toro, pudo existir de verdad en una isla de Grecia.",
+  "En Creta, el palacio de Cnosos era tan enorme, con cientos de cuartos y pasillos que se cruzan, que parecía un laberinto.",
+  "Quien entraba por primera vez se perdía entre escaleras, patios y almacenes, sin un plano, sin señales y sin nadie que lo guiara para salir de allí.",
+  "Y los toros estaban por todas partes: frescos gigantes, cuernos sagrados y jóvenes valientes que saltaban, literalmente, sobre los cuernos de toros de verdad.",
+  "De ahí pudo nacer el mito: un rey poderoso, un palacio imposible y un toro temible encerrado en su centro.",
+  "El héroe Teseo, cuenta la leyenda, entró con una espada y un hilo de Ariadna para encontrar el camino de vuelta.",
+  "Cuando el arqueólogo Arthur Evans excavó el palacio, hace poco más de un siglo, el mito cobró paredes reales.",
+  "La lección: muchos mitos esconden un lugar verdadero bajo la fantasía. ¿Y la ciudad perdida de la Atlántida?"
+ ],
+ "subs": [
+  "El laberinto del minotauro\\npudo existir en Creta.",
+  "El palacio de Cnosos: cientos\\nde cuartos y pasillos.",
+  "Entrar era perderse\\nentre escaleras y patios.",
+  "Toros por todas partes:\\nfrescos y cuernos sagrados.",
+  "Un rey, un palacio imposible\\ny un toro en el centro.",
+  "Teseo entró con espada\\ny el hilo de Ariadna.",
+  "Evans excavó el palacio\\ny el mito cobró paredes.",
+  "El mito esconde un lugar real.\\n¿Y la Atlántida?"
+ ],
+ "id": "mitos4",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

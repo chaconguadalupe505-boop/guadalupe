@@ -1,0 +1,29 @@
+{
+ "archivo": "bichos4.mp4",
+ "canal": "Bichos en 60",
+ "estilo_musica": "marimba",
+ "titulo": "Las termitas que construyen catedrales de barro",
+ "frases": [
+  "Unas termitas ciegas, del tamaño de una hormiga, construyen torres de barro de hasta nueve metros: catedrales hechas sin ojos ni planos.",
+  "Cada montículo es la casa de millones de termitas, con una reina gigante que pone miles de huevos cada día en su cámara real.",
+  "Las obreras suben granitos de tierra mezclados con saliva, uno a uno, y levantan paredes, túneles y chimeneas como albañiles diminutos.",
+  "Y lo más increíble es el aire acondicionado: las chimeneas dejan salir el aire caliente y meten aire fresco, manteniendo el interior siempre templado.",
+  "Dentro incluso cultivan su propia comida: jardines de hongos que alimentan a toda la colonia, como granjas subterráneas perfectamente organizadas.",
+  "Piénsalo: millones de insectos ciegos, sin un jefe que dé órdenes, levantan una ciudad con ventilación, granjas y guardería, solo siguiendo olores.",
+  "La torre puede durar décadas, más que muchas casas humanas, y si se rompe una pared, las obreras la reparan en cuestión de horas.",
+  "Sin ojos, sin planos y sin arquitecto: pura química y trabajo en equipo. ¿Y las hormigas que cultivan como granjeras? Esas vienen en el siguiente."
+ ],
+ "subs": [
+  "Termitas ciegas, torres\\Nde hasta nueve metros.",
+  "Millones de termitas\\Ny una reina gigante.",
+  "Granito a granito,\\Ncomo albañiles diminutos.",
+  "Chimeneas con aire\\Nacondicionado natural.",
+  "Dentro cultivan hongos:\\Nsus granjas subterráneas.",
+  "Millones de ciegos, sin jefe,\\Nsolo siguiendo olores.",
+  "La torre dura décadas\\Ny se repara en horas.",
+  "¿Y las hormigas granjeras\\Nque cultivan hongos?"
+ ],
+ "id": "bichos4",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

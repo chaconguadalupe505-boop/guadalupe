@@ -1,0 +1,29 @@
+{
+ "archivo": "ano20506.mp4",
+ "canal": "Año 2050",
+ "estilo_musica": "cosmos",
+ "titulo": "Tu gemelo digital irá al médico por ti",
+ "frases": [
+  "Imagina que un clon virtual de tu cuerpo prueba un medicamento nuevo antes que tú, y te avisa si te hará daño.",
+  "Ese es tu gemelo digital: un modelo en la computadora alimentado con tu historial, tus análisis y datos de tu reloj.",
+  "Con él, los médicos podrían simular cómo responde tu corazón a un fármaco, sin arriesgar tu corazón de verdad.",
+  "Ya existen corazones virtuales que ayudan a planear operaciones, probando la cirugía en pantalla antes de tocar al paciente.",
+  "En el futuro, tu gemelo podría vigilarte a diario y detectar cambios pequeños mucho antes de que sientas síntomas.",
+  "Pero hay un precio: ese modelo guardaría los datos más íntimos de tu cuerpo, y protegerlos sería tan vital como la medicina.",
+  "Además, un gemelo digital no es tu cuerpo: si los datos fallan, la simulación también puede equivocarse con mucha confianza.",
+  "La medicina del futuro primero te probará en virtual, con calma. ¿Le confiarías tu salud a tu doble digital?"
+ ],
+ "subs": [
+  "Un clon virtual\\Nprueba tu medicina.",
+  "Tu gemelo digital:\\Ndatos de todo tu cuerpo.",
+  "Simula tu corazón\\Nsin arriesgarlo.",
+  "Ya hay corazones\\Nvirtuales para operar.",
+  "Vigilaría tu salud\\Ntodos los días.",
+  "El precio: tus datos\\Nmás íntimos.",
+  "Si los datos fallan,\\Nla simulación también.",
+  "¿Confiarías en tu\\Ndoble digital?"
+ ],
+ "id": "ano20506",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

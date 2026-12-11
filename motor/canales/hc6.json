@@ -1,0 +1,29 @@
+{
+ "archivo": "hc6.mp4",
+ "canal": "HC Misterios",
+ "estilo_musica": "misterio",
+ "titulo": "El avión que desapareció con 239 personas",
+ "frases": [
+  "Un avión con doscientas treinta y nueve personas despegó de noche, se despidió por radio… y nunca más volvió a hablar.",
+  "Era el vuelo tres siete cero de Malaysia Airlines, que salió de Kuala Lumpur rumbo a Pekín en marzo de dos mil catorce.",
+  "Poco después, el avión giró en dirección contraria, apagó sus señales y cruzó de vuelta sobre Malasia sin decir una palabra.",
+  "Los radares militares lo vieron alejarse hacia el océano Índico, hasta perderse en una de las zonas más vacías del planeta.",
+  "Entonces habló un satélite: el avión siguió enviando pulsos automáticos durante horas, y con ellos se dibujaron dos arcos posibles.",
+  "La búsqueda submarina más grande de la historia peinó el fondo del Índico sur, pero el cuerpo principal del avión no apareció.",
+  "Solo llegaron restos a las playas, como una pieza del ala encontrada en la isla Reunión, que confirmó el final en el océano.",
+  "Diez años después, el misterio sigue abierto. ¿Crees que algún día encontraremos el avión y sabremos qué pasó aquella noche?"
+ ],
+ "subs": [
+  "Doscientas treinta y nueve\\Npersonas a bordo.",
+  "De Kuala Lumpur a Pekín,\\Nen dos mil catorce.",
+  "Giró, apagó señales\\Ny volvió sobre Malasia.",
+  "Se perdió rumbo\\Nal océano Índico.",
+  "Un satélite recibió\\Nsus pulsos durante horas.",
+  "La mayor búsqueda submarina\\Nno lo encontró.",
+  "Restos llegaron a playas\\Ncomo la isla Reunión.",
+  "¿Algún día sabremos\\Nqué pasó?"
+ ],
+ "id": "hc6",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

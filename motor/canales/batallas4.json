@@ -1,0 +1,29 @@
+{
+ "archivo": "batallas4.mp4",
+ "canal": "Batallas en 60",
+ "estilo_musica": "tambor",
+ "titulo": "El ejército que se disparó a sí mismo",
+ "frases": [
+  "Hubo una batalla en la que un ejército entero se disparó a sí mismo durante la noche, sin que el enemigo estuviera siquiera cerca.",
+  "Pasó en mil setecientos ochenta y ocho, en Karansebes, cuando el ejército austríaco acampaba esperando a las tropas del Imperio otomano.",
+  "Un grupo de jinetes cruzó el río, encontró a unos vendedores de aguardiente y compró barriles para brindar lejos del campamento.",
+  "La infantería llegó después, pidió su parte, los jinetes se negaron, y en la pelea alguien disparó un tiro al aire.",
+  "En la oscuridad, un grito de «¡los turcos!» corrió por el campamento, y cada regimiento creyó que el enemigo ya estaba adentro.",
+  "Los soldados dispararon contra sombras que eran sus propios compañeros, la artillería tronó y el emperador casi cae de su caballo huyendo.",
+  "Cuando amaneció, el enemigo real ni había llegado: encontró el campamento vacío, con heridos, cañones abandonados y una vergüenza enorme.",
+  "La lección: el pánico puede vencer a un ejército sin enemigo. ¿Y la batalla que se ganó con un truco de espejos? En el siguiente."
+ ],
+ "subs": [
+  "Se dispararon entre ellos,\\nsin enemigo cerca.",
+  "Karansebes, mil\\nsetecientos ochenta y ocho.",
+  "Jinetes, aguardiente\\ny barriles robados.",
+  "Una pelea y un\\ndisparo al aire.",
+  "«¡Los turcos!»:\\npánico en la noche.",
+  "Dispararon contra\\nsus propios compañeros.",
+  "El enemigo halló\\nel campamento vacío.",
+  "¿Y la batalla de\\nlos espejos?"
+ ],
+ "id": "batallas4",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

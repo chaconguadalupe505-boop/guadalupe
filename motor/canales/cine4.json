@@ -1,0 +1,29 @@
+{
+ "archivo": "cine4.mp4",
+ "canal": "Cine en 60",
+ "estilo_musica": "piano",
+ "titulo": "La película que tardó doce años en filmarse",
+ "frases": [
+  "Hay una película donde el niño crece de verdad frente a la cámara, sin maquillaje ni trucos: tardaron doce años en filmarla.",
+  "Se llama Boyhood, y su director, Richard Linklater, reunía al mismo elenco unos pocos días cada año, desde el año dos mil dos.",
+  "El protagonista, Ellar Coltrane, empezó con seis años y terminó la película con dieciocho, cambiando de voz, de pelo y de tamaño reales.",
+  "Nadie sabía si el proyecto sobreviviría: un actor podía renunciar, enfermar o simplemente crecer y no querer seguir filmando nunca más.",
+  "Cada año escribían escenas nuevas según lo que los actores vivían, así que la historia crecía al mismo ritmo que ellos crecían.",
+  "En total solo filmaron unos treinta y nueve días, repartidos en doce años: la película más paciente de la historia del cine.",
+  "Al estrenarse en dos mil catorce, Patricia Arquette ganó el Óscar interpretando a la madre que también envejeció de verdad en pantalla.",
+  "La lección: a veces el mejor efecto especial es el tiempo. ¿Y la película filmada durante veinte años seguidos? En el siguiente."
+ ],
+ "subs": [
+  "El niño crece\\nde verdad: doce años.",
+  "El mismo elenco,\\nunos días cada año.",
+  "De seis años\\na dieciocho, real.",
+  "Nadie sabía si\\nel proyecto sobreviviría.",
+  "La historia crecía\\ncon los actores.",
+  "Treinta y nueve días\\nen doce años.",
+  "Óscar para la madre\\nque envejeció real.",
+  "¿Y una de veinte\\naños seguidos?"
+ ],
+ "id": "cine4",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

@@ -1,0 +1,29 @@
+{
+ "archivo": "piratas4.mp4",
+ "canal": "Piratas en 60",
+ "estilo_musica": "mar",
+ "titulo": "Los piratas no enterraban tesoros",
+ "frases": [
+  "Los piratas casi nunca enterraban cofres de oro: ese mapa con equis roja es invento de las novelas.",
+  "La idea se hizo famosa con La isla del tesoro, publicada en mil ochocientos ochenta y tres, mucho después de la época pirata.",
+  "En la vida real, el botín se repartía entre la tripulación según reglas firmadas, y cada marinero recibía su parte al capturar un barco.",
+  "Además, casi nunca robaban cofres de monedas: lo valioso era la carga, como telas, comida, ron y herramientas, que vendían en puerto.",
+  "Y guardarlo bajo tierra era un pésimo plan: podían morir en el siguiente combate, ser capturados o simplemente no volver jamás a esa isla.",
+  "El caso famoso es el capitán Kidd, que sí enterró un botín pequeño en una isla de Nueva York, pero lo encontraron casi enseguida.",
+  "El resto del dinero se gastaba rápido en comida, bebida y reparaciones del barco, porque su vida solía ser corta y peligrosa.",
+  "Así que el tesoro enterrado es un mito precioso, pero mito al fin. ¿Tú dónde esconderías un botín si fueras pirata?"
+ ],
+ "subs": [
+  "Casi nunca enterraban\\Ncofres de oro.",
+  "La isla del tesoro hizo\\Nfamoso ese mito.",
+  "El botín se repartía\\Nentre la tripulación.",
+  "Robaban carga: telas,\\Ncomida, ron y herramientas.",
+  "Enterrarlo era un pésimo\\Nplan para un pirata.",
+  "El capitán Kidd sí enterró\\Nuno… y lo hallaron pronto.",
+  "Gastaban el dinero rápido:\\Nsu vida era corta.",
+  "¿Dónde esconderías tú\\Nun botín pirata?"
+ ],
+ "id": "piratas4",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

@@ -1,0 +1,29 @@
+{
+ "archivo": "laboratorio4.mp4",
+ "canal": "Laboratorio en 60",
+ "estilo_musica": "cosmos",
+ "titulo": "Cómo se clonó a la oveja Dolly",
+ "frases": [
+  "En mil novecientos noventa y seis, unos científicos copiaron una oveja desde una sola célula: así nació Dolly, el primer mamífero clonado de un adulto.",
+  "Todo ocurrió en el instituto Roslin, en Escocia, donde el equipo de Ian Wilmut trabajaba con células de ubre de una oveja adulta.",
+  "El truco fue este: tomaron un óvulo, le quitaron su núcleo, y en su lugar metieron el núcleo de la célula adulta.",
+  "Luego, una pequeña descarga eléctrica fusionó las dos piezas y engañó a la célula para que empezara a dividirse como un embrión.",
+  "Pero fue durísimo: de doscientos setenta y siete intentos salieron veintinueve embriones, y de todos ellos nació un solo cordero: Dolly.",
+  "El cinco de julio de mil novecientos noventa y seis, Dolly llegó al mundo idéntica a la oveja adulta de la que salió su célula.",
+  "Su nombre fue un guiño a la cantante Dolly Parton, porque la célula original venía de una glándula mamaria, y el chiste era inevitable.",
+  "Dolly demostró que una célula adulta guarda el manual completo para hacer un animal. ¿Y clonar un mamut? Eso viene en el siguiente."
+ ],
+ "subs": [
+  "1996: copiaron una oveja\\Ndesde una sola célula.",
+  "En Escocia, con células\\Nde la ubre de una adulta.",
+  "Óvulo sin núcleo,\\Ny dentro, el núcleo adulto.",
+  "Una descarga eléctrica\\Nlo fusionó todo.",
+  "277 intentos, 29 embriones…\\Ny un solo cordero.",
+  "El 5 de julio de 1996\\Nnació Dolly, idéntica.",
+  "Su nombre, un guiño\\Na Dolly Parton.",
+  "¿Y clonar un mamut\\Nde la Edad de Hielo?"
+ ],
+ "id": "laboratorio4",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

@@ -1,0 +1,29 @@
+{
+ "archivo": "aviones4.mp4",
+ "canal": "Aviones en 60",
+ "estilo_musica": "cosmos",
+ "titulo": "Cómo vuela un avión: el ala por dentro",
+ "frases": [
+  "Un ala de avión puede levantar cientos de toneladas sin batirse como un pájaro: su secreto es su forma.",
+  "Si la cortas, verás un perfil curvo por arriba y más plano por abajo, para que el aire pase de forma especial.",
+  "Al avanzar, el ala empuja el aire hacia abajo y el aire responde empujándola hacia arriba: esa fuerza que la sostiene se llama sustentación.",
+  "Además, el aire sobre la parte curva se mueve más rápido y presiona menos, mientras el de abajo empuja con más fuerza hacia arriba.",
+  "Por dentro, el ala es una caja hueca reforzada con largueros y costillas de metal, y en ese espacio guarda gran parte del combustible.",
+  "Al despegar y aterrizar, unas piezas llamadas flaps se despliegan hacia atrás y hacia abajo para dar más sustentación a poca velocidad.",
+  "En las puntas, las aletas verticales reducen los remolinos que frenan al avión, ahorrando combustible en cada viaje.",
+  "El ala es, a la vez, motor de sustentación, tanque y esqueleto. ¿Sabías que el combustible viaja dentro de las alas?"
+ ],
+ "subs": [
+  "Un ala levanta cientos\\Nde toneladas sin batirse.",
+  "Perfil curvo por arriba,\\Nmás plano por abajo.",
+  "Empuja aire hacia abajo;\\Nel aire la empuja arriba.",
+  "Arriba presiona menos,\\Nabajo empuja más.",
+  "Por dentro: largueros, costillas\\Ny el combustible.",
+  "Los flaps se despliegan\\Npara despegar y aterrizar.",
+  "Las aletas de punta\\Nreducen los remolinos.",
+  "¿Sabías que el combustible\\Nviaja en las alas?"
+ ],
+ "id": "aviones4",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

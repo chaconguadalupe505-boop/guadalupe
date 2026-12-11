@@ -1,0 +1,29 @@
+{
+ "archivo": "ciencialoca4.mp4",
+ "canal": "Ciencia Loca 60",
+ "estilo_musica": "misterio",
+ "titulo": "Newton se metió una aguja en el ojo por ciencia",
+ "frases": [
+  "Isaac Newton se metió una aguja entre el ojo y el hueso, solo para ver qué colores aparecían en su visión.",
+  "El genio de la gravedad era joven, curioso y peligrosamente valiente, usando su propio cuerpo como si fuera un laboratorio viviente y sin testigos.",
+  "Con una varilla fina presionó la parte trasera de su ojo, y anotó con una calma asombrosa los círculos de colores que veía aparecer y girar.",
+  "Quería comprobar si la luz y el color nacían en el ojo mismo, o si venían de fuera, del mundo.",
+  "También se encerró a mirar el Sol reflejado en un espejo, hasta ver manchas flotando durante días enteros.",
+  "Por suerte no se quedó ciego: sus experimentos ayudaron a explicar cómo vemos los colores del arcoíris.",
+  "Pero ojo: lo que Newton hizo es peligrosísimo, y hoy ningún científico serio se arriesgaría así por un dato.",
+  "La lección: la curiosidad mueve al mundo, pero tu ojo no es un laboratorio. ¿Qué experimento loco hizo otro genio?"
+ ],
+ "subs": [
+  "Una aguja entre el ojo\\ny el hueso, por ciencia.",
+  "Joven, curioso y valiente\\ncon su propio cuerpo.",
+  "Presionó su ojo y anotó\\nlos círculos de colores.",
+  "¿El color nace en el ojo\\no viene de fuera?",
+  "Miró el Sol en un espejo\\nhasta ver manchas por días.",
+  "No se quedó ciego y explicó\\nlos colores del arcoíris.",
+  "Peligrosísimo: hoy nadie\\nse arriesgaría así.",
+  "Tu ojo no es un laboratorio.\\n¿Otro experimento loco?"
+ ],
+ "id": "ciencialoca4",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

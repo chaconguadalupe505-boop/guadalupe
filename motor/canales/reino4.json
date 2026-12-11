@@ -1,0 +1,29 @@
+{
+ "archivo": "reino4.mp4",
+ "canal": "Reino Animal 60 TV",
+ "estilo_musica": "folk",
+ "titulo": "Los elefantes se hablan con vibraciones en el suelo",
+ "frases": [
+  "Los elefantes se hablan a kilómetros de distancia sin hacer ruido: se envían mensajes vibrando la tierra bajo sus patas.",
+  "Su llamada es tan grave que tu oído casi no la capta, pero el suelo la transporta como una onda silenciosa.",
+  "Para escuchar, el elefante apoya la trompa en la tierra y levanta una pata, sintiendo el temblor con todo el cuerpo.",
+  "Sus patas tienen almohadillas sensibles que detectan la vibración y la mandan al cerebro, como un teléfono enterrado.",
+  "Así, una manada avisa a otra de un peligro, de agua cercana o de que es hora de reunirse en la sabana.",
+  "El mensaje puede viajar varios kilómetros por el suelo, mucho más lejos que cualquier grito en el aire caliente.",
+  "La científica Katy Payne lo descubrió en un zoológico, al sentir un temblor raro en el pecho junto a los elefantes.",
+  "La lección: la tierra también es un teléfono, y los elefantes lo usan desde siempre. ¿Qué se dicen las ballenas bajo el mar?"
+ ],
+ "subs": [
+  "Se hablan vibrando\\nla tierra bajo sus patas.",
+  "Una llamada tan grave\\nque casi no la oyes.",
+  "Trompa en la tierra\\ny una pata levantada.",
+  "Almohadillas sensibles,\\ncomo un teléfono enterrado.",
+  "Avisan peligro, agua\\no reunión de la manada.",
+  "El mensaje viaja kilómetros\\npor el suelo.",
+  "Katy Payne lo sintió\\nen su propio pecho.",
+  "La tierra es un teléfono.\\n¿Y las ballenas bajo el mar?"
+ ],
+ "id": "reino4",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

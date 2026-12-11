@@ -1,0 +1,29 @@
+{
+ "archivo": "venenos4.mp4",
+ "canal": "Venenos en 60",
+ "estilo_musica": "tension",
+ "titulo": "El pulpo de anillos azules: pequeño y mortal",
+ "frases": [
+  "Cabe en la palma de tu mano, pero su veneno bastaría para matar a veintiséis adultos: es el pulpo de anillos azules, y no tiene antídoto.",
+  "Vive tranquilo entre las rocas de las pozas de marea del Pacífico, del tamaño de una pelota de golf, casi invisible.",
+  "Pero si lo molestas, su piel marrón se enciende de golpe: aparecen anillos azules brillantes, una señal de aviso que dice «aléjate».",
+  "Su mordida es casi indolora, con un pico escondido entre los brazos, y por eso muchas víctimas ni notan el ataque.",
+  "Dentro lleva tetrodotoxina, la misma del pez globo, que bloquea los nervios: primero hormigueo, luego parálisis, y al final no puedes respirar.",
+  "Y aquí viene lo aterrador: la víctima puede quedar totalmente paralizada, pero consciente, escuchando todo sin poder moverse ni pedir ayuda.",
+  "La única salvación es respirar por ella, con ayuda médica, hasta que el veneno se vaya solo del cuerpo, horas después.",
+  "La lección: si ves anillos azules brillando, ni lo toques ni lo acerques. ¿Y la medusa que casi no se ve? Esa viene en el siguiente."
+ ],
+ "subs": [
+  "Cabe en tu mano…\\Ny puede matar a 26 adultos.",
+  "Del tamaño de una pelota\\Nde golf, casi invisible.",
+  "Si lo molestas, se encienden\\Nsus anillos azules.",
+  "Su mordida casi no duele:\\Nni notas el ataque.",
+  "Tetrodotoxina: bloquea\\Nlos nervios y paraliza.",
+  "Paralizado…\\Npero consciente de todo.",
+  "Solo salva respirar\\Npor la víctima, con ayuda.",
+  "Ni lo toques.\\N¿Y la medusa invisible?"
+ ],
+ "id": "venenos4",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

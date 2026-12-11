@@ -1,0 +1,29 @@
+{
+ "archivo": "planetac6.mp4",
+ "canal": "Planeta Curioso 60",
+ "estilo_musica": "marimba",
+ "titulo": "El axolote que regenera su corazón y su cerebro",
+ "frases": [
+  "Hay un animal que puede perder una pata… y le vuelve a crecer completa, con huesos, músculos y hasta dedos nuevos.",
+  "Es el axolote, una salamandra de México que conserva sus branquias de bebé toda la vida, como si nunca quisiera crecer.",
+  "Si pierde la cola, la reconstruye; si se daña la piel, la repara sin dejar cicatriz, como si la herida nunca hubiera existido.",
+  "Su secreto está en sus células: al herirse, vuelven a un estado joven y reconstruyen la parte perdida pieza por pieza.",
+  "Lo más increíble es que también regenera partes de órganos vitales, algo que para nosotros sería imposible sin un trasplante.",
+  "Puede reparar trozos de su corazón y de su cerebro, y seguir nadando tranquilo en los canales de Xochimilco, su casa.",
+  "Pero su superpoder no lo salva de nosotros: en estado silvestre está en peligro crítico por la contaminación y la pérdida de su hogar.",
+  "Cuidarlo es cuidar una biblioteca viva de regeneración. ¿Y qué otro animal puede volver a ser joven cuando envejece?"
+ ],
+ "subs": [
+  "Pierde una pata…\\Ny le crece completa.",
+  "El axolote conserva sus\\Nbranquias de bebé.",
+  "Repara su piel\\NSin dejar cicatriz.",
+  "Sus células vuelven\\NA un estado joven.",
+  "Regenera partes de\\Nórganos vitales.",
+  "Repara su corazón\\Ny su cerebro.",
+  "En peligro crítico\\Nen Xochimilco.",
+  "¿Y qué animal vuelve\\Na ser joven?"
+ ],
+ "id": "planetac6",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

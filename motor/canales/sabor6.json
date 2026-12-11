@@ -1,0 +1,29 @@
+{
+ "archivo": "sabor6.mp4",
+ "canal": "Sabor Imposible",
+ "estilo_musica": "folk",
+ "titulo": "El surströmming: la lata de pescado que puede explotar",
+ "frases": [
+  "Existe una lata de pescado tan potente que conviene abrirla al aire libre… o incluso bajo el agua.",
+  "Es el surströmming, arenque del mar Báltico fermentado en Suecia, famoso por un olor que espanta a casi todo el mundo.",
+  "La fermentación no se detiene dentro de la lata: las bacterias siguen trabajando y producen gases que inflan el metal.",
+  "Por eso las latas se abomban como globos, y si se calientan o se golpean, pueden reventar y bañar todo de salmuera.",
+  "Pero no es pescado podrido: es una fermentación controlada con sal, parecida en espíritu a la del queso o el yogur.",
+  "En Suecia se come en verano, sobre pan fino con papa, cebolla y crema agria, y para muchos es una fiesta.",
+  "El truco de los valientes: abrirla lejos de la casa, porque el olor se queda en la ropa, las paredes y la memoria.",
+  "Un manjar para unos, una bomba de olor para otros. ¿Te atreverías a probarlo o saldrías corriendo?"
+ ],
+ "subs": [
+  "Ábrela al aire libre…\\No bajo el agua.",
+  "Surströmming: arenque\\Nfermentado de Suecia.",
+  "La fermentación sigue\\Ny produce gases.",
+  "La lata se infla\\Ny puede reventar.",
+  "No está podrido:\\Nes fermentación con sal.",
+  "Se come con pan,\\Npapa y cebolla.",
+  "El olor se queda\\Nen todo.",
+  "¿Lo probarías\\No saldrías corriendo?"
+ ],
+ "id": "sabor6",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

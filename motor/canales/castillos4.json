@@ -1,0 +1,29 @@
+{
+ "archivo": "castillos4.mp4",
+ "canal": "Castillos en 60",
+ "estilo_musica": "campana",
+ "titulo": "Himeji: el castillo garza blanca de Japón",
+ "frases": [
+  "Parece una garza blanca a punto de despegar, pero es una fortaleza que nadie logró tomar jamás: el castillo de Himeji, en Japón.",
+  "Su torre principal se alza cuarenta y seis metros, con cinco pisos visibles y un sexto escondido que no se ve desde fuera.",
+  "Sus muros blancos no son solo bonitos: están recubiertos de yeso para resistir el fuego, el gran enemigo de los castillos de madera.",
+  "Y entrar era una trampa: el camino gira y se estrecha como un laberinto, para que el enemigo se perdiera bajo las flechas.",
+  "Las paredes están llenas de troneras de formas distintas, cada una pensada para disparar flechas o armas de fuego sin exponerse.",
+  "Por encima de las puertas había trampas para dejar caer piedras y aceite caliente sobre quien lograra llegar hasta allí abajo.",
+  "Lo increíble: sobrevivió a terremotos, a la guerra y hasta a los bombardeos, y hoy es patrimonio mundial y tesoro nacional de Japón.",
+  "Una garza hermosa con garras de fortaleza. ¿Y el castillo construido sobre una isla en el mar? Ese viene en el siguiente."
+ ],
+ "subs": [
+  "Una garza blanca…\\Nque nadie logró tomar.",
+  "46 metros, cinco pisos\\Ny uno escondido.",
+  "Muros blancos de yeso:\\Nescudo contra el fuego.",
+  "El camino es un laberinto\\Npara perder al enemigo.",
+  "Troneras de formas distintas\\Npara disparar sin exponerse.",
+  "Trampas de piedras\\Nsobre las puertas.",
+  "Sobrevivió a terremotos\\Ny bombardeos.",
+  "¿Y el castillo sobre\\Nuna isla en el mar?"
+ ],
+ "id": "castillos4",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

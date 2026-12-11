@@ -1,0 +1,29 @@
+{
+ "archivo": "comidamundo4.mp4",
+ "canal": "Comida del Mundo 60",
+ "estilo_musica": "alegre",
+ "titulo": "El ceviche: cocinar sin fuego, solo con limón",
+ "frases": [
+  "En Perú se cocina pescado sin encender ni una sola llama: solo con jugo de limón, sal y mucha paciencia.",
+  "Es el ceviche: trozos de pescado fresco bañados en limón, con cebolla morada, ají picante y hierbas del huerto.",
+  "El ácido del limón transforma el pescado por dentro: la carne se vuelve blanca y firme, como si hubiera pasado por fuego.",
+  "Ese jugo sabroso que queda en el plato tiene nombre propio, leche de tigre, y muchos lo toman como un remedio.",
+  "Se sirve con camote dulce y choclo tierno, que apagan el picante y equilibran cada bocado de mar frío.",
+  "Pero cuidado: el limón no mata todos los microbios, así que el pescado debe ser fresquísimo y de confianza total.",
+  "El ceviche es tan importante en Perú que su cocina fue reconocida como patrimonio de la humanidad por la Unesco.",
+  "La lección: cocinar también es química, y un limón puede hacer el trabajo del fuego. ¿Qué plato se cocina bajo tierra?"
+ ],
+ "subs": [
+  "Pescado cocinado sin fuego,\\nsolo con limón.",
+  "Cebolla morada, ají picante\\ny hierbas del huerto.",
+  "El ácido vuelve la carne\\nblanca y firme.",
+  "El jugo se llama\\nleche de tigre.",
+  "Camote dulce y choclo tierno\\ncontra el picante.",
+  "El limón no mata todo:\\npescado fresquísimo.",
+  "Patrimonio de la humanidad\\nsegún la Unesco.",
+  "Cocinar también es química.\\n¿Un plato bajo tierra?"
+ ],
+ "id": "comidamundo4",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

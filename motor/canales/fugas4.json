@@ -1,0 +1,29 @@
+{
+ "archivo": "fugas4.mp4",
+ "canal": "Fugas en 60",
+ "estilo_musica": "mar",
+ "titulo": "La fuga en globo sobre el Muro de Berlín",
+ "frases": [
+  "Dos familias cosieron un globo gigante en secreto y volaron sobre el Muro de Berlín con ocho personas a bordo, niños incluidos.",
+  "Era mil novecientos setenta y nueve, y en Alemania Oriental salir del país estaba prohibido: el muro y los guardias lo impedían todo.",
+  "Peter Strelzyk y Günter Wetzel, dos amigos sin experiencia en globos, calcularon todo leyendo libros y cosiendo tela en un sótano.",
+  "El primer intento falló: el globo cayó antes de cruzar, y tuvieron que huir a pie dejando pruebas que la policía encontró.",
+  "Con la policía pisándoles los talones, cosieron un globo nuevo, más grande, con tela comprada en tiendas distintas para no levantar sospechas.",
+  "La noche del dieciséis de septiembre de mil novecientos setenta y nueve despegaron, subieron a dos mil metros y cruzaron en veintiocho minutos.",
+  "Aterrizaron de golpe en un bosque del lado occidental, vivos y libres: los niños ni sabían que habían escapado de un país.",
+  "Un globo de tela contra un muro de hormigón… y ganó la tela. ¿Y el túnel bajo el muro? Ese viene en el siguiente."
+ ],
+ "subs": [
+  "Cosieron un globo y volaron\\Nsobre el Muro de Berlín.",
+  "1979: salir del país\\Nestaba prohibido.",
+  "Sin experiencia: libros,\\Ncálculos y tela en un sótano.",
+  "El primer intento falló\\Ny la policía halló pruebas.",
+  "Cosieron otro globo, mayor,\\Ncomprando tela sin sospechas.",
+  "16 de septiembre: 2.000 metros\\Ny 28 minutos de vuelo.",
+  "Aterrizaron en un bosque,\\Nvivos y libres.",
+  "¿Y el túnel cavado\\Nbajo el muro?"
+ ],
+ "id": "fugas4",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

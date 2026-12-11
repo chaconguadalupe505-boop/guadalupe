@@ -1,0 +1,29 @@
+{
+ "archivo": "islas4.mp4",
+ "canal": "Islas en 60",
+ "estilo_musica": "folk",
+ "titulo": "La isla que cambia de país cada seis meses",
+ "frases": [
+  "Hay una isla que cambia de país cada seis meses: medio año es de España y medio año es de Francia, sin mover ni una piedra.",
+  "Se llama isla de los Faisanes, está en el río Bidasoa, entre Irún y Hendaya, y mide apenas doscientos metros de largo.",
+  "Todo empezó en mil seiscientos cincuenta y nueve, cuando España y Francia firmaron allí un tratado de paz y no supieron de quién era.",
+  "La solución fue salomónica: compartirla. Desde entonces, los dos países se turnan la isla como quien se turna un coche familiar.",
+  "De febrero a julio la cuida España, y de agosto a enero la cuida Francia, con comandantes navales que se pasan el testigo.",
+  "Pero ojo: nadie puede vivir allí ni visitarla libremente; es una isla sin habitantes, cerrada al público, solo con árboles y una piedra conmemorativa.",
+  "Y así lleva más de tres siglos y medio: el condominio internacional más antiguo del mundo, funcionando sin una sola discusión.",
+  "Una isla, dos banderas y cero vecinos. ¿Y la isla que apareció de la nada en el mar? Esa viene en el siguiente."
+ ],
+ "subs": [
+  "Cambia de país\\Ncada seis meses.",
+  "Isla de los Faisanes,\\Nen el río Bidasoa.",
+  "En 1659 firmaron la paz\\Ny no supieron de quién era.",
+  "La solución: compartirla\\Npor turnos, como un coche.",
+  "España, de febrero a julio;\\NFrancia, de agosto a enero.",
+  "Sin habitantes y cerrada:\\Nnadie puede visitarla.",
+  "Más de tres siglos y medio\\Nsin una sola discusión.",
+  "¿Y la isla que apareció\\Nde la nada en el mar?"
+ ],
+ "id": "islas4",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

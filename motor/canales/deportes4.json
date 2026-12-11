@@ -1,0 +1,29 @@
+{
+ "archivo": "deportes4.mp4",
+ "canal": "Deportes en 60",
+ "estilo_musica": "alegre",
+ "titulo": "El diez perfecto de Nadia Comăneci",
+ "frases": [
+  "Una niña de catorce años hizo lo imposible en los Juegos Olímpicos: el primer diez perfecto de la gimnasia.",
+  "Era Nadia Comaneci, de Rumanía, en Montreal, en mil novecientos setenta y seis, sobre las barras asimétricas, ante un estadio entero conteniendo la respiración.",
+  "Su rutina fue tan limpia, tan precisa, que los jueces no encontraron ni un solo error, ni una sola décima, para descontarle puntos en la nota.",
+  "Pero el marcador electrónico no estaba preparado: solo tenía tres dígitos, así que mostró un uno con dos ceros.",
+  "El público tardó en entenderlo: ese uno no era un castigo, era un diez que no cabía en la pantalla.",
+  "Nadia repitió la hazaña seis veces más en esos Juegos y se llevó tres medallas de oro para su país.",
+  "Antes de ella, el diez perfecto era solo un sueño de los libros; después, las gimnastas tuvieron que reinventarse.",
+  "La lección: a veces la perfección llega antes que la tecnología para mostrarla. ¿Quién fue el atleta más joven en ganar un oro?"
+ ],
+ "subs": [
+  "Catorce años y el primer\\ndiez perfecto de la gimnasia.",
+  "Nadia Comaneci, Montreal,\\nmil novecientos setenta y seis.",
+  "Los jueces no hallaron\\nni un solo error.",
+  "El marcador solo tenía\\ntres dígitos: mostró 1.00.",
+  "Ese uno era un diez\\nque no cabía en pantalla.",
+  "Seis dieces más y tres oros\\nen los mismos Juegos.",
+  "El diez era un sueño;\\ndespués, todo cambió.",
+  "La perfección llegó antes.\\n¿El oro más joven de la historia?"
+ ],
+ "id": "deportes4",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

@@ -1,0 +1,29 @@
+{
+ "archivo": "mente6.mp4",
+ "canal": "Mente en 20 Segundos",
+ "estilo_musica": "suave",
+ "titulo": "Saber poco y creerte experto: el efecto Dunning-Kruger",
+ "frases": [
+  "Cuanto menos sabes de un tema, más fácil es creerte un experto: tu cerebro ni siquiera ve lo que le falta.",
+  "En mil novecientos noventa y nueve, dos psicólogos de la Universidad de Cornell pusieron a prueba esta idea con estudiantes.",
+  "Los que peor salieron en lógica y gramática creían estar muy por encima del promedio, aunque sus notas decían lo contrario.",
+  "El problema no es ser tonto: para reconocer un error necesitas justamente el conocimiento que todavía no tienes.",
+  "En cambio, los expertos suelen dudar más, porque conocen los matices, las excepciones y todo lo que puede salir mal.",
+  "Por eso, la confianza ruidosa no siempre es señal de saber: a veces es solo señal de no haber visto el mapa completo.",
+  "La cura es pedir retroalimentación, comparar tu respuesta con la de otros y estudiar justo lo que creías dominar.",
+  "La lección: si algo te parece facilísimo al primer intento, sospecha. ¿En qué tema podrías estar en esa cima?"
+ ],
+ "subs": [
+  "Saber poco…\\Ny creerte experto.",
+  "Cornell lo puso\\Na prueba en 1999.",
+  "Los peores creían\\Nestar sobre el promedio.",
+  "Sin conocimiento\\Nno ves tu error.",
+  "El experto duda:\\Nconoce los matices.",
+  "Confianza ruidosa\\Nno es saber.",
+  "La cura: feedback\\Ny estudiar más.",
+  "Si parece facilísimo,\\Nsospecha. ¿Te pasa?"
+ ],
+ "id": "mente6",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

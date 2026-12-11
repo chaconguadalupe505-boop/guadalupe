@@ -1,0 +1,29 @@
+{
+ "archivo": "dinos4.mp4",
+ "canal": "Dinosaurios en 60",
+ "estilo_musica": "folk",
+ "titulo": "Los pájaros son dinosaurios con plumas",
+ "frases": [
+  "La paloma que ves en la plaza es un dinosaurio vivo: los pájaros no descienden de los dinosaurios, son dinosaurios con plumas.",
+  "Todo empezó con pequeños dinosaurios carnívoros de dos patas, parientes del tiranosaurio, que ya llevaban plumas mucho antes de poder volar.",
+  "Las plumas primero servían para abrigarse y lucirse, como un traje de colores, y solo después se convirtieron en alas de verdad.",
+  "El arqueópterix, de hace unos ciento cincuenta millones de años, tenía plumas y alas, pero también dientes, garras y una cola larga de hueso.",
+  "Los pájaros de hoy guardan las pistas: huesos huecos, tres dedos en la pata, y una horquilla en el pecho igual que sus ancestros.",
+  "Hasta ponen huevos y empollan como hacían algunos dinosaurios, que se sentaban sobre sus nidos para protegerlos con los brazos emplumados.",
+  "Cuando el asteroide acabó con los dinosaurios gigantes, los pequeños emplumados sobrevivieron, y hoy hay más de once mil especies de pájaros.",
+  "La lección: el dinosaurio no se extinguió, aprendió a volar. ¿Y el dinosaurio con plumas de colores de arcoíris? En el siguiente."
+ ],
+ "subs": [
+  "La paloma es un\\ndinosaurio vivo.",
+  "Parientes del tiranosaurio,\\nya con plumas.",
+  "Primero abrigo y lujo,\\ndespués alas.",
+  "Arqueópterix: plumas,\\ndientes y garras.",
+  "Huesos huecos y\\nhorquilla en el pecho.",
+  "Empollan como sus\\nancestros dinosaurios.",
+  "Once mil especies\\nsobrevivieron volando.",
+  "¿Y el de plumas\\nde arcoíris?"
+ ],
+ "id": "dinos4",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

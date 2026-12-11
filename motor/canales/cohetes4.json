@@ -1,0 +1,29 @@
+{
+ "archivo": "cohetes4.mp4",
+ "canal": "Cohetes en 60",
+ "estilo_musica": "cosmos",
+ "titulo": "Starship: el cohete más grande jamás construido",
+ "frases": [
+  "Este cohete mide unos ciento veintiún metros, como un edificio de cuarenta pisos, el más grande jamás construido.",
+  "Se llama Starship, lo fabrica la empresa SpaceX y está hecho de acero inoxidable, el material brillante de muchos utensilios de cocina.",
+  "En realidad son dos naves en una: abajo va el propulsor Super Heavy y arriba la nave Starship, donde viajarían la carga o los astronautas.",
+  "Solo el propulsor lleva treinta y tres motores Raptor que queman metano y oxígeno líquido, una combinación pensada para repostar incluso en Marte.",
+  "La gran idea es reutilizarlo todo: que todo regrese, aterrice y vuelva a volar, como un avión.",
+  "Para atrapar al propulsor que regresa, SpaceX construyó una torre gigante con brazos mecánicos que lo agarran en el aire, sin patas de aterrizaje.",
+  "Y funcionó: en dos mil veinticuatro, la torre atrapó al propulsor gigante al volver del espacio, algo que nunca se había hecho antes.",
+  "Starship quiere llevar personas a la Luna y algún día a Marte. ¿Te subirías al cohete más grande del mundo?"
+ ],
+ "subs": [
+  "Ciento veintiún metros:\\Nel cohete más grande.",
+  "Starship, de SpaceX,\\Nhecho de acero inoxidable.",
+  "Dos naves en una:\\NSuper Heavy y Starship.",
+  "Treinta y tres motores Raptor\\Nde metano y oxígeno.",
+  "Todo reutilizable,\\Ncomo un avión.",
+  "Una torre con brazos lo\\Natrapa en el aire.",
+  "En dos mil veinticuatro\\Nla torre lo atrapó.",
+  "¿Te subirías al cohete\\Nmás grande del mundo?"
+ ],
+ "id": "cohetes4",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

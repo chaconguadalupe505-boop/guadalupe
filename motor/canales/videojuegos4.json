@@ -1,0 +1,29 @@
+{
+ "archivo": "videojuegos4.mp4",
+ "canal": "Videojuegos en 60",
+ "estilo_musica": "synth",
+ "titulo": "El primer videojuego de la historia es de 1958",
+ "frases": [
+  "El primer videojuego de la historia no tenía pantalla de colores ni consola: era un punto de luz en un osciloscopio, en mil novecientos cincuenta y ocho.",
+  "Lo creó el físico William Higinbotham en un laboratorio de Nueva York, solo para entretener a los visitantes de un día de puertas abiertas.",
+  "Se llamaba Tenis para Dos: dos jugadores giraban una perilla, apretaban un botón y golpeaban una pelota luminosa por encima de una red.",
+  "La pelota obedecía la gravedad de verdad, porque la computadora del laboratorio calculaba su caída como si fuera una pelota real.",
+  "La gente hacía fila para jugar, en una época en la que las computadoras ocupaban habitaciones enteras y nadie tenía una en casa.",
+  "Cuando terminó la exhibición, el invento se desarmó y se olvidó, porque su creador nunca pensó que aquello pudiera valer dinero.",
+  "Recién catorce años después llegó Pong a los salones recreativos, y el mundo creyó que los videojuegos acababan de nacer ahí.",
+  "La lección: el videojuego nació como un juguete de laboratorio. ¿Y el primer juego que se jugó en todo el planeta? En el siguiente."
+ ],
+ "subs": [
+  "Un punto de luz\\nen mil novecientos cincuenta y ocho.",
+  "Un físico lo creó\\npara entretener visitas.",
+  "Tenis para Dos:\\nperilla, botón y red.",
+  "La pelota caía\\ncon gravedad real.",
+  "La gente hacía fila\\npara jugar.",
+  "Se desarmó\\ny se olvidó.",
+  "Catorce años después\\nllegó Pong.",
+  "¿Y el primer juego\\nplanetario?"
+ ],
+ "id": "videojuegos4",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

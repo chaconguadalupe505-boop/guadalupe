@@ -1,0 +1,29 @@
+{
+ "archivo": "todo606.mp4",
+ "canal": "Todo en 60",
+ "estilo_musica": "alegre",
+ "titulo": "Por qué la Luna se ve gigante en el horizonte",
+ "frases": [
+  "La Luna del horizonte parece enorme, casi de película, pero es una ilusión: mide exactamente lo mismo que cuando está sobre tu cabeza.",
+  "Puedes comprobarlo con tu pulgar: tapa la Luna gigante del atardecer y luego la Luna alta, y ocupan lo mismo.",
+  "Las fotos también lo confirman: si la cámara no hace zoom, el disco lunar sale igual de grande en ambas posiciones.",
+  "Entonces, ¿quién agranda la Luna? Tu cerebro: junto al horizonte hay árboles, casas y montañas que sirven de comparación.",
+  "Además, tu mente interpreta el horizonte como algo lejísimos, así que si la Luna se ve igual de grande, debe ser gigantesca.",
+  "En cambio, arriba en el cielo no hay referencias, y tu cerebro la encoge sin que te des cuenta.",
+  "El color naranja sí es real: la luz atraviesa más atmósfera y pierde los tonos azules, como pasa en el atardecer.",
+  "La Luna no crece: crece tu interpretación, y eso es lo bonito. ¿La has visto salir enorme detrás de una montaña?"
+ ],
+ "subs": [
+  "Parece enorme…\\Npero es ilusión.",
+  "Tu pulgar la tapa\\Nigual en ambos lados.",
+  "Las fotos lo confirman:\\Nmismo tamaño.",
+  "Árboles y casas\\Nengañan a tu cerebro.",
+  "El horizonte parece\\Nlejísimos: ¡gigante!",
+  "Arriba, sin referencias,\\Ntu mente la encoge.",
+  "El naranja sí es real:\\Nes la atmósfera.",
+  "¿La viste salir\\Ntras una montaña?"
+ ],
+ "id": "todo606",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

@@ -1,0 +1,29 @@
+{
+ "archivo": "viajes4.mp4",
+ "canal": "Viajes en 60",
+ "estilo_musica": "mar",
+ "titulo": "La carretera de hielo que solo existe en invierno",
+ "frases": [
+  "En Canadá hay una carretera de cientos de kilómetros que solo existe unas semanas al año: está hecha de hielo.",
+  "Cada invierno, cuando los lagos del norte se congelan, los ingenieros trazan con máquinas y paciencia una ruta completa sobre el agua sólida y brillante.",
+  "La mayor parte del camino no pisa tierra firme: avanza sobre lagos helados, entre bosques blancos, viento helado y un silencio total que impone respeto.",
+  "Por ahí pasan camiones gigantes con combustible y máquinas para las minas de diamantes del extremo norte.",
+  "El hielo debe ser grueso y firme, así que los equipos lo miden y lo riegan para reforzarlo capa a capa.",
+  "Los conductores avanzan despacio y en caravana, porque una grieta bajo las ruedas puede tragar un camión entero.",
+  "Y cuando llega la primavera, la carretera se derrite y desaparece, como si nunca hubiera existido en el mapa.",
+  "La lección: en el norte, el invierno no bloquea el camino, lo construye. ¿Y el tren que cruza el desierto de sal?"
+ ],
+ "subs": [
+  "Una carretera de hielo que solo\\nexiste unas semanas al año.",
+  "Los lagos se congelan\\ny nace la ruta.",
+  "La mayor parte avanza\\nsobre agua sólida.",
+  "Camiones gigantes hacia\\nlas minas de diamantes.",
+  "Miden el hielo y lo riegan\\npara reforzarlo.",
+  "Despacio y en caravana:\\nuna grieta traga un camión.",
+  "En primavera se derrite\\ny desaparece del mapa.",
+  "El invierno construye el camino.\\n¿Y el tren del desierto de sal?"
+ ],
+ "id": "viajes4",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

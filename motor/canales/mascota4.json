@@ -1,0 +1,29 @@
+{
+ "archivo": "mascota4.mp4",
+ "canal": "Tu Mascota en 60",
+ "estilo_musica": "suave",
+ "titulo": "Por qué tu gato te trae animales muertos",
+ "frases": [
+  "Tu gato aparece con un ratón en la boca y te lo deja en los pies: no es un regalo de amor, es una lección de caza.",
+  "En la naturaleza, las gatas traen presas a sus crías para enseñarles: primero muertas, luego heridas, hasta que cazan solas.",
+  "Tu gato, en el fondo, te ve como una cría torpe que no sabe cazar, y está intentando enseñarte a alimentarte como es debido.",
+  "Además, tu casa es su territorio seguro, su nido: trae la presa a donde se siente a salvo para comerla tranquilo.",
+  "Por eso lo deja donde estás tú, en la cama o en la puerta: es el centro de su mundo seguro, y tú formas parte de él.",
+  "Regañarlo no sirve de nada, porque para él ha hecho algo bueno; solo conseguirás que te tenga miedo o que esconda las presas.",
+  "Lo que sí funciona: jugar cada día con una caña de juguete, para gastar ese instinto cazador en casa, sin víctimas.",
+  "Tu gato no te trae un regalo: te trae deberes. ¿Y por qué amasa antes de dormir? Eso viene en el siguiente."
+ ],
+ "subs": [
+  "No es un regalo de amor:\\Nes una lección de caza.",
+  "Las gatas enseñan a cazar\\Na sus crías así.",
+  "Te ve como una cría torpe\\Nque debe aprender.",
+  "Tu casa es su nido seguro:\\Nallí trae la presa.",
+  "Lo deja donde estás tú,\\Nel centro de su mundo.",
+  "Regañarlo no sirve:\\Npara él hizo algo bueno.",
+  "Juega con él cada día\\Ny gasta su instinto.",
+  "¿Y por qué amasa\\Ncon las patas al dormir?"
+ ],
+ "id": "mascota4",
+ "nuevo_estandar": true,
+ "silencio_antes": 6
+}

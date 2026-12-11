@@ -1,0 +1,29 @@
+{
+ "archivo": "fenomenos4.mp4",
+ "canal": "Fenómenos en 60",
+ "estilo_musica": "suave",
+ "titulo": "Las auroras: el cielo que se enciende de colores",
+ "frases": [
+  "Hay noches en que el cielo se enciende con cortinas verdes y moradas que bailan en silencio: son las auroras, y nacen en el Sol.",
+  "El Sol lanza un viento de partículas diminutas que tarda unos días en llegar a la Tierra.",
+  "Al llegar, el campo magnético de nuestro planeta desvía casi todas esas partículas, como un escudo invisible que nos protege.",
+  "Pero cerca de los polos, ese escudo guía a algunas partículas hacia la atmósfera, y chocan con el oxígeno y el nitrógeno.",
+  "Cada choque entrega energía al gas, y al soltarla, el gas brilla: el oxígeno suele dar verde, y a mayor altura puede pintar de rojo.",
+  "Esto ocurre a más de cien kilómetros sobre tu cabeza, mucho más alto que los aviones y las nubes.",
+  "Cuando el Sol está muy activo, las auroras se ven más lejos de los polos, y también existen en Júpiter y Saturno.",
+  "La aurora es, en el fondo, el escudo de la Tierra brillando en la noche. ¿Te gustaría ver una aurora con tus propios ojos?"
+ ],
+ "subs": [
+  "Cortinas de colores que\\Nbailan en el cielo.",
+  "El Sol lanza un viento\\Nde partículas diminutas.",
+  "El campo magnético actúa\\Ncomo un escudo invisible.",
+  "Cerca de los polos, las partículas\\Nchocan con los gases.",
+  "El oxígeno brilla verde;\\Nmás alto, rojo.",
+  "A más de cien kilómetros\\Nsobre tu cabeza.",
+  "Con Sol activo se ven\\Nmás lejos de los polos.",
+  "¿Te gustaría ver una aurora\\Ncon tus propios ojos?"
+ ],
+ "id": "fenomenos4",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

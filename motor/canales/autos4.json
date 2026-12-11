@@ -1,0 +1,29 @@
+{
+ "archivo": "autos4.mp4",
+ "canal": "Autos en 60",
+ "estilo_musica": "synth",
+ "titulo": "Cómo ve el mundo un auto que se maneja solo",
+ "frases": [
+  "Este auto no lleva conductor, y aun así ve en todas direcciones a la vez, de día y de noche, sin parpadear ni una sola vez.",
+  "En su techo gira el láidar, un sensor que lanza pulsos de luz y mide cuánto tardan en rebotar en cada objeto.",
+  "Con esos rebotes dibuja el mundo en tres dimensiones: peatones, bordillos y otros autos convertidos en millones de puntos brillantes.",
+  "Sus cámaras leen lo que el láidar no entiende: semáforos, señales, líneas de la calle y hasta el gesto de un agente de tránsito.",
+  "El radar completa el equipo con ondas de radio que atraviesan la lluvia y la niebla, y miden a qué velocidad se acerca cada auto.",
+  "Una computadora mezcla todo en un mapa vivo, predice si el peatón cruzará y decide frenar, girar o acelerar muchas veces por segundo.",
+  "Pero no es perfecto: la nieve tapa las líneas, las obras confunden las señales y un reflejo raro puede engañar a sus cámaras.",
+  "La lección: no ve como tú, mide el mundo como una máquina. ¿Te subirías a un auto sin volante ni pedales?"
+ ],
+ "subs": [
+  "Sin conductor:\\Ny ve sin parpadear.",
+  "El láidar lanza\\npulsos de luz.",
+  "El mundo en\\nmillones de puntos.",
+  "Las cámaras leen\\nseñales y semáforos.",
+  "El radar atraviesa\\nlluvia y niebla.",
+  "Un mapa vivo que\\ndecide al instante.",
+  "Nieve y obras\\ntodavía lo confunden.",
+  "¿Te subirías sin\\nvolante ni pedales?"
+ ],
+ "id": "autos4",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

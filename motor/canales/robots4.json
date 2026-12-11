@@ -1,0 +1,29 @@
+{
+ "archivo": "robots4.mp4",
+ "canal": "Robots en 60",
+ "estilo_musica": "synth",
+ "titulo": "Atlas: el robot que hace parkour",
+ "frases": [
+  "Este robot hace parkour de verdad: corre, salta cajas, gira en el aire y aterriza de pie sin mando.",
+  "Se llama Atlas, lo construyó la empresa Boston Dynamics y mide como un adolescente: tiene piernas, brazos y sensores por todo el cuerpo.",
+  "Para no caerse, sus computadoras calculan el equilibrio en cada instante y corrigen su postura antes de tocar el suelo.",
+  "El Atlas clásico se movía con veintiocho articulaciones hidráulicas, como músculos de metal de fuerza impresionante.",
+  "En su circuito de parkour cruzó una viga estrecha, saltó entre plataformas y hasta hizo una voltereta hacia atrás, algo dificilísimo para un gimnasta.",
+  "Y ojo: en dos mil veinticuatro jubilaron a ese Atlas hidráulico y nació uno eléctrico, más fuerte, que gira sus articulaciones de formas imposibles para ti.",
+  "La idea no es solo presumir: un robot así podría trabajar en fábricas y lugares peligrosos.",
+  "Atlas demuestra que las máquinas ya aprenden a moverse como atletas. ¿Te gustaría entrenar parkour junto a un robot así?"
+ ],
+ "subs": [
+  "¡Parkour de verdad!\\NSalta y gira en el aire.",
+  "Se llama Atlas, de\\NBoston Dynamics.",
+  "Calcula su equilibrio\\Nen cada instante.",
+  "Veintiocho articulaciones\\Nhidráulicas de metal.",
+  "Viga estrecha, saltos y\\Nvoltereta hacia atrás.",
+  "Nuevo Atlas eléctrico,\\Nmás fuerte y flexible.",
+  "Podría trabajar en\\Nlugares peligrosos.",
+  "¿Entrenarías parkour\\Ncon un robot así?"
+ ],
+ "id": "robots4",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

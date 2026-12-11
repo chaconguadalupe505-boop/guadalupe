@@ -1,0 +1,29 @@
+{
+ "archivo": "datoproh6.mp4",
+ "canal": "El Dato Prohibido",
+ "estilo_musica": "piano",
+ "titulo": "Hay más formas de barajar cartas que átomos en la Tierra",
+ "frases": [
+  "Baraja bien una baraja de cincuenta y dos cartas: es casi seguro que ese orden exacto no ha existido nunca antes.",
+  "¿Por qué? Porque el número de órdenes posibles es tan grande que ni siquiera tiene un nombre normal para decirlo.",
+  "Se calcula multiplicando cincuenta y dos por cincuenta y uno, por cincuenta, y así hasta llegar a uno: una cifra monstruosa.",
+  "El resultado es un ocho seguido de sesenta y siete ceros, más combinaciones que segundos han pasado desde que existe el universo.",
+  "Para comparar: en toda la Tierra hay unos diez elevado a cincuenta átomos, una cantidad inmensa, pero ridícula al lado de tu baraja.",
+  "Es decir, hay más formas de barajar cartas que átomos en todo el planeta, y cada mezcla crea un orden prácticamente único.",
+  "Aunque barajaras una vez por segundo desde el nacimiento del universo, no habrías repetido ni una fracción mínima de los órdenes.",
+  "Ese es el dato prohibido: en tus manos cabe un infinito disfrazado. ¿Y cuántas formas hay de ordenar a tu familia en una foto?"
+ ],
+ "subs": [
+  "Ese orden de cartas\\Nnunca existió antes.",
+  "El número de órdenes\\Nno tiene nombre normal.",
+  "Cincuenta y dos por\\Ncincuenta y uno, por cincuenta…",
+  "Un ocho seguido de\\Nsesenta y siete ceros.",
+  "La Tierra tiene diez\\Nelevado a cincuenta átomos.",
+  "Más barajadas que\\Nátomos en el planeta.",
+  "Ni barajando desde el inicio\\Ndel universo repetirías.",
+  "¿Y ordenar a tu familia\\Nen una foto?"
+ ],
+ "id": "datoproh6",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

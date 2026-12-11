@@ -1,0 +1,29 @@
+{
+ "archivo": "terror4.mp4",
+ "canal": "Terror en 60",
+ "estilo_musica": "tension",
+ "titulo": "La casa Winchester: escaleras que no llevan a nada",
+ "frases": [
+  "En California hay una mansión con escaleras que suben hasta el techo y puertas que se abren a una caída mortal.",
+  "Era la casa de Sarah Winchester, heredera de la fortuna de los famosos rifles, y la construyó sin parar durante décadas.",
+  "Durante treinta y ocho años, los obreros martillaron día y noche: cuartos nuevos, pasillos torcidos y ventanas en el suelo.",
+  "Hay puertas que dan a una pared, chimeneas que no llegan al tejado y escalones tan bajos que casi tropiezas.",
+  "La leyenda dice que Sarah temía a los espíritus de las víctimas del rifle, y que el ruido los mantenía alejados.",
+  "La casa llegó a tener unas ciento sesenta habitaciones, y ni siquiera hoy se conoce cada rincón de su laberinto.",
+  "Cuando Sarah murió, en mil novecientos veintidós, los martillos se detuvieron por fin, en mitad de una habitación.",
+  "La lección: el miedo puede construir una casa entera, pero no siempre te deja salir. ¿Qué casa embrujada sigue en pie?"
+ ],
+ "subs": [
+  "Escaleras al techo y puertas\\na una caída mortal.",
+  "Sarah Winchester, heredera\\nde los rifles famosos.",
+  "Treinta y ocho años\\nde martillos sin parar.",
+  "Puertas a la pared y ventanas\\nen el suelo.",
+  "La leyenda: temía a los espíritus\\nde las víctimas.",
+  "Unas ciento sesenta habitaciones,\\nun laberinto real.",
+  "Murió y los martillos pararon\\nen mitad de un cuarto.",
+  "El miedo construye casas.\\n¿Otra casa embrujada?"
+ ],
+ "id": "terror4",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}

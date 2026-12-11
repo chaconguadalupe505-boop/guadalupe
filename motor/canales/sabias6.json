@@ -1,0 +1,29 @@
+{
+ "archivo": "sabias6.mp4",
+ "canal": "¿Sabías Que? 60",
+ "estilo_musica": "alegre",
+ "titulo": "Las vacas tienen mejores amigas",
+ "frases": [
+  "¿Sabías que las vacas tienen mejores amigas? Eligen a una compañera favorita y prefieren pasar el día entero junto a ella.",
+  "Los científicos lo comprobaron observando rebaños: cada vaca busca a su amiga para pastar, descansar y rumiar lado a lado.",
+  "No es casualidad: reconocen caras de otras vacas y recuerdan quién es quién, incluso después de mucho tiempo separadas.",
+  "Cuando las separan de su amiga, se ponen nerviosas: caminan más, mugen más y su corazón late mucho más rápido.",
+  "Y al reunirlas otra vez, la calma vuelve: bajan el ritmo, comen tranquilas y se echan a descansar pegadas la una a la otra.",
+  "Los investigadores midieron su corazón y lo confirmaron: junto a su mejor amiga, el pulso de una vaca baja de verdad.",
+  "Por eso, en las granjas que las agrupan con sus amigas, las vacas viven más tranquilas y hasta producen más leche.",
+  "La amistad también se muge. ¿Y sabías que las ovejas reconocen caras humanas en fotografías, incluso años después?"
+ ],
+ "subs": [
+  "Las vacas eligen a su\\Ncompañera favorita.",
+  "Pastan, descansan y rumian\\Nlado a lado.",
+  "Reconocen caras y recuerdan\\Nquién es quién.",
+  "Separadas, su corazón\\NLate más rápido.",
+  "Al reunirse, vuelve\\Nla calma.",
+  "Junto a su amiga, el pulso\\Nbaja de verdad.",
+  "Con sus amigas producen\\Nhasta más leche.",
+  "¿Y las ovejas reconocen\\Ncaras humanas?"
+ ],
+ "id": "sabias6",
+ "nuevo_estandar": true,
+ "silencio_antes": 5
+}
